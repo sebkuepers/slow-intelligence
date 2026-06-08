@@ -1,0 +1,110 @@
+---
+import '@/styles/global.css';
+import '@/styles/landing.css';
+import TopChrome from '@/components/TopChrome.astro';
+import { SITE } from '@/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  /** Hide the fixed scroll-progress + top bar (e.g. on the 404 page). */
+  chrome?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/og.png',
+  ogType = 'website',
+  chrome = true,
+} = Astro.props;
+
+const pageTitle = title
+  ? `${title} — ${SITE.name}`
+  : `${SITE.name} — ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImageUrl = new URL(ogImage, SITE.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0c0b11" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts: Satoshi (Fontshare) + Space Mono (Google). TODO: self-host for Lighthouse. -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
+    />
+  </head>
+  <body>
+    {chrome && <TopChrome />}
+    <slot />
+  </body>
+</html>
+
+<script>
+  // Scroll-reveal (paused-timeline safe). Ported from the hand-off's useReveal:
+  // content is NEVER permanently hidden — if JS, animation, or the document
+  // timeline misbehave (SSR, print, reduced-motion, crawlers, Lighthouse),
+  // everything falls back to fully visible.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const root = document.documentElement;
+    root.classList.add('js');
+    // Detect a paused/inactive timeline (background tab, headless capture): if
+    // the timeline doesn't advance, force all reveals visible.
+    const t0 = document.timeline ? document.timeline.currentTime : 0;
+    setTimeout(() => {
+      const t1 = document.timeline ? document.timeline.currentTime : 1;
+      if (t1 === t0) root.classList.add('no-anim');
+    }, 650);
+  }
+
+  const els = document.querySelectorAll<HTMLElement>('.reveal:not(.in)');
+  if (!('IntersectionObserver' in window) || reduce) {
+    els.forEach((e) => e.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    );
+    els.forEach((e) => io.observe(e));
+  }
+</script>

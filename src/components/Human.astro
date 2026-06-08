@@ -1,0 +1,26 @@
+---
+import { HUMAN } from '@/data/landing';
+---
+<section class="section-pad cant" id="human">
+  <div class="wrap">
+    <div class="reveal maxw-read">
+      <span class="eyebrow">Pro-human, not anti-AI</span>
+      <h2 style="margin-top:22px">The future belongs to what only <span class="fg-accent">you</span> can do.</h2>
+      <p class="body" style="margin-top:22px">
+        Choose, understand, create, connect, grow. These don&rsquo;t get automated away — they get more
+        valuable as everything else does.
+      </p>
+    </div>
+    <div class="cant-list">
+      {HUMAN.map((c, i) => (
+        <div class="reveal cant-row" style={`transition-delay:${i * 60}ms`}>
+          <span class="idx">0{i + 1}</span>
+          <div>
+            <div class="stmt">AI {c.ai}.<br />Only you can <em>{c.v}</em>.</div>
+            <div class="sub">{c.s}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { ROLES, PROMPTS } from '@/data/landing';
+---
+<section class="section-pad sparring" id="method">
+  <div class="wrap">
+    <div class="reveal maxw-read">
+      <span class="eyebrow">The method</span>
+      <h2 style="margin-top:22px">Stop using AI. Start sparring with it.</h2>
+      <p class="body" style="margin-top:22px">
+        AI plays two roles. Most people only ever use the first. The second is where you actually get better.
+      </p>
+    </div>
+    <div class="spar-roles reveal">
+      {ROLES.map((r) => (
+        <div class="spar-role">
+          <div class="spar-role-icon"><Icon name={r.icon} size={22} /></div>
+          <div><h3 class="spar-role-t">{r.t}</h3><p class="body-sm" style="margin-top:8px">{r.b}</p></div>
+        </div>
+      ))}
+    </div>
+    <div class="spar-head reveal">
+      <span class="meta" style="color:var(--accent)">FIVE PROMPTS THAT TURN A GENERATOR INTO A THINKING PARTNER</span>
+    </div>
+    <div class="spar-grid">
+      {PROMPTS.map((p, i) => (
+        <div class="reveal spar-card" style={`transition-delay:${i * 50}ms`}>
+          <span class="spar-name">{p.name}</span>
+          <p class="spar-quote">&ldquo;{p.q}&rdquo;</p>
+        </div>
+      ))}
+      <div class="spar-card spar-card-cta">
+        <p class="body-sm" style="color:var(--ink-2)">The full sparring playbook — with the back-and-forth loop that gets you to a breakthrough — is in the guide.</p>
+        <a href="#guide" class="arrow-link">Get the playbook<Icon name="arrow-right" size={16} /></a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+{
+  // Cloudflare Worker: serves the static Astro site (ASSETS binding) and one
+  // server route — POST /api/subscribe — which forwards an email to MailerLite
+  // using a server-side token, then gates the field-guide PDF (see worker/index.js).
+  //
+  // Static assets are served first (so _headers / 404 still apply); the Worker
+  // only adds behaviour for /api/* paths that don't match a file.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slow-intelligence",
+  "main": "worker/index.js",
+  "compatibility_date": "2024-11-01",
+  // Non-secret runtime vars live here so they survive every CI deploy.
+  // (Dashboard plain-text vars get wiped by `wrangler deploy`; secrets persist.)
+  // The MailerLite group new guide subscribers join — drives the welcome/guide automation.
+  // Replace with the real group ID: MailerLite → Subscribers → Groups → open group → ID in URL.
+  "vars": {
+    "MAILERLITE_GROUP_ID": ""
+  },
+  // NOTE: MAILERLITE_API_KEY is a SECRET — add it in the dashboard
+  // (Settings → Variables and Secrets → Add → type "Secret"). Never commit it.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Serve dist/404.html for unmatched paths (Astro emits it).
+    "not_found_handling": "404-page"
+  }
+}

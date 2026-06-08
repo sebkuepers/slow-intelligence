@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro';
+import BrandMark from './BrandMark.astro';
+import { GUIDE_INCL, GUIDE_OUTCOMES } from '@/data/landing';
+---
+<section class="section-pad guide" id="guide">
+  <div class="wrap">
+    <div class="guide-intro reveal">
+      <span class="eyebrow" style="justify-content:center">Get the guide</span>
+      <h2 style="margin-top:20px;max-width:18ch;margin-inline:auto">In 30 days, rebuild how you work with AI.</h2>
+      <p class="meta" style="margin-top:16px">By Sebastian Kuepers · 40 years in technology &amp; human potential</p>
+      <div class="guide-outcomes">
+        {GUIDE_OUTCOMES.map((o) => (
+          <div class="g-outcome">
+            <div class="g-outcome-icon"><Icon name={o.icon} size={19} /></div>
+            <div><strong>{o.t}</strong><span>{o.s}</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="guide-card reveal" data-guide>
+      <div class="guide-cover-wrap">
+        <div class="guide-cover">
+          <span class="gc-mark"><BrandMark color="var(--accent)" size={28} /></span>
+          <span class="gc-eyebrow">Manifesto &amp; field guide</span>
+          <span class="gc-title">Slow Intelligence</span>
+          <span class="gc-tagline">How to use AI to become more of who you are, not less.</span>
+          <span class="gc-sub">Sebastian Kuepers · June 2026</span>
+        </div>
+      </div>
+      <div class="guide-body">
+        <span class="guide-inside-lbl">Inside the guide</span>
+        <ul class="guide-incl">
+          {GUIDE_INCL.map((g) => (
+            <li><Icon name="check" size={16} /><span>{g}</span></li>
+          ))}
+        </ul>
+        <div class="guide-stats">
+          <span><strong>9</strong> chapters</span>
+          <span><strong>5</strong> playbooks</span>
+          <span><strong>6</strong> templates</span>
+        </div>
+
+        <form class="guide-form" data-guide-form novalidate>
+          <label class="field">
+            <Icon name="mail" size={16} />
+            <input type="email" name="email" required placeholder="you@organization.com" autocomplete="email" aria-label="Work email" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-lg" data-guide-submit>
+            Download the guide<Icon name="arrow-down" size={16} />
+          </button>
+          {/* Honeypot — hidden from people, tempting to bots. Real users leave it empty. */}
+          <div class="guide-hp" aria-hidden="true">
+            <label>Company<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+          </div>
+        </form>
+        <p class="guide-note meta" data-guide-note><Icon name="lock" size={14} />Free PDF. The occasional slow letter — unsubscribe anytime. EU/GDPR: we only store your email to send the guide and the letter.</p>
+        <p class="guide-error meta" data-guide-error hidden></p>
+
+        <div class="guide-success" data-guide-done hidden>
+          <Icon name="check-circle" size={20} />
+          <div><strong>Check your inbox.</strong> <span class="body-sm">We&rsquo;ve sent the guide to <span data-guide-email>your email</span>. It may take a slow minute to arrive. <a data-guide-link href="#" style="color:var(--accent)">Download it now</a>.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="manifesto-strip reveal">
+      <span>Humanity is not a bug to be fixed by AI — it&rsquo;s a feature to be celebrated.</span>
+      <span>Slow Intelligence is not anti-AI. It&rsquo;s pro-human.</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Guide lead capture → POST /api/subscribe (Worker forwards to MailerLite
+  // server-side, then returns the gated PDF URL). Same pattern as the
+  // personal-website Newsletter island, with the PDF handed over on success.
+  document.querySelectorAll<HTMLElement>('[data-guide]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-guide-form]');
+    const note = root.querySelector<HTMLElement>('[data-guide-note]');
+    const errEl = root.querySelector<HTMLElement>('[data-guide-error]');
+    const done = root.querySelector<HTMLElement>('[data-guide-done]');
+    const emailOut = root.querySelector<HTMLElement>('[data-guide-email]');
+    const link = root.querySelector<HTMLAnchorElement>('[data-guide-link]');
+    const input = root.querySelector<HTMLInputElement>('input[type="email"]');
+    const hp = root.querySelector<HTMLInputElement>('input[name="company"]');
+    const btn = root.querySelector<HTMLButtonElement>('[data-guide-submit]');
+
+    const showError = (msg: string) => {
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      }
+      if (btn) btn.disabled = false;
+    };
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = input?.value.trim() ?? '';
+      if (errEl) errEl.hidden = true;
+
+      if (!email || !input?.checkValidity()) {
+        showError('Please enter a valid email address.');
+        return;
+      }
+      if (btn) btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, company: hp?.value ?? '' }),
+        });
+        const data = (await res.json().catch(() => ({ ok: false }))) as {
+          ok?: boolean;
+          error?: string;
+          guide?: string;
+        };
+
+        if (res.ok && data.ok) {
+          if (emailOut) emailOut.textContent = email;
+          if (link && data.guide) {
+            link.href = data.guide;
+            link.setAttribute('download', '');
+          }
+          if (form) form.hidden = true;
+          if (note) note.hidden = true;
+          if (done) done.hidden = false;
+          // Hand the PDF over immediately, too.
+          if (data.guide) window.open(data.guide, '_blank', 'noopener');
+          return;
+        }
+
+        showError(
+          data.error === 'invalid-email'
+            ? 'That email doesn’t look right — please check it.'
+            : 'Something went wrong. Please try again in a moment.',
+        );
+      } catch {
+        showError('Network error — please try again.');
+      }
+    });
+  });
+</script>

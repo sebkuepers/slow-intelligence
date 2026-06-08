@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { DRIFT } from '@/data/landing';
+---
+<section class="section-pad drift" id="drift">
+  <div class="wrap">
+    <div class="reveal maxw-read">
+      <span class="eyebrow">The Drift</span>
+      <h2 style="margin-top:22px">
+        The tools meant to liberate us are quietly making us <span class="fg-accent">less capable.</span>
+      </h2>
+      <p class="body" style="margin-top:22px">
+        It happens one convenient hand-off at a time. Each feels harmless. Together, they are the slow
+        erosion of who you are at work — what the guide calls the Drift.
+      </p>
+    </div>
+    <div class="drift-list">
+      {DRIFT.map((d, i) => (
+        <div class="reveal drift-row" style={`transition-delay:${i * 60}ms`}>
+          <div class="drift-give">{d.give}</div>
+          <div class="drift-arrow"><Icon name="arrow-right" /></div>
+          <div class="drift-lose">you lose your <em>{d.lose}</em>.</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

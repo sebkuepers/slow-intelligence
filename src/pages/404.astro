@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandMark from '@/components/BrandMark.astro';
+import Icon from '@/components/Icon.astro';
+---
+<BaseLayout title="Not found" chrome={false}>
+  <main class="hero" style="text-align:center;align-items:center">
+    <div class="hero-bg"><div class="hero-glow"></div></div>
+    <div class="wrap hero-inner" style="display:flex;flex-direction:column;align-items:center;gap:22px">
+      <BrandMark color="var(--accent)" size={40} />
+      <span class="eyebrow plain">Error 404</span>
+      <h1 style="max-width:18ch">This page drifted off. The signal is back home.</h1>
+      <p class="lead" style="max-width:46ch">
+        The page you were looking for isn&rsquo;t here. Return to Slow Intelligence and pick up the thread.
+      </p>
+      <a href="/" class="btn btn-primary btn-lg">Back to the start<Icon name="arrow-right" size={16} /></a>
+    </div>
+  </main>
+</BaseLayout>

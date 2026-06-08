@@ -1,0 +1,19 @@
+---
+import BrandMark from './BrandMark.astro';
+import { SITE } from '@/site';
+---
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <BrandMark color="var(--accent)" size={24} />
+      <span class="name">Slow Intelligence</span>
+      <span class="meta" style="margin-left:8px">© {SITE.year} · {SITE.author}</span>
+    </div>
+    <div class="footer-links">
+      <a href="#drift">Philosophy</a>
+      <a href="#method">The method</a>
+      <a href="#guide">The guide</a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,35 @@
+---
+/**
+ * Fixed chrome: 2px scroll-progress bar + a minimal top bar. The bar is
+ * transparent over the hero and gains `.solid` (translucent + blur) past ~70%
+ * of the first viewport, which also fades in the "Get the guide" pill.
+ */
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+---
+<div class="progress" data-progress></div>
+<div class="topbar" data-topbar>
+  <a href="#top" class="topbrand">
+    <BrandMark color="var(--accent)" size={26} />
+    <span class="name">Slow Intelligence</span>
+  </a>
+  <a href="#guide" class="topcta">
+    Get the guide<Icon name="arrow-down" size={15} />
+  </a>
+</div>
+
+<script>
+  // Scroll progress + solid toggle. Vanilla island — no client framework.
+  const progress = document.querySelector<HTMLElement>('[data-progress]');
+  const topbar = document.querySelector<HTMLElement>('[data-topbar]');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const y = h.scrollTop || window.scrollY;
+    if (progress) progress.style.width = `${max > 0 ? ((y / max) * 100).toFixed(2) : 0}%`;
+    if (topbar) topbar.classList.toggle('solid', y > window.innerHeight * 0.7);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+</script>

@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { LAWS } from '@/data/landing';
+---
+<section class="section-pad laws" id="laws">
+  <div class="wrap">
+    <div class="reveal maxw-read">
+      <span class="eyebrow">The three laws</span>
+      <h2 style="margin-top:22px">Three rules keep you on the right side of the line.</h2>
+      <p class="body" style="margin-top:22px">
+        Simple enough to remember in the moment you reach for a tool — which is exactly when they matter.
+      </p>
+    </div>
+    <div class="laws-grid">
+      {LAWS.map((l, i) => (
+        <div class="reveal law" style={`transition-delay:${i * 80}ms`}>
+          <div class="law-top">
+            <div class="law-icon"><Icon name={l.icon} size={22} /></div>
+            <span class="law-n">{l.n}</span>
+          </div>
+          <h4 class="law-name">{l.t}</h4>
+          <div class="law-rule">
+            {l.rule.map((part, k) => (k % 2 === 1 ? <em>{part}</em> : <Fragment>{part}</Fragment>))}
+          </div>
+          <p class="law-gloss">{l.gloss}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
