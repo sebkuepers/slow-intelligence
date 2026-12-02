@@ -41,10 +41,10 @@ export const de: Copy = {
   },
   drift: {
     eyebrow: 'Die Drift',
-    h2Before: 'Die Werkzeuge, die uns befreien sollten, nehmen uns schleichend ',
-    h2Em: 'unsere Fähigkeiten.',
+    h2Before: 'Die Werkzeuge, die uns Arbeit abnehmen sollten, nehmen uns nach und nach ',
+    h2Em: 'das Können.',
     lead:
-      'Es passiert Schritt für Schritt, mit jeder bequemen Übergabe. Jede einzelne wirkt harmlos. Zusammen tragen sie ab, was dich bei der Arbeit ausmacht. Selten ist es Bequemlichkeit, meist Überforderung: Die Antworten werden länger, die Pläne komplizierter, und irgendwann klickt man nur noch auf „Akzeptieren“. Slow Intelligence heißt, bewusst zu entscheiden, was du an KI abgibst, statt es schleichend zu verlieren.',
+      'Es passiert nicht auf einen Schlag, sondern mit jeder Aufgabe, die man bequem abgibt. Jede für sich ist harmlos. In der Summe geht verloren, was dich in deiner Arbeit ausmacht. Der Grund ist selten Faulheit, meistens Überforderung: Die Antworten werden länger, die Pläne komplizierter, und irgendwann klickt man nur noch auf „Akzeptieren“. Slow Intelligence heißt: bewusst entscheiden, was du an KI abgibst, statt es schleichend zu verlieren.',
     rows: [
       { give: 'Die Mail, die KI für dich schreibt', lose: 'und du verlierst deine Stimme.' },
       { give: 'Die Analyse, die KI für dich erstellt', lose: 'und du verlierst dein Urteilsvermögen.' },
@@ -55,38 +55,38 @@ export const de: Copy = {
   },
   premise: {
     eyebrow: 'Die Grundidee',
-    h2Before: 'Ein kleines Wort entscheidet alles: ',
+    h2Before: 'Ein kleines Wort macht den Unterschied: ',
     h2For: 'für',
     h2Mid: ' oder ',
     h2With: 'mit',
     lead:
-      'Slow Intelligence ist nicht gegen KI, sondern für den Menschen. Alles hängt davon ab, wie man die Maschine arbeiten lässt – und wer man dadurch wird.',
+      'Slow Intelligence ist nicht gegen KI, sondern für den Menschen. Entscheidend ist, wie du KI einsetzt – und was das auf Dauer mit dir macht.',
     driftTag: 'Die Drift',
     driftH: 'KI arbeitet ',
     driftEm: 'für',
     driftAfter: ' dich.',
-    driftGloss: 'Heute bist du schneller, auf Dauer schwächer. Die Bequemlichkeit verzinst sich – zu deinen Lasten.',
+    driftGloss: 'Heute bist du schneller, auf Dauer wirst du schwächer. Die Bequemlichkeit rächt sich mit der Zeit.',
     siTag: 'Slow Intelligence',
     siH: 'KI arbeitet ',
     siEm: 'mit',
     siAfter: ' dir.',
     siGloss:
-      'Sie trägt die Last, und du übernimmst das Denken, das nur du leisten kannst. Dein Können verzinst sich – zu deinen Gunsten.',
-    fig: 'ABB. 01 — WER RAST, FINDET RAUSCHEN. WER URTEILT, FINDET DAS SIGNAL.',
-    figH: 'Je mehr Zeit man dem Denken lässt, desto klarer wird das Signal.',
+      'Sie nimmt dir die Last ab, und du machst, was nur du kannst: denken und urteilen. Dein Können wächst mit jedem Mal.',
+    fig: 'ABB. 01 — WER HETZT, BEKOMMT RAUSCHEN. WER SICH ZEIT NIMMT, FINDET DAS SIGNAL.',
+    figH: 'Je mehr Zeit du dir zum Nachdenken nimmst, desto klarer wird das Signal.',
     figBody:
-      'Beweg den Regler. Wer schnell und ungeprüft delegiert, bekommt Rauschen. Wer bewusst urteilt, bekommt ein Ergebnis, hinter dem er stehen kann.',
+      'Schieb den Regler. Wer schnell und ungeprüft abgibt, bekommt Rauschen. Wer sich ein eigenes Urteil bildet, bekommt ein Ergebnis, hinter dem er stehen kann.',
   },
   diagram: {
-    aria: 'Zeit zum Abwägen',
-    hint: 'Ziehen, um zu entschleunigen →',
+    aria: 'Zeit zum Nachdenken',
+    hint: 'Ziehen und langsamer werden →',
     clarity: 'Klarheit',
-    labels: ['Sofort', 'Abwägen', 'Durchdacht'],
+    labels: ['Sofort', 'Abgewogen', 'Durchdacht'],
     verdicts: [
-      { max: 0.22, k: 'Reaktiv', t: 'Ein Schnellschuss. Ein erkanntes Muster, hohes Tempo, vor allem Rauschen.' },
-      { max: 0.5, k: 'Suchend', t: 'Das Signal löst sich vom Rauschen, sobald die Aufmerksamkeit bleibt.' },
-      { max: 0.78, k: 'Formt sich', t: 'Eine Kontur entsteht. Die Form eines eigenen Urteils wird sichtbar.' },
-      { max: 1.01, k: 'Durchdacht', t: 'Ein durchdachter Schluss: weniger Annahmen, mehr Klarheit.' },
+      { max: 0.22, k: 'Reflex', t: 'Ein Schnellschuss: Muster erkannt, sofort geantwortet, vor allem Rauschen.' },
+      { max: 0.5, k: 'Suchend', t: 'Wer dranbleibt, sieht, wie sich das Signal vom Rauschen löst.' },
+      { max: 0.78, k: 'Im Werden', t: 'Es zeichnet sich etwas ab: Ein eigenes Urteil nimmt Gestalt an.' },
+      { max: 1.01, k: 'Durchdacht', t: 'Zu Ende gedacht: weniger Annahmen, mehr Klarheit.' },
     ],
   },
   quote: {
@@ -97,26 +97,26 @@ export const de: Copy = {
   },
   laws: {
     eyebrow: 'Die drei Gesetze',
-    h2: 'Drei Regeln, um KI zu nutzen, ohne Können zu verlieren.',
-    lead: 'Einfach genug, um sie parat zu haben, wenn man zum Werkzeug greift – denn genau dann kommt es darauf an.',
+    h2: 'Drei Regeln, mit denen du KI nutzt, ohne etwas zu verlernen.',
+    lead: 'So einfach, dass du sie im Kopf hast, wenn du zur KI greifst. Genau dann kommt es darauf an.',
     items: [
       {
         n: '01',
         t: 'Das Gesetz der Fähigkeit',
         rule: ['Gib keine Fähigkeit ab, die du ', 'behalten willst', '.'],
-        gloss: 'Wenn etwas zu dem gehört, was dich ausmacht, bleib selbst dran – auch wenn KI schneller wäre.',
+        gloss: 'Was dich ausmacht, machst du weiter selbst – auch wenn KI schneller wäre.',
       },
       {
         n: '02',
         t: 'Das Gesetz der Absicht',
         rule: ['Erst das ', 'Warum', ', dann das ', 'Wie', '.'],
-        gloss: 'Der Zweck kommt vor dem Werkzeug. Kläre, was du wirklich erreichen willst, und wähle dann die Mittel.',
+        gloss: 'Erst das Ziel, dann das Werkzeug. Mach dir klar, was du erreichen willst, und such dir dann die Mittel.',
       },
       {
         n: '03',
         t: 'Das Gesetz des Ausgleichs',
-        rule: ['Für jede Bequemlichkeit, die KI dir verschafft, stärkst du bewusst eine ', 'menschliche Fähigkeit', '.'],
-        gloss: 'Lass dich von der Maschine entlasten – und trainiere gezielt den Muskel, den diese Last bisher stark gehalten hat.',
+        rule: ['Für alles, was KI dir abnimmt, stärkst du bewusst eine ', 'eigene Fähigkeit', '.'],
+        gloss: 'Lass dir Arbeit abnehmen – und trainiere gezielt das, was du sonst dabei geübt hättest.',
       },
     ],
   },
@@ -182,38 +182,38 @@ export const de: Copy = {
     h2Before: 'Die Zukunft gehört dem, was nur ',
     h2Em: 'du',
     h2After: ' kannst.',
-    lead: 'Wählen, verstehen, erschaffen, verbinden, wachsen. Das lässt sich nicht wegautomatisieren – es wird umso wertvoller, je mehr alles andere automatisiert wird.',
+    lead: 'Entscheiden, verstehen, erschaffen, Beziehungen knüpfen, wachsen. Das lässt sich nicht automatisieren. Es wird umso wertvoller, je mehr alles andere automatisiert ist.',
     aiPrefix: 'KI',
     rows: [
       {
         ai: 'sagt voraus',
         you: 'Nur du kannst',
-        v: 'wählen',
-        s: 'Sie berechnet, was wahrscheinlich ist. Welche Zukunft du verfolgst – und zu welchem Preis –, entscheidest du.',
+        v: 'entscheiden',
+        s: 'Sie berechnet, was wahrscheinlich ist. Was du daraus machst und was es dich kosten darf, entscheidest du.',
       },
       {
         ai: 'verarbeitet',
         you: 'Nur du kannst',
         v: 'verstehen',
-        s: 'Sie findet Zusammenhänge in riesigen Datenmengen. Bedeutung gibst du ihnen.',
+        s: 'Sie findet Muster in riesigen Datenmengen. Was sie bedeuten, weißt nur du.',
       },
       {
         ai: 'generiert',
         you: 'Nur du kannst',
         v: 'erschaffen',
-        s: 'Sie setzt neu zusammen, was es schon gibt. Der ursprüngliche Funke bleibt menschlich.',
+        s: 'Sie setzt neu zusammen, was es schon gibt. Die erste Idee kommt von einem Menschen.',
       },
       {
         ai: 'verknüpft Daten',
         you: 'Nur du',
         v: 'knüpfst Beziehungen',
-        s: 'Vertrauen, Empathie und Nähe lassen sich nicht modellieren – nur leben.',
+        s: 'Vertrauen, Mitgefühl und Nähe kann man nicht berechnen, nur leben.',
       },
       {
         ai: 'optimiert',
         you: 'Nur du kannst',
         v: 'wachsen',
-        s: 'Sie verbessert auf ein festes Ziel hin. Nur du kannst über dich hinauswachsen.',
+        s: 'Sie verbessert, was man ihr als Ziel vorgibt. Über sich hinauswachsen kann nur ein Mensch.',
       },
     ],
   },
@@ -226,21 +226,21 @@ export const de: Copy = {
     senses: [
       {
         t: 'Du bleibst souverän.',
-        b: 'Unsere Produkte lassen das Urteil bei dir. KI erledigt die Arbeit und zeigt, was sie getan hat; was gilt, entscheidet ein Mensch, der dahinterstehen kann.',
+        b: 'Bei unseren Produkten bleibt das Urteil bei dir. KI erledigt die Arbeit und legt offen, was sie getan hat. Was davon gilt, entscheidest du.',
       },
       {
         t: 'Die Technik bleibt souverän.',
-        b: 'Unsere Produkte sind auf technische Unabhängigkeit gebaut. Deine Arbeit soll nicht an einem einzelnen Anbieter, einem einzelnen Modell oder einer einzelnen Rechtsordnung hängen.',
+        b: 'Unsere Produkte sind technisch unabhängig gebaut. Deine Arbeit soll nicht von einem einzigen Anbieter, einem einzigen Modell oder der Rechtslage eines einzigen Landes abhängen.',
       },
     ],
     principlesEyebrow: 'Wie wir bauen',
     principles: [
       { t: 'On-Device', b: 'Was auf deinem eigenen Gerät laufen kann, läuft dort. Was bei dir bleibt, musst du niemandem anvertrauen.' },
-      { t: 'Apple-Ökosystem', b: 'Native Apps für die Geräte, auf denen Menschen ohnehin arbeiten, statt noch ein Tab im Browser.' },
-      { t: 'EU first', b: 'Gebaut in Berlin, unter europäischem Recht. Wo es eine europäische Möglichkeit gibt, etwa Mistral bei den Modellen, nehmen wir sie zuerst.' },
-      { t: 'Digitale Souveränität', b: 'Du wählst die Modelle und kannst sie wechseln. Deine Daten und deine Entscheidungen bleiben deine.' },
+      { t: 'Apple-Ökosystem', b: 'Native Apps für die Geräte, mit denen du ohnehin arbeitest, statt eines weiteren Tabs im Browser.' },
+      { t: 'EU first', b: 'Gebaut in Berlin, nach europäischem Recht. Gibt es eine europäische Alternative, etwa Mistral bei den Modellen, ist sie unsere erste Wahl.' },
+      { t: 'Digitale Souveränität', b: 'Du wählst die Modelle und kannst sie wechseln. Deine Daten und deine Entscheidungen gehören dir.' },
     ],
-    devices: 'Arvemo, das erste Produkt, läuft als sechs native Apps auf den Geräten von Apple.',
+    devices: 'Arvemo, unser erstes Produkt, läuft mit sechs nativen Apps auf den Geräten von Apple.',
   },
   arvemo: {
     eyebrow: 'Das Produkt',
@@ -248,7 +248,7 @@ export const de: Copy = {
     h2Em: 'prüft',
     h2After: '. Du entscheidest.',
     lead:
-      'Agenten liefern mehr, als ein Mensch lesen kann. Lange Antworten und lange Pläne zermürben, bis man nur noch auf „Akzeptieren“ klickt. Dagegen ist Arvemo gebaut. Deine Agenten erledigen die Arbeit, im eigenen Konto. Arvemo verdichtet das Ergebnis auf das, was du für die Entscheidung brauchst: die Kernaussagen, die Belege und die Widersprüche zu deinen eigenen Zielen. Ein zweites Modell prüft mit, damit nichts von dem Modell durchgewinkt wird, das es geschrieben hat. Jedem Teil stimmst du selbst zu.',
+      'Agenten liefern mehr, als ein Mensch lesen kann. Lange Antworten und lange Pläne zermürben, bis man nur noch auf „Akzeptieren“ klickt. Genau dafür gibt es Arvemo. Deine Agenten erledigen die Arbeit, in ihrem eigenen Konto. Arvemo verdichtet das Ergebnis auf das, was du für die Entscheidung brauchst: die Kernaussagen, die Belege und die Widersprüche zu deinen eigenen Zielen. Ein zweites Modell prüft mit, damit kein Modell seine eigene Arbeit durchwinkt. Jeden Teil gibst du selbst frei.',
     agentsTag: 'Deine Agenten',
     agentsH: 'Sie erledigen die Arbeit.',
     agents:
@@ -258,14 +258,14 @@ export const de: Copy = {
     checkEm: 'prüft',
     checkHAfter: ' die Arbeit.',
     check:
-      'Eine Aussage mit Quelle bleibt stehen. Widerspricht ihr die Quelle oder verstößt sie gegen eine Entscheidung, die du schon getroffen hast, wird sie für dich markiert.',
+      'Eine Aussage mit Beleg bleibt stehen. Widerspricht ihr die Quelle oder passt sie nicht zu einer Entscheidung, die du schon getroffen hast, markiert Arvemo sie für dich.',
     cta: 'Arvemo ansehen',
     shotAlt: 'Arvemo auf einem iPad: der Vergleich dreier Verpackungsangebote durch einen Agenten, verdichtet auf eine Aussage, drei Kennzahlen und die Quellen, mit Knöpfen zum Prüfen, Verwerfen oder Freigeben.',
     shotCaption: 'Eine Freigabe in Arvemo: die Aussage, was sie stützt und wo sie einem Ziel widerspricht.',
   },
   faq: {
     eyebrow: 'Fragen',
-    h2: 'KI nutzen, ohne an Können zu verlieren.',
+    h2: 'KI nutzen, ohne zu verlernen, was du kannst.',
     items: [
       {
         q: 'Was ist Slow Intelligence?',
@@ -273,43 +273,43 @@ export const de: Copy = {
       },
       {
         q: 'Was macht das Studio?',
-        a: 'Zwei Dinge. Wir machen Slow Intelligence als Arbeitsweise bekannt: die Drift, die drei Gesetze, eine Praxis für den Anfang. Und wir bauen Produkte, mit denen Menschen Arbeit an KI abgeben und trotzdem selbst entscheiden. Arvemo ist das erste.',
+        a: 'Zwei Dinge. Wir machen Slow Intelligence als Arbeitsweise bekannt: die Drift, die drei Gesetze und einen einfachen Einstieg. Und wir bauen Produkte, mit denen Menschen Arbeit an KI abgeben und trotzdem selbst entscheiden. Arvemo ist das erste.',
       },
       {
         q: 'Heißt „slow“ nicht einfach langsamer?',
-        a: 'Nein. „Slow“ meint hier dasselbe wie bei Slow Food: Qualität und Herkunft, nicht Trödeln. Wer mit Agenten hetzt, navigiert am Ende nur noch von Problem zu Problem. Wer sich vorher über Ziele und Prioritäten klar wird, bekommt bessere Ergebnisse und muss weniger nacharbeiten. Der Gründer sagt es so: Je langsamer ich als Mensch wurde, desto schneller wurde ich mit Agenten.',
+        a: 'Nein. „Slow“ meint hier dasselbe wie bei Slow Food: Sorgfalt und Qualität, nicht Trödeln. Wer mit Agenten hetzt, hangelt sich am Ende nur noch von Problem zu Problem. Wer sich vorher über Ziele und Prioritäten klar wird, bekommt bessere Ergebnisse und muss weniger nacharbeiten. Der Gründer sagt es so: Je langsamer ich als Mensch wurde, desto schneller wurde ich mit Agenten.',
       },
       {
         q: 'Was ist die Drift?',
-        a: 'Das schleichende Abtragen von Können, wenn Denken Stück für Stück an KI übergeben wird: die Mail, die Analyse, die Entscheidung, die Ideen, das Wissen. Jede Übergabe wirkt harmlos. Zusammen kosten sie Stimme, Urteilsvermögen, Selbstbestimmung, Fantasie und Tiefe.',
+        a: 'Der schleichende Verlust von Können, wenn man das Denken Stück für Stück an KI abgibt: die Mail, die Analyse, die Entscheidung, die Ideen, das Wissen. Jede Aufgabe für sich ist harmlos. In der Summe kosten sie die eigene Stimme, das Urteilsvermögen, die Selbstbestimmung, die Fantasie und die Tiefe.',
       },
       {
         q: 'Soll KI für mich arbeiten oder mit mir?',
-        a: 'Mit dir. Arbeitet KI für dich, bist du heute schneller und auf Dauer schwächer. Arbeitet sie mit dir, trägt sie die Last, und das Denken, das nur du leisten kannst, bleibt bei dir. Wer rast, findet Rauschen. Wer urteilt, findet das Signal.',
+        a: 'Mit dir. Arbeitet KI für dich, bist du heute schneller und wirst auf Dauer schwächer. Arbeitet sie mit dir, nimmt sie dir die Last ab, und das Denken bleibt bei dir. Wer hetzt, bekommt Rauschen. Wer sich Zeit nimmt, findet das Signal.',
       },
       {
         q: 'Welche Fähigkeiten sollte ich nicht an KI abgeben?',
-        a: 'Die, die du behalten willst. Was zu dem gehört, was dich ausmacht, daran bleibst du selbst – auch wenn KI schneller wäre. Erst das Warum, dann das Wie. Und für jede Bequemlichkeit, die KI dir verschafft, stärkst du bewusst eine menschliche Fähigkeit.',
+        a: 'Die, die du behalten willst. Was dich ausmacht, machst du weiter selbst – auch wenn KI schneller wäre. Erst das Warum, dann das Wie. Und für alles, was KI dir abnimmt, stärkst du bewusst eine eigene Fähigkeit.',
       },
       {
-        q: 'Wie nutze ich KI, ohne Können zu verlieren?',
-        a: 'Gib die Fleißarbeit an die KI: verarbeiten, entwerfen, formatieren. Deine besten Stunden gehören der Denkarbeit, dem strategischen, kreativen Denken, das nur du leisten kannst. Was du dabei festhältst, wird zum Kontext der nächsten Runde. So wächst das Können, statt abzunehmen.',
+        q: 'Wie nutze ich KI, ohne dabei etwas zu verlernen?',
+        a: 'Gib die Fleißarbeit an die KI ab: aufbereiten, entwerfen, formatieren. Deine besten Stunden gehören dem Nachdenken, also dem, was nur du kannst. Was du dabei festhältst, gibst du der KI beim nächsten Mal als Kontext mit. So wächst dein Können, statt zu schrumpfen.',
       },
       {
         q: 'Wer trägt die Verantwortung für Arbeit, an der KI mitgewirkt hat?',
-        a: 'Du. KI darf entwerfen, zusammenfassen und empfehlen. Was du unterschreibst und verschickst, ist deins. Wenn du nicht sagen kannst, was du geprüft hast, war es nicht dein Urteil.',
+        a: 'Du. KI darf entwerfen, zusammenfassen und empfehlen. Was du unterschreibst und verschickst, verantwortest du. Wenn du nicht sagen kannst, was du geprüft hast, war es nicht dein Urteil.',
       },
       {
         q: 'Ist das nicht alter Wein in neuen Schläuchen?',
-        a: 'Die Wurzeln sind alt, und das sagen wir offen: langsames Denken, Deep Work, der Mensch in der Schleife. Slow Food hat das Kochen auch nicht erfunden. Neu ist die Lage. Man gibt heute Arbeit an Systeme ab, die kompetent klingen und Entscheidungen vorschlagen, hundertmal am Tag. Darauf antwortet Slow Intelligence mit einer Praxis, drei Gesetzen und einem Werkzeug, nicht nur mit Kritik.',
+        a: 'Die Wurzeln sind alt, und das sagen wir offen: langsames Denken, Deep Work, Human in the Loop. Slow Food hat das Kochen auch nicht erfunden. Neu ist die Lage. Man gibt heute Arbeit an Systeme ab, die kompetent klingen und Entscheidungen vorschlagen, hundertmal am Tag. Darauf antwortet Slow Intelligence mit einer Praxis, drei Gesetzen und einem Werkzeug, nicht nur mit Kritik.',
       },
       {
         q: 'Schrift, Radio, Fernsehen und Internet sollten uns auch schon dumm machen. Was ist diesmal anders?',
-        a: 'Wir sagen nicht, dass KI dumm macht. Wir sagen, es ist eine Entscheidung. Frühere Medien haben Information geliefert. KI übernimmt zum ersten Mal das Schlussfolgern und das Formulieren. Und die Warner lagen nicht immer falsch: Man sehe sich an, was soziale Medien mit der Aufmerksamkeit gemacht haben.',
+        a: 'Wir sagen nicht, dass KI dumm macht. Wir sagen: Du hast es in der Hand. Frühere Medien haben Information geliefert. KI übernimmt zum ersten Mal das Schlussfolgern und das Formulieren. Und die Warner lagen nicht immer falsch: Sieh dir an, was soziale Medien mit unserer Aufmerksamkeit gemacht haben.',
       },
       {
         q: 'Löst ihr nicht ein KI-Problem mit noch mehr KI?',
-        a: 'Arvemo entscheidet nicht. Es macht das Prüfen für einen Menschen machbar, indem es das Ergebnis auf das kürzt, was man wirklich lesen kann: Aussagen, Belege, Widersprüche. Das zweite Modell ist eine zusätzliche Absicherung. Die Entscheidung bleibt bei dir.',
+        a: 'Arvemo entscheidet nicht. Es sorgt dafür, dass ein Mensch überhaupt prüfen kann, indem es das Ergebnis auf das kürzt, was man wirklich lesen kann: Aussagen, Belege, Widersprüche. Das zweite Modell ist eine zusätzliche Absicherung. Die Entscheidung bleibt bei dir.',
       },
       {
         q: 'Kann ich einen Vortrag buchen?',
@@ -317,7 +317,7 @@ export const de: Copy = {
       },
       {
         q: 'Was ist Arvemo?',
-        a: 'Das erste Produkt, auf arvemo.ai. Arvemo ersetzt deine Agenten nicht. Sie erledigen die Arbeit, im eigenen Konto. Ein zweites Modell prüft das Ergebnis gegen die Quellen und gegen die Ziele, Entscheidungen und Risiken, die du schon festgehalten hast. Du entscheidest, was bleiben darf.',
+        a: 'Unser erstes Produkt, zu finden auf arvemo.ai. Arvemo ersetzt deine Agenten nicht. Sie erledigen die Arbeit, in ihrem eigenen Konto. Ein zweites Modell prüft das Ergebnis gegen die Quellen und gegen die Ziele, Entscheidungen und Risiken, die du schon festgehalten hast. Du entscheidest, was stehen bleibt.',
       },
     ],
   },
@@ -436,7 +436,7 @@ export const de: Copy = {
   notFound: {
     eyebrow: 'Fehler 404',
     h1: 'Diese Seite gibt es nicht.',
-    body: 'Was du suchst, ist hier nicht. Zurück zum Anfang, da findest du das Signal.',
+    body: 'Was du suchst, gibt es hier nicht. Am Anfang findest du das Signal wieder.',
     cta: 'Zum Anfang',
   },
 };

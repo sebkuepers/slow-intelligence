@@ -554,9 +554,9 @@ html.no-anim .scn-panel { animation: none !important; }
 
 /* The firm: the mark stands large beside the address block. */
 .firm-wrap { position: relative; }
-.firm-mark { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: clamp(220px, 26vw, 360px); pointer-events: none; }
+.firm-mark { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: clamp(200px, 20vw, 290px); pointer-events: none; }
 .firm-mark svg { width: 100%; height: auto; display: block; }
-@media (max-width: 1280px) { .firm-mark { display: none; } }
+@media (max-width: 1240px) { .firm-mark { display: none; } }
 
 /* ============================================================================
    STUDIO — two senses of "sovereign", then the principles and the device row
