@@ -1,41 +1,42 @@
 ---
 import Diagram from './Diagram.astro';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['premise'];
+  diagram: Copy['diagram'];
+}
+const { copy, diagram } = Astro.props;
 ---
 <section class="section-pad" id="premise">
   <div class="wrap">
     <div class="reveal maxw-read">
-      <span class="eyebrow">The premise</span>
-      <h2 style="margin-top:22px">One small word changes everything: <span class="fg-accent">for</span>, or <span class="fg-accent">with</span>.</h2>
-      <p class="body" style="margin-top:22px">
-        Slow Intelligence is not anti-AI. It&rsquo;s pro-human. The whole framework turns on how you let the
-        machine work — and which version of yourself that creates.
-      </p>
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2 style="margin-top:22px">{copy.h2Before}<span class="fg-accent">{copy.h2For}</span>{copy.h2Mid}<span class="fg-accent">{copy.h2With}</span>.</h2>
+      <p class="body" style="margin-top:22px">{copy.lead}</p>
     </div>
 
     <div class="forwith reveal">
       <div class="fw2 drift">
-        <span class="tag">The Drift</span>
-        <h3 style="margin-top:14px">AI does your work <em>for</em> you.</h3>
-        <p class="gloss">You move faster today and grow weaker over time. The convenience compounds — against you.</p>
+        <span class="tag">{copy.driftTag}</span>
+        <h3 style="margin-top:14px">{copy.driftH}<em>{copy.driftEm}</em>{copy.driftAfter}</h3>
+        <p class="gloss">{copy.driftGloss}</p>
       </div>
       <div class="fw2 si">
-        <span class="tag">Slow Intelligence</span>
-        <h3 style="margin-top:14px">AI does your work <em>with</em> you.</h3>
-        <p class="gloss">It carries the load while you do the thinking only you can do. The capability compounds — for you.</p>
+        <span class="tag">{copy.siTag}</span>
+        <h3 style="margin-top:14px">{copy.siH}<em>{copy.siEm}</em>{copy.siAfter}</h3>
+        <p class="gloss">{copy.siGloss}</p>
       </div>
     </div>
 
     <div class="premise-diagram">
       <div class="reveal">
-        <span class="meta" style="color:var(--accent)">FIG. 01 — SPEED FINDS NOISE. JUDGMENT FINDS SIGNAL.</span>
-        <h3 style="margin-top:18px;max-width:16ch">The slower you let the thinking go, the clearer the signal becomes.</h3>
-        <p class="body" style="margin-top:18px;max-width:42ch">
-          Drag the control. Fast, unexamined delegation leaves you with scattered noise; deliberate
-          human judgment resolves it into something you can stand behind.
-        </p>
+        <span class="meta" style="color:var(--accent)">{copy.fig}</span>
+        <h3 style="margin-top:18px;max-width:16ch">{copy.figH}</h3>
+        <p class="body" style="margin-top:18px;max-width:42ch">{copy.figBody}</p>
       </div>
       <div class="reveal">
-        <Diagram />
+        <Diagram copy={diagram} />
       </div>
     </div>
   </div>

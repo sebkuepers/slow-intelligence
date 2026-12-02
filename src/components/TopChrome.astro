@@ -2,20 +2,39 @@
 /**
  * Fixed chrome: 2px scroll-progress bar + a minimal top bar. The bar is
  * transparent over the hero and gains `.solid` (translucent + blur) past ~70%
- * of the first viewport, which also fades in the "Get the guide" pill.
+ * of the first viewport, which also fades in the Arvemo pill.
  */
 import BrandMark from './BrandMark.astro';
 import Icon from './Icon.astro';
+import { getCopy, homePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+const locale = Astro.props.locale ?? 'en';
+const copy = getCopy(locale);
+const path = Astro.url.pathname;
+const onHome = path === '/' || path === '/de' || path === '/de/';
+const onImprint = path === '/imprint' || path === '/imprint/' || path === '/de/impressum' || path === '/de/impressum/';
+const home = homePath(locale);
+const enHref = onImprint ? '/imprint/' : homePath('en');
+const deHref = onImprint ? '/de/impressum/' : homePath('de');
 ---
 <div class="progress" data-progress></div>
 <div class="topbar" data-topbar>
-  <a href="#top" class="topbrand">
+  <a href={onHome ? '#top' : home} class="topbrand">
     <BrandMark color="var(--accent)" size={26} />
     <span class="name">Slow Intelligence</span>
   </a>
-  <a href="#guide" class="topcta">
-    Get the guide<Icon name="arrow-down" size={15} />
-  </a>
+  <div class="top-actions">
+    <nav class="lang" aria-label={copy.nav.language}>
+      <a href={enHref} hreflang="en" lang="en" data-set-lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+      <a href={deHref} hreflang="de" lang="de" data-set-lang="de" aria-current={locale === 'de' ? 'true' : undefined}>DE</a>
+    </nav>
+    <a href={onHome ? '#arvemo' : `${home}#arvemo`} class="topcta">
+      Arvemo<Icon name="arrow-right" size={15} />
+    </a>
+  </div>
 </div>
 
 <script>
@@ -32,4 +51,14 @@ import Icon from './Icon.astro';
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+
+  // Remember an explicit language choice so the edge redirect does not override it.
+  document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const lang = link.dataset.setLang;
+      if (lang !== 'en' && lang !== 'de') return;
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `si-lang=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    });
+  });
 </script>

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Footer from '@/components/Footer.astro';
+import { getCopy, homePath, type Locale } from '@/i18n';
+import { SITE } from '@/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const imprint = copy.imprint;
+const otherHref = locale === 'de' ? '/imprint/' : '/de/impressum/';
+const otherLang = locale === 'de' ? 'en' : 'de';
+---
+<BaseLayout
+  locale={locale}
+  documentTitle={`${imprint.h1} — ${SITE.name}`}
+  description={imprint.intro}
+  alternatePaths={{ en: '/imprint/', de: '/de/impressum/' }}
+>
+  <main class="legal" id="top">
+    <div class="wrap maxw-read">
+      <span class="eyebrow">{imprint.eyebrow}</span>
+      <h1>{imprint.h1}</h1>
+      <p class="body">{imprint.intro}</p>
+      <p class="body">{imprint.statute} {imprint.statuteNote}</p>
+      <p class="other"><a href={otherHref} hreflang={otherLang} lang={otherLang}>{imprint.other}</a></p>
+
+      <h2>{imprint.provider}</h2>
+      <address class="body">
+        {SITE.legalName}<br />
+        {SITE.address.street}<br />
+        {SITE.address.postalCode} {SITE.address.locality}<br />
+        {locale === 'de' ? 'Deutschland' : SITE.address.countryName}<br /><br />
+        {imprint.director}: {SITE.author}
+      </address>
+
+      <h2>{imprint.contact}</h2>
+      <p class="body">
+        {imprint.email}: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+        {imprint.phone}: <a href={`tel:${SITE.telephoneE164}`}>{SITE.telephone}</a>
+      </p>
+
+      <h2>{imprint.responsibleTitle}</h2>
+      <p class="body">{imprint.responsible}</p>
+
+      <h2>{imprint.disputeTitle}</h2>
+      <p class="body">{imprint.dispute}</p>
+
+      <h2>{imprint.linksTitle}</h2>
+      <p class="body">{imprint.links}</p>
+
+      <p class="other"><a href={homePath(locale)}>{imprint.back}</a></p>
+    </div>
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>

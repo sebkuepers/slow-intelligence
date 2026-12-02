@@ -1,28 +1,23 @@
 ---
 import Icon from './Icon.astro';
+import type { Copy } from '@/i18n/types';
 
-interface Bar {
-  title: string;
-  sub: string;
-  hard: number;
-  deep: number;
-  badge?: string;
+interface Props {
+  copy: Copy['inversion'];
 }
-const bars: Bar[] = [
-  { title: 'Most knowledge work today', sub: 'exhausting, low-value', hard: 80, deep: 20 },
-  { title: 'With Slow Intelligence', sub: 'energizing, high-value', hard: 20, deep: 80, badge: 'Drift: 0%' },
+const { copy } = Astro.props;
+const bars = [
+  { title: copy.todayTitle, sub: copy.todaySub, hard: 80, deep: 20 },
+  { title: copy.siTitle, sub: copy.siSub, hard: 20, deep: 80, badge: copy.badge },
 ];
 ---
 <section class="section-pad inversion" id="inversion">
   <div class="wrap">
     <div class="reveal maxw-read">
-      <span class="eyebrow">The great inversion</span>
-      <h2 style="margin-top:22px">Flip the ratio. Spend your best hours on your best work.</h2>
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2 style="margin-top:22px">{copy.h2}</h2>
       <p class="body" style="margin-top:22px">
-        Most knowledge work is <strong style="color:var(--ink);font-weight:600">hard work</strong> —
-        processing, drafting, formatting — and almost none is <strong style="color:var(--ink);font-weight:600">deep
-        work</strong>: the strategic, creative thinking only you can do. Slow Intelligence hands the hard
-        work to AI and inverts the day.
+        {copy.before}<strong style="color:var(--ink);font-weight:600">{copy.hardWord}</strong>{copy.mid}<strong style="color:var(--ink);font-weight:600">{copy.deepWord}</strong>{copy.after}
       </p>
     </div>
     <div class="inv-bars">
@@ -31,31 +26,31 @@ const bars: Bar[] = [
           <span class="inv-bar-title">{bars[0].title} <span class="meta" style="margin-left:8px">{bars[0].sub}</span></span>
         </div>
         <div class="inv-track">
-          <div class="inv-seg hard" style={`--w:${bars[0].hard}%`}><span>{bars[0].hard}% Hard work</span></div>
-          <div class="inv-seg deep" style={`--w:${bars[0].deep}%`}><span>{bars[0].deep}% Deep work</span></div>
+          <div class="inv-seg hard" style={`--w:${bars[0].hard}%`}><span>{bars[0].hard}% {copy.hardSeg}</span></div>
+          <div class="inv-seg deep" style={`--w:${bars[0].deep}%`}><span>{bars[0].deep}% {copy.deepSeg}</span></div>
         </div>
       </div>
-      <div class="inv-flip"><Icon name="arrow-down" size={16} /><span class="meta">INVERT</span></div>
+      <div class="inv-flip"><Icon name="arrow-down" size={16} /><span class="meta">{copy.invert}</span></div>
       <div class="reveal inv-bar">
         <div class="inv-bar-head">
           <span class="inv-bar-title">{bars[1].title} <span class="meta" style="margin-left:8px">{bars[1].sub}</span></span>
           <span class="inv-badge">{bars[1].badge}</span>
         </div>
         <div class="inv-track">
-          <div class="inv-seg hard" style={`--w:${bars[1].hard}%`}><span>{bars[1].hard}% Hard work</span></div>
-          <div class="inv-seg deep" style={`--w:${bars[1].deep}%`}><span>{bars[1].deep}% Deep work</span></div>
+          <div class="inv-seg hard" style={`--w:${bars[1].hard}%`}><span>{bars[1].hard}% {copy.hardSeg}</span></div>
+          <div class="inv-seg deep" style={`--w:${bars[1].deep}%`}><span>{bars[1].deep}% {copy.deepSeg}</span></div>
         </div>
       </div>
     </div>
     <div class="inv-legend reveal">
-      <div class="inv-leg"><span class="sw deep"></span><div><span class="lbl">Deep work</span> <span class="desc">Creative, strategic, human-only — where 10× value is made.</span></div></div>
-      <div class="inv-leg"><span class="sw hard"></span><div><span class="lbl">Hard work</span> <span class="desc">Routine cognition. Necessary, but AI-assistable.</span></div></div>
-      <div class="inv-leg"><span class="sw drift"></span><div><span class="lbl">Drift</span> <span class="desc">Distraction and autopilot. Eliminated, ruthlessly.</span></div></div>
+      {copy.legend.map((item, i) => (
+        <div class="inv-leg"><span class:list={['sw', ['deep', 'hard', 'drift'][i]]}></span><div><span class="lbl">{item.label}</span> <span class="desc">{item.desc}</span></div></div>
+      ))}
     </div>
     <div class="inv-payoff reveal">
-      <div class="inv-stat"><span class="inv-stat-num">10–15<span class="u">hrs</span></span><span class="inv-stat-lbl">handed back to deep work every week</span></div>
-      <div class="inv-stat"><span class="inv-stat-num">10<span class="u">×</span></span><span class="inv-stat-lbl">more value per hour of deep work than hard work</span></div>
-      <div class="inv-stat"><span class="inv-stat-num">1<span class="u">day</span></span><span class="inv-stat-lbl">is all it takes to feel the difference in your calendar</span></div>
+      {copy.stats.map((stat) => (
+        <div class="inv-stat"><span class="inv-stat-num">{stat.num}<span class="u">{stat.unit}</span></span><span class="inv-stat-lbl">{stat.label}</span></div>
+      ))}
     </div>
   </div>
 </section>

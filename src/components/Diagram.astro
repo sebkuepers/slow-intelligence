@@ -10,6 +10,13 @@
  *
  * Ported from reference_html/diagram.jsx (FieldViz + useDeliberation).
  */
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['diagram'];
+}
+const { copy } = Astro.props;
+
 const N = 54;
 const W = 600;
 const H = 360;
@@ -33,6 +40,7 @@ const pts = Array.from({ length: N }, (_, i) => {
   return { nx: 40 + rnd() * 520, ny: 46 + rnd() * 268, ox: 64 + t * 472, oy: 300 - 232 * easeOut(t) };
 });
 const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.ox.toFixed(1)} ${p.oy.toFixed(1)}`).join(' ');
+const considered = copy.verdicts[copy.verdicts.length - 1];
 
 // Resolved-state rendering (d0) so the static markup is meaningful without JS.
 const d0 = 0.86;
@@ -52,7 +60,7 @@ const pathOpacity0 = Math.max(0, d0 - 0.2);
 const markerOpacity0 = Math.max(0, (d0 - 0.7) / 0.3);
 const pct0 = Math.round(d0 * 100);
 ---
-<div class="diagram" data-diagram>
+<div class="diagram" data-diagram data-verdicts={JSON.stringify(copy.verdicts)}>
   <div class="diagram-stage">
     <svg viewBox={`0 0 ${W} ${H}`} class="viz-svg" preserveAspectRatio="xMidYMid meet">
       <line x1="64" y1="300" x2="536" y2="300" stroke="var(--line)" stroke-width="1" />
@@ -94,28 +102,26 @@ const pct0 = Math.round(d0 * 100);
   <div class="diagram-controls">
     <div class="dc-readout">
       <div class="dc-verdict">
-        <span class="dc-state" data-dc-state>Considered</span>
-        <span class="meta dc-pct"><span data-dc-pct>{pct0}</span><span style="opacity:0.5">%</span> clarity</span>
+        <span class="dc-state" data-dc-state>{considered.k}</span>
+        <span class="meta dc-pct"><span data-dc-pct>{pct0}</span><span style="opacity:0.5">%</span> {copy.clarity}</span>
       </div>
-      <p class="dc-copy" data-dc-copy>A deliberate conclusion — fewer assumptions, more clarity.</p>
+      <p class="dc-copy" data-dc-copy>{considered.t}</p>
     </div>
     <div class="dc-slider">
       <div class="dc-slider-labels">
-        <span class="meta">Instant</span>
-        <span class="meta">Deliberation</span>
-        <span class="meta">Considered</span>
+        {copy.labels.map((label) => <span class="meta">{label}</span>)}
       </div>
       <input
         type="range"
         min="0"
         max="100"
         value={pct0}
-        aria-label="Deliberation time"
+        aria-label={copy.aria}
         class="dc-range"
         data-dc-range
         style={`--fill:${pct0}%`}
       />
-      <span class="dc-hint meta" data-dc-hint>Drag to slow down &rarr;</span>
+      <span class="dc-hint meta" data-dc-hint>{copy.hint}</span>
     </div>
   </div>
 </div>
@@ -124,15 +130,9 @@ const pct0 = Math.round(d0 * 100);
   const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-  const VERDICTS = [
-    { max: 0.22, k: 'Reactive', t: 'Snap judgement. Pattern-matched, fast, and mostly noise.' },
-    { max: 0.5, k: 'Searching', t: 'Signal begins to separate from noise as attention holds.' },
-    { max: 0.78, k: 'Forming', t: 'Structure emerges. The shape of a considered view appears.' },
-    { max: 1.01, k: 'Considered', t: 'A deliberate conclusion — fewer assumptions, more clarity.' },
-  ];
-  const verdictFor = (d: number) => VERDICTS.find((v) => d < v.max) || VERDICTS[3];
-
   document.querySelectorAll<HTMLElement>('[data-diagram]').forEach((root) => {
+    const verdicts: { max: number; k: string; t: string }[] = JSON.parse(root.dataset.verdicts || '[]');
+    const verdictFor = (d: number) => verdicts.find((v) => d < v.max) || verdicts[verdicts.length - 1];
     const dots = Array.from(root.querySelectorAll<SVGGElement>('[data-dot]'));
     const path = root.querySelector<SVGPathElement>('[data-viz-path]');
     const marker = root.querySelector<SVGGElement>('[data-viz-marker]');

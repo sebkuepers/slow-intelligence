@@ -5,6 +5,12 @@
  * it is purely decorative and needs no client JS.
  */
 import Icon from './Icon.astro';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['hero'];
+}
+const { copy } = Astro.props;
 
 const N = 60;
 const W = 1200;
@@ -60,27 +66,26 @@ const dots = pts.map((p, i) => {
   </div>
 
   <div class="wrap hero-inner">
-    <span class="eyebrow">A manifesto &amp; field guide</span>
-    <h1 style="margin-top:26px">Use AI to become <span class="italic fg-accent">more</span> of who you are. Not less.</h1>
+    <span class="eyebrow">{copy.eyebrow}</span>
+    <h1 style="margin-top:26px">{copy.h1Before}<span class="italic fg-accent">{copy.h1Em}</span>{copy.h1After}</h1>
     <p class="lead hero-sub">
-      AI can do the thinking for you — and quietly leave you less capable. Slow Intelligence is the
-      deliberate practice of using AI to think <span class="fg-ink italic">with</span> you instead:
-      a framework for thriving in the age of AI without losing what makes you you.
+      {copy.leadBefore}<span class="fg-ink italic">{copy.leadEm}</span>{copy.leadAfter}
     </p>
     <div class="hero-actions">
-      <a href="#guide" class="btn btn-primary btn-lg">
-        Download the field guide<Icon name="arrow-down" size={16} />
+      <a href="#work" class="btn btn-primary btn-lg">
+        {copy.ctaWork}<Icon name="arrow-down" size={16} />
       </a>
-      <a href="#drift" class="btn btn-ghost btn-lg">Read the philosophy</a>
+      <a href="#drift" class="btn btn-ghost btn-lg">{copy.ctaPhilosophy}</a>
+      <a href="#arvemo" class="btn btn-ghost btn-lg">{copy.ctaProduct}</a>
     </div>
     <div class="hero-author">
       <span class="hero-author-dot"></span>
-      By <strong>Sebastian Kuepers</strong> · 40 years at the intersection of technology and human potential
+      {copy.bylineRole} · Berlin
     </div>
   </div>
 
   <div class="hero-scroll">
-    <span class="meta">SCROLL</span>
+    <span class="meta">{copy.scroll}</span>
     <span class="scroll-dot"></span>
   </div>
 </section>

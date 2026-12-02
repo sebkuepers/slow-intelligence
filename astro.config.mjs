@@ -9,7 +9,26 @@ export default defineConfig({
   site: 'https://slow-intelligence.com',
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'de'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', de: 'de' },
+      },
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
+    }),
+  ],
   build: {
     // Emit clean directory-style URLs (index.html per route).
     format: 'directory',

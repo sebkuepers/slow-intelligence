@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import Hero from '@/components/Hero.astro';
+import Drift from '@/components/Drift.astro';
+import Premise from '@/components/Premise.astro';
+import AuthorQuote from '@/components/AuthorQuote.astro';
+import Laws from '@/components/Laws.astro';
+import Inversion from '@/components/Inversion.astro';
+import Flywheel from '@/components/Flywheel.astro';
+import Human from '@/components/Human.astro';
+import Work from '@/components/Work.astro';
+import Faq from '@/components/Faq.astro';
+import Footer from '@/components/Footer.astro';
+import { getCopy, type Locale } from '@/i18n';
+import { SITE } from '@/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+---
+<BaseLayout locale={locale} documentTitle={copy.documentTitle} description={copy.description} faq={copy.faq.items}>
+  <main>
+    <Hero copy={copy.hero} />
+    <Drift copy={copy.drift} />
+    <Premise copy={copy.premise} diagram={copy.diagram} />
+    <AuthorQuote copy={copy.quote} />
+    <Laws copy={copy.laws} />
+    <Inversion copy={copy.inversion} />
+    <Flywheel copy={copy.flywheel} />
+    <Human copy={copy.human} />
+    <Work copy={copy.work} />
+    <Faq copy={copy.faq} />
+
+    <section class="section-pad" id="arvemo">
+      <div class="wrap">
+        <div class="reveal maxw-read">
+          <span class="eyebrow">{copy.arvemo.eyebrow}</span>
+          <h2 style="margin-top:22px">{copy.arvemo.h2Before}<span class="italic fg-accent">{copy.arvemo.h2Em}</span>{copy.arvemo.h2After}</h2>
+          <p class="body" style="margin-top:22px">{copy.arvemo.lead}</p>
+        </div>
+        <div class="forwith">
+          <div class="fw2 reveal">
+            <span class="tag">{copy.arvemo.agentsTag}</span>
+            <h3 style="margin-top:14px">{copy.arvemo.agentsH}</h3>
+            <p class="gloss">{copy.arvemo.agents}</p>
+          </div>
+          <div class="fw2 si reveal">
+            <span class="tag">{copy.arvemo.checkTag}</span>
+            <h3 style="margin-top:14px">{copy.arvemo.checkHBefore}<em>{copy.arvemo.checkEm}</em>{copy.arvemo.checkHAfter}</h3>
+            <p class="gloss">{copy.arvemo.check}</p>
+          </div>
+        </div>
+        <p class="reveal" style="margin-top:36px"><a href={SITE.productUrl} class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">{copy.arvemo.cta}<Icon name="arrow-right" size={16} /></a></p>
+      </div>
+    </section>
+
+    <section class="section-pad" id="firm" style="background:var(--bg-1)">
+      <div class="wrap">
+        <div class="reveal maxw-read">
+          <span class="eyebrow">{copy.firm.eyebrow}</span>
+          <h2 style="margin-top:22px">{copy.firm.h2}</h2>
+          <p class="body" style="margin-top:22px">{copy.firm.lead}</p>
+        </div>
+        <div class="forwith">
+          <address class="body reveal">{SITE.legalName}<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.locality}{copy.countryName && <><br />{copy.countryName}</>}</address>
+          <p class="body reveal"><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={`tel:${SITE.telephoneE164}`}>{SITE.telephone}</a><br /><a href={SITE.productUrl}>arvemo.ai</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>

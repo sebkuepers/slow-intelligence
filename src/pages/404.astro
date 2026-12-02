@@ -2,18 +2,22 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BrandMark from '@/components/BrandMark.astro';
 import Icon from '@/components/Icon.astro';
+import { getCopy } from '@/i18n';
+
+const en = getCopy('en').notFound;
+const de = getCopy('de').notFound;
 ---
-<BaseLayout title="Not found" chrome={false}>
+<BaseLayout locale="en" documentTitle="Not found — Slow Intelligence" chrome={false} noindex alternates={false}>
   <main class="hero" style="text-align:center;align-items:center">
     <div class="hero-bg"><div class="hero-glow"></div></div>
     <div class="wrap hero-inner" style="display:flex;flex-direction:column;align-items:center;gap:22px">
       <BrandMark color="var(--accent)" size={40} />
-      <span class="eyebrow plain">Error 404</span>
-      <h1 style="max-width:18ch">This page drifted off. The signal is back home.</h1>
-      <p class="lead" style="max-width:46ch">
-        The page you were looking for isn&rsquo;t here. Return to Slow Intelligence and pick up the thread.
-      </p>
-      <a href="/" class="btn btn-primary btn-lg">Back to the start<Icon name="arrow-right" size={16} /></a>
+      <span class="eyebrow plain">{en.eyebrow}</span>
+      <h1 style="max-width:18ch">{en.h1}</h1>
+      <p class="lead" style="max-width:46ch">{en.body}</p>
+      <a href="/" class="btn btn-primary btn-lg">{en.cta}<Icon name="arrow-right" size={16} /></a>
+      <p class="body" lang="de" style="max-width:46ch">{de.body}</p>
+      <a href="/de/" class="btn btn-ghost btn-lg" hreflang="de" lang="de">{de.cta}</a>
     </div>
   </main>
 </BaseLayout>

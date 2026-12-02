@@ -18,10 +18,67 @@
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GUIDE_URL = '/guide/slow-intelligence-field-guide.pdf';
+const CANONICAL_HOST = 'slow-intelligence.com';
+
+function chosenLang(cookie) {
+  const match = /(?:^|;\s*)si-lang=(en|de)(?:\s*;|$)/.exec(cookie || '');
+  return match ? match[1] : '';
+}
+
+/** German only when the browser prefers it over English. Missing header stays English. */
+function prefersGerman(header) {
+  if (!header) return false;
+  let de = 0;
+  let en = 0;
+  for (const part of header.split(',')) {
+    const [rawTag, ...params] = part.trim().split(';');
+    const tag = rawTag.toLowerCase();
+    let q = 1;
+    for (const param of params) {
+      const [key, value] = param.trim().split('=');
+      if (key === 'q') q = Number(value);
+    }
+    if (!Number.isFinite(q)) q = 0;
+    if (tag === 'de' || tag.startsWith('de-')) de = Math.max(de, q);
+    else if (tag === 'en' || tag.startsWith('en-')) en = Math.max(en, q);
+  }
+  return de > en;
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const host = url.hostname.toLowerCase();
+
+    // One indexable host. www is a duplicate of the apex.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const canonicalHost = host === `www.${CANONICAL_HOST}` ? CANONICAL_HOST : host;
+      const canonicalPath = url.pathname === '/index.html' ? '/' : url.pathname;
+      if (canonicalHost !== host || canonicalPath !== url.pathname) {
+        url.protocol = 'https:';
+        url.hostname = canonicalHost;
+        url.pathname = canonicalPath;
+        return Response.redirect(url.toString(), 301);
+      }
+    }
+
+    // Negotiate language only on the bare homepage. 302, never cached:
+    // Googlebot has no Accept-Language and keeps the English URL.
+    if ((request.method === 'GET' || request.method === 'HEAD') && (url.pathname === '/' || url.pathname === '')) {
+      const chosen = chosenLang(request.headers.get('cookie'));
+      const german = chosen ? chosen === 'de' : prefersGerman(request.headers.get('accept-language'));
+      if (german) {
+        url.pathname = '/de/';
+        return new Response(null, {
+          status: 302,
+          headers: {
+            Location: url.toString(),
+            'Cache-Control': 'private, no-store',
+            Vary: 'Accept-Language, Cookie',
+          },
+        });
+      }
+    }
 
     if (url.pathname === '/api/subscribe') {
       if (request.method !== 'POST') {
@@ -30,8 +87,23 @@ export default {
       return handleSubscribe(request, env);
     }
 
-    // Everything else → static assets (applies _headers and the 404 fallback).
-    return env.ASSETS.fetch(request);
+    // Static assets (applies _headers and the 404 fallback).
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    const type = headers.get('content-type') || '';
+    if (type.includes('text/html')) {
+      const german = url.pathname === '/de' || url.pathname.startsWith('/de/');
+      headers.set('Content-Language', german ? 'de' : 'en');
+    }
+    // The workers.dev hostname and unknown URLs must not compete with the apex.
+    if (host.endsWith('.workers.dev') || response.status === 404) {
+      headers.set('X-Robots-Tag', 'noindex');
+    }
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   },
 };
 

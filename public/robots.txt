@@ -1,4 +1,18 @@
+# Search engines may index the site. Training crawlers are a separate choice
+# and are already restricted by Cloudflare's managed robots.txt block.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /guide/
 
 Sitemap: https://slow-intelligence.com/sitemap-index.xml

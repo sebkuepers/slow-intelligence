@@ -1,21 +1,25 @@
 ---
 import Icon from './Icon.astro';
-import { LAWS } from '@/data/landing';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['laws'];
+}
+const { copy } = Astro.props;
+const icons = ['shield', 'compass', 'scale'] as const;
 ---
 <section class="section-pad laws" id="laws">
   <div class="wrap">
     <div class="reveal maxw-read">
-      <span class="eyebrow">The three laws</span>
-      <h2 style="margin-top:22px">Three rules keep you on the right side of the line.</h2>
-      <p class="body" style="margin-top:22px">
-        Simple enough to remember in the moment you reach for a tool — which is exactly when they matter.
-      </p>
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2 style="margin-top:22px">{copy.h2}</h2>
+      <p class="body" style="margin-top:22px">{copy.lead}</p>
     </div>
     <div class="laws-grid">
-      {LAWS.map((l, i) => (
+      {copy.items.map((l, i) => (
         <div class="reveal law" style={`transition-delay:${i * 80}ms`}>
           <div class="law-top">
-            <div class="law-icon"><Icon name={l.icon} size={22} /></div>
+            <div class="law-icon"><Icon name={icons[i]} size={22} /></div>
             <span class="law-n">{l.n}</span>
           </div>
           <h4 class="law-name">{l.t}</h4>

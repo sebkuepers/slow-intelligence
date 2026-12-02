@@ -3,55 +3,168 @@ import '@/styles/global.css';
 import '@/styles/landing.css';
 import TopChrome from '@/components/TopChrome.astro';
 import { SITE } from '@/site';
+import { getCopy, type Locale } from '@/i18n';
+import type { FaqItem } from '@/i18n/types';
 
 interface Props {
-  title?: string;
+  locale?: Locale;
+  /** Full document title. Falls back to the locale's SEO title. */
+  documentTitle?: string;
   description?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
+  faq?: FaqItem[];
   /** Hide the fixed scroll-progress + top bar (e.g. on the 404 page). */
   chrome?: boolean;
+  /** Error and utility pages must not enter the search index. */
+  noindex?: boolean;
+  /** Emit hreflang alternates. Off for the 404. */
+  alternates?: boolean;
+  /** Paths for this page's language versions. Defaults to the two homepages. */
+  alternatePaths?: { en: string; de: string };
 }
 
 const {
-  title,
-  description = SITE.description,
-  ogImage = '/og.png',
+  locale = 'en',
+  documentTitle,
+  description,
+  ogImage = SITE.ogImage,
   ogType = 'website',
+  faq = [],
   chrome = true,
+  noindex = false,
+  alternates = true,
+  alternatePaths = { en: '/', de: '/de/' },
 } = Astro.props;
 
-const pageTitle = title
-  ? `${title} — ${SITE.name}`
-  : `${SITE.name} — ${SITE.tagline}`;
-const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const copy = getCopy(locale);
+const pageTitle = documentTitle ?? copy.documentTitle;
+const pageDescription = description ?? copy.description;
+const rawPath = Astro.url.pathname || '/';
+const path = rawPath === '/' ? '/' : rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonical = new URL(path, SITE.url).href;
 const ogImageUrl = new URL(ogImage, SITE.url).href;
+const logoUrl = new URL(SITE.logo, SITE.url).href;
+const robots = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const alternateLocale = locale === 'de' ? 'en_GB' : 'de_DE';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#organization`,
+      name: SITE.legalName,
+      alternateName: SITE.name,
+      url: SITE.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: logoUrl,
+        width: 512,
+        height: 512,
+      },
+      image: ogImageUrl,
+      email: SITE.email,
+      telephone: SITE.telephoneE164,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE.address.street,
+        postalCode: SITE.address.postalCode,
+        addressLocality: SITE.address.locality,
+        addressCountry: SITE.address.country,
+      },
+      brand: {
+        '@type': 'Brand',
+        name: SITE.product,
+        url: SITE.productUrl,
+      },
+      sameAs: [SITE.productUrl],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      description: pageDescription,
+      inLanguage: ['en', 'de'],
+      publisher: { '@id': `${SITE.url}/#organization` },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: pageTitle,
+      description: pageDescription,
+      isPartOf: { '@id': `${SITE.url}/#website` },
+      about: { '@id': `${SITE.url}/#organization` },
+      inLanguage: locale,
+    },
+    ...(faq.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonical}#faq`,
+            url: canonical,
+            inLanguage: locale,
+            isPartOf: { '@id': `${canonical}#webpage` },
+            mainEntity: faq.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.a,
+              },
+            })),
+          },
+        ]
+      : []),
+  ],
+};
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0c0b11" />
 
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={SITE.author} />
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    {alternates && !noindex && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(alternatePaths.en, SITE.url).href} />
+        <link rel="alternate" hreflang="de" href={new URL(alternatePaths.de, SITE.url).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternatePaths.en, SITE.url).href} />
+      </>
+    )}
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={copy.ogLocale} />
+    {alternates && <meta property="og:locale:alternate" content={alternateLocale} />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(SITE.ogImageWidth)} />
+    <meta property="og:image:height" content={String(SITE.ogImageHeight)} />
+    <meta property="og:image:alt" content={copy.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={copy.ogImageAlt} />
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 
     <!-- Fonts: Satoshi (Fontshare) + Space Mono (Google). TODO: self-host for Lighthouse. -->
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -67,7 +180,7 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
     />
   </head>
   <body>
-    {chrome && <TopChrome />}
+    {chrome && <TopChrome locale={locale} />}
     <slot />
   </body>
 </html>

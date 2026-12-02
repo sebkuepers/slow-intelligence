@@ -1,22 +1,24 @@
 ---
-import { HUMAN } from '@/data/landing';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['human'];
+}
+const { copy } = Astro.props;
 ---
 <section class="section-pad cant" id="human">
   <div class="wrap">
     <div class="reveal maxw-read">
-      <span class="eyebrow">Pro-human, not anti-AI</span>
-      <h2 style="margin-top:22px">The future belongs to what only <span class="fg-accent">you</span> can do.</h2>
-      <p class="body" style="margin-top:22px">
-        Choose, understand, create, connect, grow. These don&rsquo;t get automated away — they get more
-        valuable as everything else does.
-      </p>
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2 style="margin-top:22px">{copy.h2Before}<span class="fg-accent">{copy.h2Em}</span>{copy.h2After}</h2>
+      <p class="body" style="margin-top:22px">{copy.lead}</p>
     </div>
     <div class="cant-list">
-      {HUMAN.map((c, i) => (
+      {copy.rows.map((c, i) => (
         <div class="reveal cant-row" style={`transition-delay:${i * 60}ms`}>
           <span class="idx">0{i + 1}</span>
           <div>
-            <div class="stmt">AI {c.ai}.<br />Only you can <em>{c.v}</em>.</div>
+            <div class="stmt">{copy.aiPrefix} {c.ai}.<br />{c.you} <em>{c.v}</em>.</div>
             <div class="sub">{c.s}</div>
           </div>
         </div>

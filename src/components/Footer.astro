@@ -1,18 +1,33 @@
 ---
 import BrandMark from './BrandMark.astro';
 import { SITE } from '@/site';
+import { homePath } from '@/i18n';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy;
+}
+const { copy } = Astro.props;
+const path = Astro.url.pathname;
+const onHome = path === '/' || path === '/de' || path === '/de/';
+const home = homePath(copy.locale);
+const to = (hash: string) => (onHome ? hash : `${home}${hash}`);
+const imprintHref = copy.locale === 'de' ? '/de/impressum/' : '/imprint/';
 ---
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
       <BrandMark color="var(--accent)" size={24} />
       <span class="name">Slow Intelligence</span>
-      <span class="meta" style="margin-left:8px">© {SITE.year} · {SITE.author}</span>
+      <span class="meta" style="margin-left:8px">UG (haftungsbeschränkt) i.G.</span>
     </div>
     <div class="footer-links">
-      <a href="#drift">Philosophy</a>
-      <a href="#method">The method</a>
-      <a href="#guide">The guide</a>
+      <a href={to('#drift')}>{copy.nav.philosophy}</a>
+      <a href={to('#work')}>{copy.nav.work}</a>
+      <a href={to('#faq')}>{copy.nav.faq}</a>
+      <a href={to('#arvemo')}>{copy.nav.arvemo}</a>
+      <a href={to('#firm')}>{copy.nav.firm}</a>
+      <a href={imprintHref}>{copy.nav.imprint}</a>
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
   </div>

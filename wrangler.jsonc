@@ -3,10 +3,11 @@
   // server route — POST /api/subscribe — which forwards an email to MailerLite
   // using a server-side token, then gates the field-guide PDF (see worker/index.js).
   //
-  // Static assets are served first (so _headers / 404 still apply); the Worker
-  // only adds behaviour for /api/* paths that don't match a file.
+  // The Worker runs first so it can 301 www to the apex before assets are
+  // served. Asset responses still apply _headers and the 404 page.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "slow-intelligence",
+  "account_id": "334e2aed671bb1c063a7a717078e71d3",
   "main": "worker/index.js",
   "compatibility_date": "2024-11-01",
   // Non-secret runtime vars live here so they survive every CI deploy.
@@ -21,6 +22,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
+    "run_worker_first": true,
     // Serve dist/404.html for unmatched paths (Astro emits it).
     "not_found_handling": "404-page"
   }

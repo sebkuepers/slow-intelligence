@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '@/site';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['work'];
+}
+const { copy } = Astro.props;
+---
+<section class="section-pad" id="work">
+  <div class="wrap">
+    <div class="reveal maxw-read">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2 style="margin-top:22px">{copy.h2}</h2>
+      <p class="body" style="margin-top:22px">{copy.lead}</p>
+    </div>
+    <div class="work-grid">
+      {copy.items.map((item) => (
+        <article class="work-card reveal">
+          <h3>{item.t}</h3>
+          <p class="gloss">{item.b}</p>
+        </article>
+      ))}
+    </div>
+    <p class="reveal work-cta">
+      <a href={`mailto:${SITE.email}`} class="btn btn-primary btn-lg">{copy.cta}<Icon name="arrow-right" size={16} /></a>
+    </p>
+  </div>
+</section>

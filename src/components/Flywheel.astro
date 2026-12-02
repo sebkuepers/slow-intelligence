@@ -3,7 +3,12 @@
  * The Flywheel — compounding loop. The ring SVG (dashed circle, 4 numbered
  * nodes, clockwise arrowed arcs, center label) is computed at build time.
  */
-import { FLYWHEEL } from '@/data/landing';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['flywheel'];
+}
+const { copy } = Astro.props;
 
 const cx = 150;
 const cy = 150;
@@ -54,18 +59,16 @@ const nodes = ang.map((a, i) => {
               <text text-anchor="middle" dy="4.5" font-family="var(--mono)" font-size="12" fill="var(--accent)">{n.label}</text>
             </g>
           ))}
-          <text x={cx} y={cy - 6} text-anchor="middle" font-family="var(--mono)" font-size="10" letter-spacing="1.5" fill="var(--ink-3)">ACCELERATES</text>
-          <text x={cx} y={cy + 10} text-anchor="middle" font-family="var(--mono)" font-size="10" letter-spacing="1.5" fill="var(--ink-3)">EACH TURN</text>
+          <text x={cx} y={cy - 6} text-anchor="middle" font-family="var(--mono)" font-size="10" letter-spacing="1.5" fill="var(--ink-3)">{copy.center1}</text>
+          <text x={cx} y={cy + 10} text-anchor="middle" font-family="var(--mono)" font-size="10" letter-spacing="1.5" fill="var(--ink-3)">{copy.center2}</text>
         </svg>
       </div>
       <div class="reveal">
-        <span class="eyebrow">The flywheel</span>
-        <h2 style="margin-top:22px">The payoff isn&rsquo;t linear. It compounds.</h2>
-        <p class="body" style="margin-top:20px;max-width:46ch">
-          Slow Intelligence isn&rsquo;t a one-time fix — it&rsquo;s a flywheel. Each turn makes the next one faster.
-        </p>
+        <span class="eyebrow">{copy.eyebrow}</span>
+        <h2 style="margin-top:22px">{copy.h2}</h2>
+        <p class="body" style="margin-top:20px;max-width:46ch">{copy.lead}</p>
         <ol class="fly-steps">
-          {FLYWHEEL.map((s) => (
+          {copy.steps.map((s) => (
             <li class="fly-step">
               <span class="fly-step-n">{s.n}</span>
               <div><span class="fly-step-t">{s.t}</span><p class="body-sm">{s.b}</p></div>

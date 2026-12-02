@@ -1,20 +1,22 @@
 ---
 import Icon from './Icon.astro';
+import type { Copy } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['quote'];
+}
+const { copy } = Astro.props;
 ---
 <section class="section-pad-sm aquote">
   <div class="wrap">
     <div class="aquote-inner reveal">
       <span class="aquote-mark">&ldquo;</span>
       <p class="aquote-text">
-        The most valuable technology you have is your <em>own mind.</em> Everything else should
-        serve it — not replace it.
+        {copy.before}<em>{copy.em}</em>{copy.after}
       </p>
       <div class="aquote-by">
         <span class="aquote-portrait"><Icon name="user" size={20} /></span>
-        <div>
-          <div class="aquote-name">Sebastian Kuepers</div>
-          <div class="meta">Author, Slow Intelligence</div>
-        </div>
+        <div class="aquote-name">{copy.role}</div>
       </div>
     </div>
   </div>
