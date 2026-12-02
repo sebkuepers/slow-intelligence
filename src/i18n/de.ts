@@ -90,9 +90,9 @@ export const de: Copy = {
     ],
   },
   quote: {
-    before: 'Je langsamer ich als Mensch wurde, desto ',
+    before: 'Je langsamer ich selbst wurde, desto ',
     em: 'schneller',
-    after: ' wurde ich mit Agenten.',
+    after: ' kam ich mit meinen Agenten voran.',
     role: 'Gründer von Slow Intelligence',
   },
   laws: {
@@ -277,7 +277,7 @@ export const de: Copy = {
       },
       {
         q: 'Heißt „slow“ nicht einfach langsamer?',
-        a: 'Nein. „Slow“ meint hier dasselbe wie bei Slow Food: Sorgfalt und Qualität, nicht Trödeln. Wer mit Agenten hetzt, hangelt sich am Ende nur noch von Problem zu Problem. Wer sich vorher über Ziele und Prioritäten klar wird, bekommt bessere Ergebnisse und muss weniger nacharbeiten. Der Gründer sagt es so: Je langsamer ich als Mensch wurde, desto schneller wurde ich mit Agenten.',
+        a: 'Nein. „Slow“ meint hier dasselbe wie bei Slow Food: Sorgfalt und Qualität, nicht Trödeln. Wer mit Agenten hetzt, hangelt sich am Ende nur noch von Problem zu Problem. Wer sich vorher über Ziele und Prioritäten klar wird, bekommt bessere Ergebnisse und muss weniger nacharbeiten. Der Gründer sagt es so: Je langsamer ich selbst wurde, desto schneller kam ich mit meinen Agenten voran.',
       },
       {
         q: 'Was ist die Drift?',
