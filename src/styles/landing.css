@@ -589,3 +589,6 @@ html.no-anim .scn-panel { animation: none !important; }
   .principle, .principle + .principle { padding: 24px 0; border-left: 0; }
   .devices-row { gap: 18px; }
 }
+
+/* The line under the quote says what "slower" means. */
+.aquote-gloss { margin-top: 22px; max-width: 46ch; font-size: var(--t-body-lg); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }

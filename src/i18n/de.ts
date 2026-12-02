@@ -93,6 +93,7 @@ export const de: Copy = {
     before: 'Je langsamer ich selbst wurde, desto ',
     em: 'schneller',
     after: ' kam ich mit meinen Agenten voran.',
+    gloss: 'In Ruhe überlegen, was ich will. Fokussiert bleiben. Mich nicht in den Agenten-Stress hineinziehen lassen.',
     role: 'Gründer von Slow Intelligence',
   },
   laws: {

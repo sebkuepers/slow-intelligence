@@ -77,7 +77,7 @@ export interface Copy {
     labels: [string, string, string];
     verdicts: { max: number; k: string; t: string }[];
   };
-  quote: { before: string; em: string; after: string; role: string };
+  quote: { before: string; em: string; after: string; gloss: string; role: string };
   laws: {
     eyebrow: string;
     h2: string;

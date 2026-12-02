@@ -92,6 +92,7 @@ export const en: Copy = {
     before: 'The slower I became as a human, the ',
     em: 'faster',
     after: ' I got with agents.',
+    gloss: 'Taking the time to think about what I want. Staying focused. Not getting pulled into the agent rush.',
     role: 'Founder, Slow Intelligence',
   },
   laws: {

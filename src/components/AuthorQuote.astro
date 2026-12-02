@@ -13,6 +13,7 @@ const { copy } = Astro.props;
       <p class="aquote-text">
         {copy.before}<em>{copy.em}</em>{copy.after}
       </p>
+      <p class="aquote-gloss">{copy.gloss}</p>
       <div class="aquote-by">
         <span class="aquote-rule"></span>
         <div class="aquote-name">{copy.role}</div>
