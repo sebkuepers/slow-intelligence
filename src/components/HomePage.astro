@@ -11,7 +11,7 @@ import AuthorQuote from '@/components/AuthorQuote.astro';
 import Laws from '@/components/Laws.astro';
 import Human from '@/components/Human.astro';
 import Work from '@/components/Work.astro';
-import BrandMark from '@/components/BrandMark.astro';
+import FirmBlock from '@/components/FirmBlock.astro';
 import Faq from '@/components/Faq.astro';
 import Follow from '@/components/Follow.astro';
 import Footer from '@/components/Footer.astro';
@@ -26,10 +26,10 @@ const copy = getCopy(locale);
 ---
 <BaseLayout locale={locale} documentTitle={copy.documentTitle} description={copy.description} faq={copy.faq.items}>
   <main>
-    <Hero copy={copy.hero} />
+    <Hero copy={copy.hero} locale={locale} />
     <Drift copy={copy.drift} locale={locale} />
     <AuthorQuote copy={copy.quote} />
-    <Premise copy={copy.premise} diagram={copy.diagram} />
+    <Premise copy={copy.premise} diagram={copy.diagram} locale={locale} />
     <Laws copy={copy.laws} />
 
     <section class="section-pad arvemo" id="arvemo">
@@ -75,20 +75,7 @@ const copy = getCopy(locale);
       <div class="wrap"><CheckTeaser locale={locale} variant="end" /></div>
     </section>
 
-    <section class="section-pad" id="firm" style="background:var(--bg-1)">
-      <div class="wrap firm-wrap">
-        <div class="firm-mark reveal" aria-hidden="true"><BrandMark size={360} /></div>
-        <div class="reveal maxw-read">
-          <span class="eyebrow">{copy.firm.eyebrow}</span>
-          <h2 style="margin-top:22px">{copy.firm.h2}</h2>
-          <p class="body" style="margin-top:22px">{copy.firm.lead}</p>
-        </div>
-        <div class="forwith">
-          <address class="body reveal">{SITE.legalName}<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.locality}{copy.countryName && <><br />{copy.countryName}</>}</address>
-          <p class="body reveal"><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={`tel:${SITE.telephoneE164}`}>{SITE.telephone}</a></p>
-        </div>
-      </div>
-    </section>
+    <FirmBlock copy={copy} locale={locale} />
   </main>
   <Footer copy={copy} />
 </BaseLayout>

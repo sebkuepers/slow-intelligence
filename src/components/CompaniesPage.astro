@@ -1,0 +1,248 @@
+---
+/**
+ * "For companies": its own scrolling page. The home page speaks to one person;
+ * this one speaks to an organisation and leads to an intro call (talks and consulting).
+ * The inversion and the flywheel moved here from the first version of the home page.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import DriftFigure from '@/components/DriftFigure.astro';
+import Inversion from '@/components/Inversion.astro';
+import Flywheel from '@/components/Flywheel.astro';
+import ArvemoDevices from '@/components/ArvemoDevices.astro';
+import AgentLogos from '@/components/AgentLogos.astro';
+import AuthorQuote from '@/components/AuthorQuote.astro';
+import Faq from '@/components/Faq.astro';
+import FirmBlock from '@/components/FirmBlock.astro';
+import Footer from '@/components/Footer.astro';
+import { getCopy, type Locale } from '@/i18n';
+import { getCompaniesCopy } from '@/i18n/companies';
+import { checkPath } from '@/i18n/check';
+import { articles, blogPath } from '@/lib/blog';
+import { SITE } from '@/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const site = getCopy(locale);
+const copy = getCompaniesCopy(locale);
+// The two articles written for companies, in the order they are shown.
+const readSlugs = locale === 'de'
+  ? ['ki-freigaben-die-achillesferse-im-unternehmen', 'drift-als-unternehmensrisiko']
+  : ['ai-approvals-the-weak-point-in-companies', 'ai-drift-as-a-business-risk'];
+const all = await articles(locale);
+const reads = readSlugs.map((slug) => all.find((a) => a.slug === slug)).filter((a) => a !== undefined);
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(copy.contact.subject)}`;
+---
+<BaseLayout locale={locale} documentTitle={`${copy.title} — ${SITE.name}`} description={copy.description} alternatePaths={{ en: '/companies/', de: '/de/unternehmen/' }} faq={copy.faq.items}>
+  <main id="top" class="biz">
+    <section class="hero biz-hero">
+      <div class="hero-bg"></div>
+      <div class="wrap hero-inner">
+        <span class="eyebrow">{copy.hero.eyebrow}</span>
+        <h1 style="margin-top:26px">{copy.hero.h1Before}<span class="italic fg-accent">{copy.hero.h1Em}</span>{copy.hero.h1After}</h1>
+        <p class="lead hero-sub">{copy.hero.lead}</p>
+        <div class="hero-actions">
+          <a href={mail} class="btn btn-primary btn-lg">{copy.hero.cta}<Icon name="arrow-right" size={16} /></a>
+          <a href="#fragen" class="btn btn-ghost btn-lg">{copy.hero.second}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad biz-questions" id="fragen">
+      <div class="wrap">
+        <DriftFigure word={copy.questions.figure} direction="fill" />
+        <div class="reveal fig-head">
+          <h2>{copy.questions.h2}</h2>
+          <p class="body">{copy.questions.lead}</p>
+        </div>
+        <ol class="biz-q">
+          {copy.questions.items.map((item, i) => (
+            <li class="reveal" style={`transition-delay:${(i % 3) * 70}ms`}>
+              <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{item.q}</h3>
+              <p class="gloss">{item.s}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <AuthorQuote copy={copy.quote} />
+
+    <Inversion copy={{ ...site.inversion, ...copy.inversion }} />
+    <section class="biz-value" id="wert">
+      <div class="wrap">
+        <DriftFigure word={copy.value.figure} direction="fill" />
+        <div class="reveal maxw-read">
+          <span class="eyebrow">{copy.value.eyebrow}</span>
+          <h2 style="margin-top:22px">{copy.value.h2}</h2>
+        </div>
+        <div class="biz-vs">
+          <div class="reveal biz-vs-row is-less">
+            <p class="biz-vs-word">{copy.value.left.word}</p>
+            <div class="biz-vs-text">
+              <span class="meta">{copy.value.left.tag}</span>
+              <p class="biz-vs-line">{copy.value.left.line}</p>
+              <p class="body">{copy.value.left.p}</p>
+            </div>
+          </div>
+          <p class="biz-vs-mid reveal" aria-hidden="true">{copy.value.vs}</p>
+          <div class="reveal biz-vs-row is-more">
+            <p class="biz-vs-word">{copy.value.right.word}</p>
+            <div class="biz-vs-text">
+              <span class="meta">{copy.value.right.tag}</span>
+              <p class="biz-vs-line">{copy.value.right.line}</p>
+              <ul class="biz-points">
+                {copy.value.right.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="biz-ex">
+          <p class="meta reveal biz-ex-tag">{copy.value.examplesTag}</p>
+          {copy.value.examples.map((ex, i) => (
+            <article class="work-card reveal" style={`transition-delay:${i * 80}ms`}>
+              <span class="meta">{ex.who}</span>
+              <h3>{ex.t}</h3>
+              <p class="gloss">{ex.b}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Flywheel copy={{ ...site.flywheel, ...copy.flywheel }} />
+
+    <section class="section-pad biz-laws" id="regeln">
+      <div class="wrap">
+        <DriftFigure word={copy.laws.figure} direction="fill" />
+        <div class="reveal fig-head">
+          <div>
+            <span class="eyebrow">{copy.drift.eyebrow}</span>
+            <h2 style="margin-top:22px">{copy.drift.h2}</h2>
+          </div>
+          <div>
+            <p class="body">{copy.drift.p}</p>
+            <p class="biz-links">
+              <a href={blogPath(locale)}>{copy.drift.blog}<Icon name="arrow-right" size={14} /></a>
+              <a href={checkPath(locale)}>{copy.drift.check}<Icon name="arrow-right" size={14} /></a>
+            </p>
+          </div>
+        </div>
+        <p class="eyebrow reveal biz-laws-eyebrow">{copy.laws.eyebrow}</p>
+        <div class="biz-lawlist">
+          {copy.laws.items.map((item, i) => (
+            <div class="reveal biz-lawrow">
+              <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+              <p class="biz-rule">{item.rule}</p>
+              <p class="body">{item.org}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {reads.length > 0 && (
+      <section class="section-pad biz-read" id="lesen">
+        <div class="wrap">
+          <div class="reveal biz-read-head">
+            <div>
+              <span class="eyebrow">{copy.read.eyebrow}</span>
+              <h2 style="margin-top:22px">{copy.read.h2}</h2>
+            </div>
+            <a href={blogPath(locale)} class="biz-read-all">{copy.read.all}<Icon name="arrow-right" size={14} /></a>
+          </div>
+          <div class="biz-read-grid">
+            {reads.map((a, i) => (
+              <a href={blogPath(locale, a.slug)} class="biz-read-card reveal" style={`transition-delay:${i * 80}ms`}>
+                <span class="biz-read-img" style={`background-image:url(/rooms/${a.data.room}.jpg)`}></span>
+                <span class="biz-read-body">
+                  <span class="meta">{copy.read.tag}</span>
+                  <span class="biz-read-title">{a.data.title}</span>
+                  <span class="gloss">{a.data.description}</span>
+                  <span class="biz-read-more">{copy.read.more}<Icon name="arrow-right" size={14} /></span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section-pad biz-teams" id="teams">
+      <div class="wrap biz-teams-grid">
+        <div class="reveal">
+          <span class="eyebrow" style="color:var(--signal-text)">{copy.teams.eyebrow}</span>
+          <h2 style="margin-top:22px">{copy.teams.h2}</h2>
+          <p class="body" style="margin-top:22px">{copy.teams.p}</p>
+          <ul class="biz-points">
+            {copy.teams.points.map((point) => <li>{point}</li>)}
+          </ul>
+          <p style="margin-top:32px"><a href={SITE.productUrl} class="btn btn-primary btn-lg" target="_blank" rel="noopener">{copy.teams.cta}<Icon name="arrow-right" size={16} /></a></p>
+        </div>
+        <div class="reveal"><ArvemoDevices locale={locale} alt={copy.teams.alt} /></div>
+        <div class="reveal biz-agents">
+          <p class="meta">{copy.teams.agents}</p>
+          <AgentLogos own={copy.teams.agentsOwn} companies />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad biz-offer" id="angebot">
+      <div class="wrap">
+        <DriftFigure word={copy.offer.figure} direction="fill" />
+        <div class="reveal fig-head">
+          <div>
+            <span class="eyebrow">{copy.offer.eyebrow}</span>
+            <h2 style="margin-top:22px">{copy.offer.h2}</h2>
+          </div>
+        </div>
+        <div class="biz-grid3">
+          {copy.offer.items.map((item, i) => (
+            <article class="work-card reveal" style={`transition-delay:${i * 80}ms`}>
+              <span class="sense-n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{item.t}</h3>
+              <p class="gloss">{item.b}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="wrap biz-route">
+        <div class="reveal maxw-read">
+          <span class="eyebrow">{copy.route.eyebrow}</span>
+          <h2 style="margin-top:22px">{copy.route.h2}</h2>
+        </div>
+        <ol class="biz-route-list">
+          {copy.route.steps.map((step, i) => (
+            <li class="reveal" style={`transition-delay:${i * 70}ms`}>
+              <span class="biz-route-node" aria-hidden="true"></span>
+              <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{step.t}</h3>
+              <p class="gloss">{step.b}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="meta reveal biz-route-note">{copy.route.note}</p>
+      </div>
+    </section>
+
+    <Faq copy={copy.faq} />
+
+    <section class="biz-contact" id="kontakt">
+      <div class="wrap reveal">
+        <span class="eyebrow">{copy.contact.eyebrow}</span>
+        <h2 style="margin-top:22px">{copy.contact.h2}</h2>
+        <p class="lead" style="margin-top:22px">{copy.contact.p}</p>
+        <div class="hero-actions">
+          <a href={mail} class="btn btn-primary btn-lg">{copy.contact.cta}<Icon name="arrow-right" size={16} /></a>
+          <span class="biz-phone">{copy.contact.phone} <a href={`tel:${SITE.telephoneE164}`}>{SITE.telephone}</a></span>
+        </div>
+      </div>
+    </section>
+
+    <FirmBlock copy={site} locale={locale} />
+  </main>
+  <Footer copy={site} />
+</BaseLayout>

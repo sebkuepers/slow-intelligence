@@ -1,14 +1,17 @@
 ---
 /**
  * Hero — hook + author. The background is the empty room (see .hero-bg).
+ * Two actions only: the product, and the Drift Check. The sections are in the nav.
  */
 import Icon from './Icon.astro';
-import type { Copy } from '@/i18n/types';
+import type { Copy, Locale } from '@/i18n/types';
+import { checkPath, getCheckCopy } from '@/i18n/check';
 
 interface Props {
   copy: Copy['hero'];
+  locale: Locale;
 }
-const { copy } = Astro.props;
+const { copy, locale } = Astro.props;
 ---
 <section class="hero" id="top">
   <div class="hero-bg"></div>
@@ -23,8 +26,7 @@ const { copy } = Astro.props;
       <a href="#arvemo" class="btn btn-primary btn-lg">
         {copy.ctaProduct}<Icon name="arrow-down" size={16} />
       </a>
-      <a href="#drift" class="btn btn-ghost btn-lg">{copy.ctaPhilosophy}</a>
-      <a href="#work" class="btn btn-ghost btn-lg">{copy.ctaWork}</a>
+      <a href={checkPath(locale)} class="btn btn-ghost btn-lg">{getCheckCopy(locale).teaser.cta}</a>
     </div>
     <div class="hero-author">
       <span class="hero-author-dot"></span>

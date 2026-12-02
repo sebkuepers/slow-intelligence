@@ -1,0 +1,33 @@
+---
+/**
+ * The closing block of a page: the firm, its address and how to reach it.
+ * Used at the end of the home page and of the companies page.
+ */
+import BrandMark from './BrandMark.astro';
+import type { Copy, Locale } from '@/i18n/types';
+import Icon from './Icon.astro';
+import { getDeckCopy, deckPath } from '@/i18n/deck';
+import { SITE } from '@/site';
+
+interface Props {
+  copy: Copy;
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const deck = getDeckCopy(locale);
+---
+<section class="section-pad" id="firm" style="background:var(--bg-1)">
+  <div class="wrap firm-wrap">
+    <div class="firm-mark reveal" aria-hidden="true"><BrandMark size={360} /></div>
+    <div class="reveal maxw-read">
+      <span class="eyebrow">{copy.firm.eyebrow}</span>
+      <h2 style="margin-top:22px">{copy.firm.h2}</h2>
+      <p class="body" style="margin-top:22px">{copy.firm.lead}</p>
+      <p class="firm-deck"><a href={deckPath(locale)} class="btn btn-secondary btn-lg">{deck.button}<Icon name="arrow-right" size={16} /></a></p>
+    </div>
+    <div class="forwith">
+      <address class="body reveal">{SITE.legalName}<br />{SITE.address.street}<br />{SITE.address.postalCode} {SITE.address.locality}{copy.countryName && <><br />{copy.countryName}</>}</address>
+      <p class="body reveal"><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={`tel:${SITE.telephoneE164}`}>{SITE.telephone}</a></p>
+    </div>
+  </div>
+</section>

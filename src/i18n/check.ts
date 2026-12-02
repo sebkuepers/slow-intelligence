@@ -8,6 +8,9 @@ import type { Locale } from './types';
 export interface CheckCopy {
   title: string;
   description: string;
+  /** Share image of the check (public/og-check-*.png) and its alt text. */
+  ogImage: string;
+  ogImageAlt: string;
   /** h1Hollow: the part of h1 whose letters lose their fill. */
   intro: { eyebrow: string; h1: string; h1Hollow: string; lead: string; by: string; time: string; start: string };
   dims: { key: string; name: string; practice: string }[];
@@ -40,6 +43,8 @@ export interface CheckCopy {
 const de: CheckCopy = {
   title: 'Drift-Check',
   description: 'Sechzehn Fragen dazu, was du an KI abgibst und was bei dir bleibt.',
+  ogImage: '/og-check-de.png',
+  ogImageAlt: 'Drift-Check von Slow Intelligence: „Was gibst du schon an KI ab, ohne es zu merken?“ vor einem dunklen, facettierten Raum.',
   intro: {
     eyebrow: 'Drift-Check',
     h1: 'Was gibst du schon an KI ab, ohne es zu merken?',
@@ -140,6 +145,8 @@ const de: CheckCopy = {
 const en: CheckCopy = {
   title: 'Drift Check',
   description: 'Sixteen questions about what you hand to AI and what stays with you.',
+  ogImage: '/og-check-en.png',
+  ogImageAlt: 'Drift Check by Slow Intelligence: “What are you already handing to AI without noticing?” in front of a dark faceted room.',
   intro: {
     eyebrow: 'Drift Check',
     h1: 'What are you already handing to AI without noticing?',

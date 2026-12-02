@@ -17,7 +17,7 @@ export const de: Copy = {
     faq: 'Fragen',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
-    blog: 'Artikel',
+    blog: 'Blog',
     follow: 'Newsletter',
     language: 'Sprache',
     product: 'Das Produkt',
@@ -33,8 +33,6 @@ export const de: Copy = {
     leadEm: 'mit',
     leadAfter:
       ' dir arbeiten, und du behältst das Ruder in der Hand. Dafür bauen wir Produkte. Arvemo ist das erste.',
-    ctaWork: 'Das Studio',
-    ctaPhilosophy: 'Die Haltung',
     ctaProduct: 'Arvemo',
     bylineRole: 'Gründer & Geschäftsführer',
     scroll: 'Weiterlesen',
@@ -76,6 +74,8 @@ export const de: Copy = {
     figH: 'Je mehr Zeit du dir zum Nachdenken nimmst, desto klarer wird das Signal.',
     figBody:
       'Schieb den Regler. Wer schnell und ungeprüft abgibt, bekommt Rauschen. Wer sich ein eigenes Urteil bildet, bekommt ein Ergebnis, hinter dem er stehen kann.',
+    blogText: 'Was die Forschung dazu zeigt, steht im Blog.',
+    blogLink: 'Zum Blog',
   },
   diagram: {
     aria: 'Zeit zum Nachdenken',
@@ -109,15 +109,15 @@ export const de: Copy = {
       },
       {
         n: '02',
-        t: 'Das Gesetz der Absicht',
-        rule: ['Erst das ', 'Warum', ', dann das ', 'Wie', '.'],
-        gloss: 'Erst das Ziel, dann das Werkzeug. Mach dir klar, was du erreichen willst, und such dir dann die Mittel.',
+        t: 'Das Gesetz des Standpunkts',
+        rule: ['Leg dich erst ', 'selbst fest', ', dann frag die KI.'],
+        gloss: 'Wer zuerst fragt, übernimmt leicht die Antwort. Wer sich vorher festlegt, vergleicht zwei Meinungen.',
       },
       {
         n: '03',
-        t: 'Das Gesetz des Ausgleichs',
-        rule: ['Für alles, was KI dir abnimmt, stärkst du bewusst eine ', 'eigene Fähigkeit', '.'],
-        gloss: 'Lass dir Arbeit abnehmen – und trainiere gezielt das, was du sonst dabei geübt hättest.',
+        t: 'Das Gesetz des Urteils',
+        rule: ['Gib nichts frei, was du ', 'nicht verstanden', ' hast.'],
+        gloss: 'Zu lang, zu kompliziert, wird schon passen: Genau dort beginnt die Drift. Was du nicht beurteilen kannst, lass dir kürzen oder erklären, bevor du zustimmst.',
       },
     ],
   },
@@ -293,7 +293,7 @@ export const de: Copy = {
       },
       {
         q: 'Welche Fähigkeiten sollte ich nicht an KI abgeben?',
-        a: 'Die, die du behalten willst. Was dich ausmacht, machst du weiter selbst – auch wenn KI schneller wäre. Erst das Warum, dann das Wie. Und für alles, was KI dir abnimmt, stärkst du bewusst eine eigene Fähigkeit.',
+        a: 'Die, die du behalten willst. Was dich ausmacht, machst du weiter selbst – auch wenn KI schneller wäre. Bei allem anderen gilt: Leg dich erst selbst fest, dann frag die KI. Und gib nichts frei, was du nicht verstanden hast.',
       },
       {
         q: 'Wie nutze ich KI, ohne dabei etwas zu verlernen?',
@@ -378,6 +378,8 @@ export const de: Copy = {
     lead: 'Die Gedanken hinter der Praxis, aufgeschrieben, während sie Gestalt annehmen.',
     back: 'Alle Artikel',
     published: 'Veröffentlicht',
+    endTag: 'Unsere Lösung gegen die Drift',
+    endText: 'Drift beginnt, wenn Agenten mehr liefern, als du lesen kannst. Arvemo verdichtet ihre Ergebnisse auf das, was du für die Entscheidung brauchst: die Kernaussagen, die Belege und die Widersprüche zu deinen Zielen.',
   },
   privacy: {
     eyebrow: 'Rechtliches',

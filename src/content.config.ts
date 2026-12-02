@@ -14,6 +14,14 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    /** Set when the text changed after publication. */
+    updated: z.coerce.date().optional(),
+    /** Slug of the same article in the other language: links the two for readers and search engines. */
+    translation: z.string().optional(),
+    /** Room image behind the headline: a file name from public/rooms, without .jpg. */
+    room: z.enum(['intro-room', 'room-1-ahead', 'room-6-apse', 'room-7-horizon', 'signin-room']).default('intro-room'),
+    /** Place in the list, lowest first. Articles without one follow, newest first. */
+    order: z.number().default(99),
     draft: z.boolean().default(false),
   }),
 });

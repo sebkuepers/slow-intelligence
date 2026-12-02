@@ -13,6 +13,8 @@ interface Props {
   documentTitle?: string;
   description?: string;
   ogImage?: string;
+  /** Alt text for a page's own share image. Falls back to the site's. */
+  ogImageAlt?: string;
   ogType?: 'website' | 'article';
   faq?: FaqItem[];
   /** Hide the fixed scroll-progress + top bar (e.g. on the 404 page). */
@@ -23,6 +25,8 @@ interface Props {
   alternates?: boolean;
   /** Paths for this page's language versions. Defaults to the two homepages. */
   alternatePaths?: { en: string; de: string };
+  /** Marks the page as an article for search engines (BlogPosting). */
+  article?: { headline: string; published: Date; modified?: Date };
 }
 
 const {
@@ -30,13 +34,17 @@ const {
   documentTitle,
   description,
   ogImage = SITE.ogImage,
+  ogImageAlt,
   ogType = 'website',
   faq = [],
   chrome = true,
   noindex = false,
   alternates = true,
   alternatePaths = { en: '/', de: '/de/' },
+  article,
 } = Astro.props;
+// Only pages that name their own language versions tell the top bar where the switch leads.
+const twinPaths = Astro.props.alternatePaths;
 
 const copy = getCopy(locale);
 const pageTitle = documentTitle ?? copy.documentTitle;
@@ -66,7 +74,7 @@ const jsonLd = {
         width: 512,
         height: 512,
       },
-      image: ogImageUrl,
+      image: new URL(SITE.ogImage, SITE.url).href,
       email: SITE.email,
       telephone: SITE.telephoneE164,
       address: {
@@ -102,6 +110,23 @@ const jsonLd = {
       about: { '@id': `${SITE.url}/#organization` },
       inLanguage: locale,
     },
+    ...(article
+      ? [
+          {
+            '@type': 'BlogPosting',
+            '@id': `${canonical}#article`,
+            headline: article.headline,
+            description: pageDescription,
+            datePublished: article.published.toISOString(),
+            dateModified: (article.modified ?? article.published).toISOString(),
+            inLanguage: locale,
+            image: ogImageUrl,
+            mainEntityOfPage: { '@id': `${canonical}#webpage` },
+            author: { '@id': `${SITE.url}/#organization` },
+            publisher: { '@id': `${SITE.url}/#organization` },
+          },
+        ]
+      : []),
     ...(faq.length
       ? [
           {
@@ -148,6 +173,8 @@ const jsonLd = {
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content={ogType} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article?.modified && <meta property="article:modified_time" content={article.modified.toISOString()} />}
     <meta property="og:locale" content={copy.ogLocale} />
     {alternates && <meta property="og:locale:alternate" content={alternateLocale} />}
     <meta property="og:site_name" content={SITE.name} />
@@ -159,12 +186,12 @@ const jsonLd = {
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content={String(SITE.ogImageWidth)} />
     <meta property="og:image:height" content={String(SITE.ogImageHeight)} />
-    <meta property="og:image:alt" content={copy.ogImageAlt} />
+    <meta property="og:image:alt" content={ogImageAlt ?? copy.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={copy.ogImageAlt} />
+    <meta name="twitter:image:alt" content={ogImageAlt ?? copy.ogImageAlt} />
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 
     <!-- Fonts are self-hosted (src/styles/fonts.css → public/fonts). Preload the two that paint first. -->
@@ -172,7 +199,7 @@ const jsonLd = {
     <link rel="preload" href="/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    {chrome && <TopChrome locale={locale} />}
+    {chrome && <TopChrome locale={locale} twinPaths={twinPaths} />}
     <slot />
   </body>
 </html>

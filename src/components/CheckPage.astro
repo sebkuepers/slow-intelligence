@@ -38,7 +38,7 @@ const h1After = h1At < 0 ? '' : copy.intro.h1.slice(h1At + copy.intro.h1Hollow.l
 const h1Words = h1At < 0 ? [] : copy.intro.h1Hollow.split(' ');
 const h1Offsets = h1Words.map((_, w) => h1Words.slice(0, w).join('').length);
 ---
-<BaseLayout locale={locale} documentTitle={`${copy.title} — ${SITE.name}`} description={copy.description} alternatePaths={{ en: '/check/', de: '/de/check/' }}>
+<BaseLayout locale={locale} documentTitle={`${copy.title} — ${SITE.name}`} description={copy.description} ogImage={copy.ogImage} ogImageAlt={copy.ogImageAlt} alternatePaths={{ en: '/check/', de: '/de/check/' }}>
   <main class="check" id="top" data-check>
     <section class="hero check-intro" data-step="intro">
       <div class="hero-bg"></div>

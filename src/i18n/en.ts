@@ -17,7 +17,7 @@ export const en: Copy = {
     faq: 'Questions',
     imprint: 'Imprint',
     privacy: 'Privacy',
-    blog: 'Articles',
+    blog: 'Blog',
     follow: 'Newsletter',
     language: 'Language',
     product: 'The product',
@@ -33,8 +33,6 @@ export const en: Copy = {
     leadEm: 'with',
     leadAfter:
       ' AI and stay in charge of it. We make the case for that way of working, and we build the products that make it possible. Arvemo is the first.',
-    ctaWork: 'The studio',
-    ctaPhilosophy: 'The philosophy',
     ctaProduct: 'Arvemo',
     bylineRole: 'Founder & managing director',
     scroll: 'Scroll',
@@ -75,6 +73,8 @@ export const en: Copy = {
     figH: 'The slower you let the thinking go, the clearer the signal becomes.',
     figBody:
       'Drag the control. Fast, unexamined delegation leaves you with scattered noise; deliberate human judgment resolves it into something you can stand behind.',
+    blogText: 'What the research shows is on the blog.',
+    blogLink: 'To the blog',
   },
   diagram: {
     aria: 'Deliberation time',
@@ -108,15 +108,15 @@ export const en: Copy = {
       },
       {
         n: '02',
-        t: 'The Law of Intent',
-        rule: ['Always know ', 'why', ' before you know ', 'how', '.'],
-        gloss: 'Purpose comes before tooling. Decide what you’re really trying to achieve, then choose the means.',
+        t: 'The Law of Your Own View',
+        rule: ['Make up ', 'your own mind', ' first, then ask AI.'],
+        gloss: 'Ask first and you tend to adopt the answer. Decide first and you have two opinions to compare.',
       },
       {
         n: '03',
-        t: 'The Law of Balance',
-        rule: ['For every convenience AI provides, cultivate a corresponding ', 'human strength', '.'],
-        gloss: 'Let the machine take a load off — and deliberately build the muscle that load was keeping strong.',
+        t: 'The Law of Judgment',
+        rule: ['Never approve what you have ', 'not understood', '.'],
+        gloss: 'Too long, too complicated, it will be fine: that is where the drift starts. If you cannot judge it, have it shortened or explained before you agree.',
       },
     ],
   },
@@ -251,7 +251,7 @@ export const en: Copy = {
       },
       {
         q: 'Which skills should I not hand to AI?',
-        a: 'Any capability you wish to keep. If a skill matters to who you are, keep your hands on it, even when AI could do it faster. Know why you are doing the work before you choose the tool. For every convenience AI gives you, build the human strength that convenience was carrying.',
+        a: 'Any capability you wish to keep. If a skill matters to who you are, keep your hands on it, even when AI could do it faster. For everything else: make up your own mind first, then ask AI. And never approve what you have not understood.',
       },
       {
         q: 'How do I use AI without losing the skill?',
@@ -337,6 +337,8 @@ export const en: Copy = {
     lead: 'The thinking behind the practice, written down as it takes shape.',
     back: 'All articles',
     published: 'Published',
+    endTag: 'Our answer to the drift',
+    endText: 'Drift starts when agents produce more than you can read. Arvemo condenses their results to what you need to decide: the key claims, the evidence, and where it contradicts your goals.',
   },
   privacy: {
     eyebrow: 'Legal notice',

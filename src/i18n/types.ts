@@ -36,8 +36,6 @@ export interface Copy {
     leadBefore: string;
     leadEm: string;
     leadAfter: string;
-    ctaWork: string;
-    ctaPhilosophy: string;
     ctaProduct: string;
     bylineRole: string;
     scroll: string;
@@ -69,6 +67,9 @@ export interface Copy {
     fig: string;
     figH: string;
     figBody: string;
+    /** Link to the blog under the diagram text. */
+    blogText: string;
+    blogLink: string;
   };
   diagram: {
     aria: string;
@@ -197,6 +198,9 @@ export interface Copy {
     lead: string;
     back: string;
     published: string;
+    /** Arvemo under every article: a tag line and a few lines of text. */
+    endTag: string;
+    endText: string;
   };
   privacy: {
     eyebrow: string;

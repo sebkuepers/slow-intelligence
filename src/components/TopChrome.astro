@@ -11,9 +11,12 @@ import { getCopy, homePath, type Locale } from '@/i18n';
 import { articles, blogPath } from '@/lib/blog';
 import { SITE } from '@/site';
 import { checkPath, getCheckCopy } from '@/i18n/check';
+import { companiesPath, getCompaniesCopy } from '@/i18n/companies';
 
 interface Props {
   locale?: Locale;
+  /** This page in both languages, when the page knows it (articles do). */
+  twinPaths?: { en: string; de: string };
 }
 const locale = Astro.props.locale ?? 'en';
 const copy = getCopy(locale);
@@ -26,18 +29,28 @@ const twins: [string, string][] = [
   ['/imprint/', '/de/impressum/'],
   ['/privacy/', '/de/datenschutz/'],
   ['/check/', '/de/check/'],
+  ['/companies/', '/de/unternehmen/'],
 ];
 const twin = twins.find(([en, de]) => clean === en || clean === de);
-const enHref = twin ? twin[0] : homePath('en');
-const deHref = twin ? twin[1] : homePath('de');
+const enHref = Astro.props.twinPaths?.en ?? (twin ? twin[0] : homePath('en'));
+const deHref = Astro.props.twinPaths?.de ?? (twin ? twin[1] : homePath('de'));
 const to = (hash: string) => (onHome ? hash : `${home}${hash}`);
 const hasArticles = (await articles(locale)).length > 0;
-const links = [
+// Two audiences, two pages: the home page speaks to one person, the companies page to an organisation.
+const biz = getCompaniesCopy(locale);
+const bizHref = companiesPath(locale);
+const onBiz = clean === bizHref;
+const bizMail = `mailto:${SITE.email}?subject=${encodeURIComponent(biz.contact.subject)}`;
+const links = onBiz ? [
+  { href: '#fragen', label: biz.nav.questions },
+  { href: '#inversion', label: biz.nav.inversion },
+  { href: '#teams', label: biz.nav.teams },
+  { href: '#angebot', label: biz.nav.offer },
+] : [
   { href: to('#drift'), label: copy.nav.philosophy },
   { href: to('#arvemo'), label: copy.nav.product },
   { href: to('#work'), label: copy.nav.work },
   { href: checkPath(locale), label: getCheckCopy(locale).teaser.nav },
-  ...(hasArticles ? [{ href: blogPath(locale), label: copy.nav.blog }] : []),
   ...(SITE.show.follow ? [{ href: to('#follow'), label: copy.nav.follow }] : []),
 ];
 ---
@@ -47,21 +60,34 @@ const links = [
     <BrandMark size={26} />
     <span class="name">Slow Intelligence</span>
   </a>
-  <div class="top-actions">
+  <div class="top-center">
+    <nav class="audience" aria-label={biz.nav.audience}>
+      <a href={home} aria-current={onBiz ? undefined : 'true'}>{biz.nav.you}</a>
+      <a href={bizHref} aria-current={onBiz ? 'true' : undefined}>{biz.nav.self}</a>
+    </nav>
     <nav class="topnav" aria-label={copy.nav.main}>
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
+  </div>
+  <div class="top-actions">
+    {hasArticles && <a href={blogPath(locale)} class="top-blog" aria-current={clean.startsWith(blogPath(locale)) ? 'true' : undefined}>{copy.nav.blog}</a>}
     <nav class="lang" aria-label={copy.nav.language}>
       <a href={enHref} hreflang="en" lang="en" data-set-lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
       <a href={deHref} hreflang="de" lang="de" data-set-lang="de" aria-current={locale === 'de' ? 'true' : undefined}>DE</a>
     </nav>
-    <a href={to('#arvemo')} class="topcta">
-      Arvemo<Icon name="arrow-right" size={15} />
-    </a>
+    {onBiz ? (
+      <a href={bizMail} class="topcta">{biz.nav.cta}<Icon name="arrow-right" size={15} /></a>
+    ) : (
+      <a href={to('#arvemo')} class="topcta">
+        Arvemo<Icon name="arrow-right" size={15} />
+      </a>
+    )}
     <details class="topmenu" data-topmenu>
       <summary>{copy.nav.menu}</summary>
       <nav class="topmenu-panel" aria-label={copy.nav.main}>
+        <a href={onBiz ? home : bizHref} class="topmenu-audience">{onBiz ? biz.nav.you : biz.nav.self}</a>
         {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        {hasArticles && <a href={blogPath(locale)}>{copy.nav.blog}</a>}
       </nav>
     </details>
   </div>

@@ -1,12 +1,15 @@
 ---
 import Diagram from './Diagram.astro';
-import type { Copy } from '@/i18n/types';
+import Icon from './Icon.astro';
+import { blogPath } from '@/lib/blog';
+import type { Copy, Locale } from '@/i18n/types';
 
 interface Props {
   copy: Copy['premise'];
   diagram: Copy['diagram'];
+  locale: Locale;
 }
-const { copy, diagram } = Astro.props;
+const { copy, diagram, locale } = Astro.props;
 ---
 <section class="section-pad" id="premise">
   <div class="wrap">
@@ -34,6 +37,7 @@ const { copy, diagram } = Astro.props;
         <span class="meta" style="color:var(--accent)">{copy.fig}</span>
         <h3 style="margin-top:18px;max-width:16ch">{copy.figH}</h3>
         <p class="body" style="margin-top:18px;max-width:42ch">{copy.figBody}</p>
+        <p class="premise-blog">{copy.blogText}{' '}<a href={blogPath(locale)}>{copy.blogLink}<Icon name="arrow-right" size={14} /></a></p>
       </div>
       <div class="reveal">
         <Diagram copy={diagram} />

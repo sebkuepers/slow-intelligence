@@ -1,0 +1,226 @@
+---
+/**
+ * The slide deck: ten full-screen slides. Scroll through it alone, or present it
+ * with the arrow keys and full screen. Each slide snaps into place.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BrandMark from '@/components/BrandMark.astro';
+import Icon from '@/components/Icon.astro';
+import ArvemoDevices from '@/components/ArvemoDevices.astro';
+import AgentLogos from '@/components/AgentLogos.astro';
+import { getCompaniesCopy, companiesPath } from '@/i18n/companies';
+import { getDeckCopy, deckPath } from '@/i18n/deck';
+import type { Locale } from '@/i18n';
+import { SITE } from '@/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = getDeckCopy(locale);
+const biz = getCompaniesCopy(locale);
+const other: Locale = locale === 'de' ? 'en' : 'de';
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(biz.contact.subject)}`;
+const total = 10;
+const n = (i: number) => String(i).padStart(2, '0');
+---
+<BaseLayout locale={locale} chrome={false} documentTitle={`${copy.title} — ${SITE.name}`} description={copy.description} alternatePaths={{ en: '/deck/', de: '/de/deck/' }}>
+  <header class="deck-bar">
+    <a href={companiesPath(locale)} class="deck-brand" aria-label={copy.ui.back}>
+      <BrandMark size={24} />
+      <span>Slow Intelligence</span>
+    </a>
+    <div class="deck-tools">
+      <a href={deckPath(other)} hreflang={other} class="deck-tool">{copy.ui.other}</a>
+      <button type="button" class="deck-tool" data-deck-full>{copy.ui.full}</button>
+      <a href={companiesPath(locale)} class="deck-tool">{copy.ui.back}</a>
+    </div>
+  </header>
+
+  <main class="deck" data-deck>
+    <section class="slide slide-room" style="--room:url(/rooms/intro-room.jpg)">
+      <div class="slide-in">
+        <span class="eyebrow">{copy.cover.eyebrow}</span>
+        <h1 class="slide-h1">{copy.cover.before}<span class="italic fg-accent">{copy.cover.em}</span>{copy.cover.after}</h1>
+        <p class="slide-lead">{copy.cover.lead}</p>
+        <p class="meta slide-hint">{copy.ui.hint}</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-in slide-split">
+        <div>
+          <span class="eyebrow">{copy.drift.tag}</span>
+          <h2 class="slide-h2">{copy.drift.h}</h2>
+          <p class="slide-lead">{copy.drift.p}</p>
+        </div>
+        <ul class="slide-list">
+          {copy.drift.signs.map((sign) => <li>{sign}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-in">
+        <span class="eyebrow">{copy.research.tag}</span>
+        <h2 class="slide-h2">{copy.research.h}</h2>
+        <div class="slide-stats">
+          {copy.research.items.map((item) => (
+            <div class="slide-stat">
+              <p class="slide-num">{item.from && <><span class="from">{item.from}</span><Icon name="arrow-right" size={22} /></>}<span>{item.to}</span></p>
+              <p class="slide-stat-label">{item.label}</p>
+              <p class="meta">{item.source}</p>
+            </div>
+          ))}
+        </div>
+        <p class="meta slide-note">{copy.research.note}</p>
+      </div>
+    </section>
+
+    <section class="slide slide-room" style="--room:url(/rooms/room-6-apse.jpg)">
+      <div class="slide-in">
+        <span class="eyebrow">{copy.stance.tag}</span>
+        <p class="slide-quote">{copy.stance.before}<em>{copy.stance.em}</em>{copy.stance.after}</p>
+        <p class="slide-by"><span></span>{copy.stance.role}</p>
+        <p class="slide-lead">{copy.stance.p}</p>
+      </div>
+    </section>
+
+    <section class="slide slide-room" style="--room:url(/rooms/room-1-ahead.jpg)">
+      <div class="slide-in">
+        <span class="eyebrow">{copy.value.tag}</span>
+        <h2 class="slide-h2">{copy.value.h}</h2>
+        <div class="slide-vs">
+          <div class="is-less">
+            <p class="slide-vs-word">{copy.value.less}</p>
+            <p class="slide-vs-line">{copy.value.lessLine}</p>
+          </div>
+          <span class="slide-vs-mid" aria-hidden="true">{copy.value.vs}</span>
+          <div class="is-more">
+            <p class="slide-vs-word">{copy.value.more}</p>
+            <p class="slide-vs-line">{copy.value.moreLine}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-in">
+        <span class="eyebrow">{copy.rules.tag}</span>
+        <h2 class="slide-h2">{copy.rules.h}</h2>
+        <ol class="slide-rules">
+          {copy.rules.items.map((item, i) => (
+            <li>
+              <span class="meta">{n(i + 1)}</span>
+              <p class="slide-rule">{item.rule}</p>
+              <p class="slide-rule-org">{item.org}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-in">
+        <span class="eyebrow">{copy.offer.tag}</span>
+        <h2 class="slide-h2">{copy.offer.h}</h2>
+        <div class="slide-cards">
+          {copy.offer.items.map((item, i) => (
+            <article class="work-card">
+              <span class="meta">{n(i + 1)}</span>
+              <h3>{item.t}</h3>
+              <p class="gloss">{item.b}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="slide slide-room" style="--room:url(/rooms/room-7-horizon.jpg)">
+      <div class="slide-in slide-split slide-arvemo">
+        <div>
+          <span class="eyebrow" style="color:var(--signal-text)">Arvemo · {copy.arvemo.tag}</span>
+          <h2 class="slide-h2">{copy.arvemo.before}<em>{copy.arvemo.em}</em>{copy.arvemo.after}</h2>
+          <p class="slide-lead">{copy.arvemo.p}</p>
+          <p class="meta slide-agents">{copy.arvemo.agents}</p>
+          <AgentLogos own={biz.teams.agentsOwn} companies />
+        </div>
+        <div class="slide-devices"><ArvemoDevices locale={locale} alt={copy.arvemo.alt} /></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-in">
+        <span class="eyebrow">{copy.route.tag}</span>
+        <h2 class="slide-h2">{copy.route.h}</h2>
+        <ol class="slide-route">
+          {copy.route.steps.map((step, i) => (
+            <li>
+              <span class="biz-route-node" aria-hidden="true"></span>
+              <span class="meta">{n(i + 1)}</span>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="meta slide-note">{copy.route.note}</p>
+      </div>
+    </section>
+
+    <section class="slide slide-room" style="--room:url(/rooms/signin-room.jpg)">
+      <div class="slide-in slide-split">
+        <div>
+          <span class="eyebrow">{copy.contact.tag}</span>
+          <h2 class="slide-h1">{copy.contact.h}</h2>
+          <p class="slide-lead">{copy.contact.p}</p>
+          <p class="slide-actions"><a href={mail} class="btn btn-primary btn-lg">{biz.contact.cta}<Icon name="arrow-right" size={16} /></a></p>
+        </div>
+        <address class="slide-address">
+          <BrandMark size={72} />
+          <span>{SITE.legalName}</span>
+          <span>{SITE.address.street}, {SITE.address.postalCode} {SITE.address.locality}</span>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <a href={`tel:${SITE.telephoneE164}`}>{SITE.telephone}</a>
+          <a href={companiesPath(locale)}>{copy.contact.site}</a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <nav class="deck-nav" aria-label={copy.title}>
+    <button type="button" data-deck-prev aria-label={copy.ui.prev}><Icon name="arrow-right" size={16} /></button>
+    <span class="meta" aria-live="polite"><span data-deck-now>01</span> / {n(total)}</span>
+    <button type="button" data-deck-next aria-label={copy.ui.next}><Icon name="arrow-right" size={16} /></button>
+  </nav>
+</BaseLayout>
+
+<script>
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-deck] .slide'));
+  const now = document.querySelector<HTMLElement>('[data-deck-now]');
+  let current = 0;
+  const go = (index: number) => {
+    const target = slides[Math.max(0, Math.min(slides.length - 1, index))];
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const watch = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      current = slides.indexOf(entry.target as HTMLElement);
+      if (now) now.textContent = String(current + 1).padStart(2, '0');
+    }
+  }, { threshold: 0.6 });
+  slides.forEach((slide) => watch.observe(slide));
+  document.querySelector('[data-deck-prev]')?.addEventListener('click', () => go(current - 1));
+  document.querySelector('[data-deck-next]')?.addEventListener('click', () => go(current + 1));
+  document.querySelector('[data-deck-full]')?.addEventListener('click', () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen?.();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(event.key)) { event.preventDefault(); go(current + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) { event.preventDefault(); go(current - 1); }
+    else if (event.key === 'Home') { event.preventDefault(); go(0); }
+    else if (event.key === 'End') { event.preventDefault(); go(slides.length - 1); }
+    else if (event.key === 'f' || event.key === 'F') document.querySelector<HTMLElement>('[data-deck-full]')?.click();
+  });
+</script>
