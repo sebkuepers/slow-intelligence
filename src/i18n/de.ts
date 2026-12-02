@@ -5,7 +5,7 @@ export const de: Copy = {
   ogLocale: 'de_DE',
   documentTitle: 'Slow Intelligence — Nutze KI, um mehr aus dir zu machen',
   description:
-    'Ein AI Studio aus Berlin. Wir bauen Produkte, mit denen Menschen mit KI arbeiten und das Steuer behalten. Arvemo ist das erste.',
+    'Ein AI Studio aus Berlin. Wir bauen Produkte, mit denen Menschen mit KI arbeiten und das Ruder in der Hand behalten. Arvemo ist das erste.',
   ogImageAlt: 'Slow Intelligence, AI Studio, Berlin. Das gefaltete Zeichen vor einem dunklen, facettierten Raum.',
   jobTitle: 'Geschäftsführer',
   countryName: '',
@@ -29,10 +29,10 @@ export const de: Copy = {
     h1Before: 'Nutze KI, um ',
     h1Em: 'mehr',
     h1After: ' aus dir zu machen. Nicht weniger.',
-    leadBefore: 'Slow Intelligence ist ein AI Studio aus Berlin mit einem Auftrag: dass Menschen ',
+    leadBefore: 'Wir sind ein AI Studio aus Berlin. Unsere Überzeugung: KI soll ',
     leadEm: 'mit',
     leadAfter:
-      ' KI arbeiten und dabei das Steuer behalten. Wir treten für diese Art zu arbeiten ein und bauen die Produkte, die sie möglich machen. Arvemo ist das erste.',
+      ' dir arbeiten, und du behältst das Ruder in der Hand. Dafür bauen wir Produkte. Arvemo ist das erste.',
     ctaWork: 'Das Studio',
     ctaPhilosophy: 'Die Haltung',
     ctaProduct: 'Arvemo',
@@ -222,7 +222,7 @@ export const de: Copy = {
     h2Before: 'Souverän, in ',
     h2Em: 'doppeltem',
     h2After: ' Sinn.',
-    lead: 'Slow Intelligence ist ein AI Studio mit einem Auftrag: dass Menschen das Steuer behalten, während KI mehr von ihrer Arbeit übernimmt. Was wir bauen, muss deshalb zweimal souverän sein.',
+    lead: 'KI übernimmt immer mehr Arbeit. Wir wollen, dass du dabei das Ruder in der Hand behältst. Was wir bauen, muss deshalb zweimal souverän sein.',
     senses: [
       {
         t: 'Du bleibst souverän.',
@@ -269,7 +269,7 @@ export const de: Copy = {
     items: [
       {
         q: 'Was ist Slow Intelligence?',
-        a: 'Ein AI Studio aus Berlin, und eine Haltung zum Umgang mit KI. Der Auftrag: Menschen arbeiten mit KI und behalten dabei das Steuer. Wir treten für diese Art zu arbeiten ein und bauen Produkte dafür. Arvemo ist das erste.',
+        a: 'Ein AI Studio aus Berlin, und eine Haltung zum Umgang mit KI. Unsere Überzeugung: KI soll mit dir arbeiten, und du behältst das Ruder in der Hand. Dafür bauen wir Produkte. Arvemo ist das erste.',
       },
       {
         q: 'Was macht das Studio?',
