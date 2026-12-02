@@ -6,11 +6,11 @@ import Drift from '@/components/Drift.astro';
 import Premise from '@/components/Premise.astro';
 import AuthorQuote from '@/components/AuthorQuote.astro';
 import Laws from '@/components/Laws.astro';
-import Inversion from '@/components/Inversion.astro';
-import Flywheel from '@/components/Flywheel.astro';
 import Human from '@/components/Human.astro';
 import Work from '@/components/Work.astro';
+import BrandMark from '@/components/BrandMark.astro';
 import Faq from '@/components/Faq.astro';
+import Follow from '@/components/Follow.astro';
 import Footer from '@/components/Footer.astro';
 import { getCopy, type Locale } from '@/i18n';
 import { SITE } from '@/site';
@@ -25,16 +25,11 @@ const copy = getCopy(locale);
   <main>
     <Hero copy={copy.hero} />
     <Drift copy={copy.drift} />
-    <Premise copy={copy.premise} diagram={copy.diagram} />
     <AuthorQuote copy={copy.quote} />
+    <Premise copy={copy.premise} diagram={copy.diagram} />
     <Laws copy={copy.laws} />
-    <Inversion copy={copy.inversion} />
-    <Flywheel copy={copy.flywheel} />
-    <Human copy={copy.human} />
-    <Work copy={copy.work} />
-    <Faq copy={copy.faq} />
 
-    <section class="section-pad" id="arvemo">
+    <section class="section-pad arvemo" id="arvemo">
       <div class="wrap">
         <div class="reveal maxw-read">
           <span class="eyebrow">{copy.arvemo.eyebrow}</span>
@@ -53,12 +48,23 @@ const copy = getCopy(locale);
             <p class="gloss">{copy.arvemo.check}</p>
           </div>
         </div>
+        <figure class="arvemo-shot reveal">
+          <img src={`/arvemo/decide-${locale}.jpg`} width="2420" height="1668" loading="lazy" decoding="async" alt={copy.arvemo.shotAlt} />
+          <figcaption class="meta">{copy.arvemo.shotCaption}</figcaption>
+        </figure>
         <p class="reveal" style="margin-top:36px"><a href={SITE.productUrl} class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">{copy.arvemo.cta}<Icon name="arrow-right" size={16} /></a></p>
       </div>
     </section>
 
+    <Human copy={copy.human} />
+    <Work copy={copy.work} />
+    {SITE.show.follow && <Follow copy={copy.follow} locale={locale} />}
+
+    <Faq copy={copy.faq} />
+
     <section class="section-pad" id="firm" style="background:var(--bg-1)">
-      <div class="wrap">
+      <div class="wrap firm-wrap">
+        <div class="firm-mark reveal" aria-hidden="true"><BrandMark size={360} /></div>
         <div class="reveal maxw-read">
           <span class="eyebrow">{copy.firm.eyebrow}</span>
           <h2 style="margin-top:22px">{copy.firm.h2}</h2>

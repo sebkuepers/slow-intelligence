@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import type { Copy } from '@/i18n/types';
 
 interface Props {
@@ -15,7 +14,7 @@ const { copy } = Astro.props;
         {copy.before}<em>{copy.em}</em>{copy.after}
       </p>
       <div class="aquote-by">
-        <span class="aquote-portrait"><Icon name="user" size={20} /></span>
+        <span class="aquote-rule"></span>
         <div class="aquote-name">{copy.role}</div>
       </div>
     </div>

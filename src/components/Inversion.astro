@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import type { Copy } from '@/i18n/types';
+import { SITE } from '@/site';
 
 interface Props {
   copy: Copy['inversion'];
@@ -8,7 +9,7 @@ interface Props {
 const { copy } = Astro.props;
 const bars = [
   { title: copy.todayTitle, sub: copy.todaySub, hard: 80, deep: 20 },
-  { title: copy.siTitle, sub: copy.siSub, hard: 20, deep: 80, badge: copy.badge },
+  { title: copy.siTitle, sub: copy.siSub, hard: 20, deep: 80 },
 ];
 ---
 <section class="section-pad inversion" id="inversion">
@@ -34,7 +35,6 @@ const bars = [
       <div class="reveal inv-bar">
         <div class="inv-bar-head">
           <span class="inv-bar-title">{bars[1].title} <span class="meta" style="margin-left:8px">{bars[1].sub}</span></span>
-          <span class="inv-badge">{bars[1].badge}</span>
         </div>
         <div class="inv-track">
           <div class="inv-seg hard" style={`--w:${bars[1].hard}%`}><span>{bars[1].hard}% {copy.hardSeg}</span></div>
@@ -42,15 +42,18 @@ const bars = [
         </div>
       </div>
     </div>
+    <p class="meta inv-note reveal">{copy.note}</p>
     <div class="inv-legend reveal">
       {copy.legend.map((item, i) => (
         <div class="inv-leg"><span class:list={['sw', ['deep', 'hard', 'drift'][i]]}></span><div><span class="lbl">{item.label}</span> <span class="desc">{item.desc}</span></div></div>
       ))}
     </div>
-    <div class="inv-payoff reveal">
-      {copy.stats.map((stat) => (
-        <div class="inv-stat"><span class="inv-stat-num">{stat.num}<span class="u">{stat.unit}</span></span><span class="inv-stat-lbl">{stat.label}</span></div>
-      ))}
-    </div>
+    {SITE.show.unsourcedFigures && (
+      <div class="inv-payoff reveal">
+        {copy.stats.map((stat) => (
+          <div class="inv-stat"><span class="inv-stat-num">{stat.num}<span class="u">{stat.unit}</span></span><span class="inv-stat-lbl">{stat.label}</span></div>
+        ))}
+      </div>
+    )}
   </div>
 </section>

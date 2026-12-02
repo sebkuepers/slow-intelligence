@@ -20,7 +20,13 @@ export interface Copy {
     firm: string;
     faq: string;
     imprint: string;
+    privacy: string;
+    blog: string;
+    follow: string;
     language: string;
+    product: string;
+    menu: string;
+    main: string;
   };
   hero: {
     eyebrow: string;
@@ -90,10 +96,10 @@ export interface Copy {
     todaySub: string;
     siTitle: string;
     siSub: string;
-    badge: string;
     hardSeg: string;
     deepSeg: string;
     invert: string;
+    note: string;
     legend: { label: string; desc: string }[];
     stats: { num: string; unit: string; label: string }[];
   };
@@ -116,10 +122,14 @@ export interface Copy {
   };
   work: {
     eyebrow: string;
-    h2: string;
+    h2Before: string;
+    h2Em: string;
+    h2After: string;
     lead: string;
-    items: { t: string; b: string }[];
-    cta: string;
+    senses: { t: string; b: string }[];
+    principlesEyebrow: string;
+    principles: { t: string; b: string }[];
+    devices: string;
   };
   arvemo: {
     eyebrow: string;
@@ -136,6 +146,8 @@ export interface Copy {
     checkHAfter: string;
     check: string;
     cta: string;
+    shotAlt: string;
+    shotCaption: string;
   };
   faq: { eyebrow: string; h2: string; items: FaqItem[] };
   firm: { eyebrow: string; h2: string; lead: string };
@@ -158,6 +170,37 @@ export interface Copy {
     linksTitle: string;
     links: string;
     back: string;
+  };
+  follow: {
+    eyebrow: string;
+    h2: string;
+    lead: string;
+    items: { tag: string; t: string; b: string }[];
+    formLabel: string;
+    placeholder: string;
+    submit: string;
+    consentBefore: string;
+    consentLink: string;
+    consentAfter: string;
+    done: string;
+    errInvalid: string;
+    errGeneric: string;
+  };
+  blog: {
+    eyebrow: string;
+    h1: string;
+    lead: string;
+    back: string;
+    published: string;
+  };
+  privacy: {
+    eyebrow: string;
+    h1: string;
+    intro: string;
+    other: string;
+    updated: string;
+    back: string;
+    sections: { h: string; p: string[]; followOnly?: boolean }[];
   };
   notFound: { eyebrow: string; h1: string; body: string; cta: string };
 }

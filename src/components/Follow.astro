@@ -1,0 +1,90 @@
+---
+/**
+ * Follow — podcast, articles and the letter, with the newsletter sign-up.
+ * The form posts to /api/subscribe (worker/index.js → MailerLite). That route
+ * only exists when the Worker runs, so under `astro dev` the form reports an error.
+ */
+import Icon from './Icon.astro';
+import type { Copy, Locale } from '@/i18n/types';
+
+interface Props {
+  copy: Copy['follow'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const privacyHref = locale === 'de' ? '/de/datenschutz/' : '/privacy/';
+---
+<section class="section-pad follow" id="follow">
+  <div class="wrap">
+    <div class="reveal maxw-read">
+      <span class="eyebrow">{copy.eyebrow}</span>
+      <h2 style="margin-top:22px">{copy.h2}</h2>
+      <p class="body" style="margin-top:22px">{copy.lead}</p>
+    </div>
+    <div class="follow-grid">
+      {copy.items.map((item, i) => (
+        <div class="follow-item reveal" style={`transition-delay:${i * 70}ms`}>
+          <span class="tag">{item.tag}</span>
+          <h3>{item.t}</h3>
+          <p class="gloss">{item.b}</p>
+        </div>
+      ))}
+    </div>
+    <div class="follow-form-wrap reveal" data-follow data-err-invalid={copy.errInvalid} data-err-generic={copy.errGeneric}>
+      <form class="follow-form" data-follow-form novalidate>
+        <label class="sr-only" for="follow-email">{copy.formLabel}</label>
+        <input id="follow-email" type="email" name="email" required autocomplete="email" placeholder={copy.placeholder} />
+        <input class="follow-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" class="btn btn-primary btn-lg" data-follow-submit>{copy.submit}<Icon name="arrow-right" size={16} /></button>
+      </form>
+      <p class="follow-note" data-follow-note>{copy.consentBefore}<a href={privacyHref}>{copy.consentLink}</a>{copy.consentAfter}</p>
+      <p class="follow-error" data-follow-error role="alert" hidden></p>
+      <p class="follow-done" data-follow-done role="status" hidden>{copy.done}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-follow]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-follow-form]');
+    const note = root.querySelector<HTMLElement>('[data-follow-note]');
+    const errEl = root.querySelector<HTMLElement>('[data-follow-error]');
+    const done = root.querySelector<HTMLElement>('[data-follow-done]');
+    const input = root.querySelector<HTMLInputElement>('input[type="email"]');
+    const hp = root.querySelector<HTMLInputElement>('input[name="company"]');
+    const btn = root.querySelector<HTMLButtonElement>('[data-follow-submit]');
+
+    const fail = (invalid: boolean) => {
+      if (errEl) {
+        errEl.textContent = (invalid ? root.dataset.errInvalid : root.dataset.errGeneric) ?? '';
+        errEl.hidden = false;
+      }
+      if (btn) btn.disabled = false;
+    };
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (errEl) errEl.hidden = true;
+      const email = input?.value.trim() ?? '';
+      if (!email || !input?.checkValidity()) return fail(true);
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, company: hp?.value ?? '' }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (res.ok && data.ok) {
+          if (form) form.hidden = true;
+          if (note) note.hidden = true;
+          if (done) done.hidden = false;
+          return;
+        }
+        fail(data.error === 'invalid-email');
+      } catch {
+        fail(false);
+      }
+    });
+  });
+</script>

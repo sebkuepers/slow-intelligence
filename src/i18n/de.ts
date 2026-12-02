@@ -5,30 +5,35 @@ export const de: Copy = {
   ogLocale: 'de_DE',
   documentTitle: 'Slow Intelligence — Mit KI mehr man selbst sein',
   description:
-    'Mit KI mehr man selbst sein, nicht weniger. Vorträge und digitale Produkte wie Arvemo, aus Berlin.',
+    'Ein AI Studio aus Berlin. Wir bauen Produkte, mit denen Menschen mit KI arbeiten und das Steuer behalten. Arvemo ist das erste.',
   ogImageAlt: 'Slow Intelligence. Mit KI mehr man selbst sein. Nicht weniger.',
   jobTitle: 'Geschäftsführer',
   countryName: '',
   nav: {
     philosophy: 'Die Haltung',
-    work: 'Was wir tun',
+    work: 'Das Studio',
     arvemo: 'Arvemo',
     firm: 'Die Firma',
     faq: 'Fragen',
     imprint: 'Impressum',
+    privacy: 'Datenschutz',
+    blog: 'Artikel',
+    follow: 'Newsletter',
     language: 'Sprache',
+    product: 'Das Produkt',
+    menu: 'Menü',
+    main: 'Hauptnavigation',
   },
   hero: {
-    eyebrow: 'Vorträge & Produkte · Berlin',
+    eyebrow: 'AI Studio · Berlin',
     h1Before: 'Mit KI ',
     h1Em: 'mehr',
     h1After: ' man selbst sein. Nicht weniger.',
-    leadBefore:
-      'KI kann einem das Denken abnehmen – und dabei unbemerkt die eigenen Fähigkeiten schwächen. Slow Intelligence setzt auf den anderen Weg: KI, die ',
+    leadBefore: 'Slow Intelligence ist ein AI Studio aus Berlin mit einem Auftrag: dass Menschen ',
     leadEm: 'mit',
     leadAfter:
-      ' einem denkt. Dafür halten wir Vorträge – und wir entwickeln digitale Produkte wie Arvemo, die diesen Weg im Arbeitsalltag gangbar machen.',
-    ctaWork: 'Was wir tun',
+      ' KI arbeiten und dabei das Steuer behalten. Wir treten für diese Art zu arbeiten ein und bauen die Produkte, die sie möglich machen. Arvemo ist das erste.',
+    ctaWork: 'Das Studio',
     ctaPhilosophy: 'Die Haltung',
     ctaProduct: 'Arvemo',
     bylineRole: 'Gründer & Geschäftsführer',
@@ -39,13 +44,13 @@ export const de: Copy = {
     h2Before: 'Die Werkzeuge, die uns befreien sollten, nehmen uns schleichend ',
     h2Em: 'unsere Fähigkeiten.',
     lead:
-      'Es passiert Schritt für Schritt, mit jeder bequemen Übergabe. Jede einzelne wirkt harmlos. Zusammen tragen sie ab, was Sie bei der Arbeit ausmacht. Slow Intelligence gibt es, damit das nicht zum Normalfall wird.',
+      'Es passiert Schritt für Schritt, mit jeder bequemen Übergabe. Jede einzelne wirkt harmlos. Zusammen tragen sie ab, was dich bei der Arbeit ausmacht. Selten ist es Bequemlichkeit, meist Überforderung: Die Antworten werden länger, die Pläne komplizierter, und irgendwann klickt man nur noch auf „Akzeptieren“. Slow Intelligence heißt, bewusst zu entscheiden, was du an KI abgibst, statt es schleichend zu verlieren.',
     rows: [
-      { give: 'Die Mail, die KI für Sie schreibt', lose: 'und Sie verlieren Ihre Stimme.' },
-      { give: 'Die Analyse, die KI für Sie erstellt', lose: 'und Sie verlieren Ihr Urteilsvermögen.' },
-      { give: 'Die Entscheidung, die KI Ihnen empfiehlt', lose: 'und Sie verlieren Ihre Selbstbestimmung.' },
-      { give: 'Die Ideen, die KI für Sie entwickelt', lose: 'und Sie verlieren Ihre Fantasie.' },
-      { give: 'Das Wissen, das KI für Sie zusammenfasst', lose: 'und Sie verlieren an Tiefe.' },
+      { give: 'Die Mail, die KI für dich schreibt', lose: 'und du verlierst deine Stimme.' },
+      { give: 'Die Analyse, die KI für dich erstellt', lose: 'und du verlierst dein Urteilsvermögen.' },
+      { give: 'Die Entscheidung, die KI dir empfiehlt', lose: 'und du verlierst deine Selbstbestimmung.' },
+      { give: 'Die Ideen, die KI für dich entwickelt', lose: 'und du verlierst deine Fantasie.' },
+      { give: 'Das Wissen, das KI für dich zusammenfasst', lose: 'und du verlierst an Tiefe.' },
     ],
   },
   premise: {
@@ -59,18 +64,18 @@ export const de: Copy = {
     driftTag: 'Die Drift',
     driftH: 'KI arbeitet ',
     driftEm: 'für',
-    driftAfter: ' Sie.',
-    driftGloss: 'Heute sind Sie schneller, auf Dauer schwächer. Die Bequemlichkeit verzinst sich – zu Ihren Lasten.',
+    driftAfter: ' dich.',
+    driftGloss: 'Heute bist du schneller, auf Dauer schwächer. Die Bequemlichkeit verzinst sich – zu deinen Lasten.',
     siTag: 'Slow Intelligence',
     siH: 'KI arbeitet ',
     siEm: 'mit',
-    siAfter: ' Ihnen.',
+    siAfter: ' dir.',
     siGloss:
-      'Sie trägt die Last, und Sie übernehmen das Denken, das nur Sie leisten können. Ihr Können verzinst sich – zu Ihren Gunsten.',
+      'Sie trägt die Last, und du übernimmst das Denken, das nur du leisten kannst. Dein Können verzinst sich – zu deinen Gunsten.',
     fig: 'ABB. 01 — WER RAST, FINDET RAUSCHEN. WER URTEILT, FINDET DAS SIGNAL.',
     figH: 'Je mehr Zeit man dem Denken lässt, desto klarer wird das Signal.',
     figBody:
-      'Bewegen Sie den Regler. Wer schnell und ungeprüft delegiert, bekommt Rauschen. Wer bewusst urteilt, bekommt ein Ergebnis, hinter dem er stehen kann.',
+      'Beweg den Regler. Wer schnell und ungeprüft delegiert, bekommt Rauschen. Wer bewusst urteilt, bekommt ein Ergebnis, hinter dem er stehen kann.',
   },
   diagram: {
     aria: 'Zeit zum Abwägen',
@@ -85,9 +90,9 @@ export const de: Copy = {
     ],
   },
   quote: {
-    before: 'Die wertvollste Technologie, die wir haben, ist unser ',
-    em: 'eigener Verstand',
-    after: '. Alles andere sollte ihm dienen – nicht ihn ersetzen.',
+    before: 'Je langsamer ich als Mensch wurde, desto ',
+    em: 'schneller',
+    after: ' wurde ich mit Agenten.',
     role: 'Gründer von Slow Intelligence',
   },
   laws: {
@@ -98,44 +103,44 @@ export const de: Copy = {
       {
         n: '01',
         t: 'Das Gesetz der Fähigkeit',
-        rule: ['Geben Sie keine Fähigkeit ab, die Sie ', 'behalten wollen', '.'],
-        gloss: 'Wenn etwas zu dem gehört, was Sie ausmacht, bleiben Sie selbst dran – auch wenn KI schneller wäre.',
+        rule: ['Gib keine Fähigkeit ab, die du ', 'behalten willst', '.'],
+        gloss: 'Wenn etwas zu dem gehört, was dich ausmacht, bleib selbst dran – auch wenn KI schneller wäre.',
       },
       {
         n: '02',
         t: 'Das Gesetz der Absicht',
         rule: ['Erst das ', 'Warum', ', dann das ', 'Wie', '.'],
-        gloss: 'Der Zweck kommt vor dem Werkzeug. Klären Sie, was Sie wirklich erreichen wollen, und wählen Sie dann die Mittel.',
+        gloss: 'Der Zweck kommt vor dem Werkzeug. Kläre, was du wirklich erreichen willst, und wähle dann die Mittel.',
       },
       {
         n: '03',
         t: 'Das Gesetz des Ausgleichs',
-        rule: ['Für jede Bequemlichkeit, die KI Ihnen verschafft, stärken Sie bewusst eine ', 'menschliche Fähigkeit', '.'],
-        gloss: 'Lassen Sie sich von der Maschine entlasten – und trainieren Sie gezielt den Muskel, den diese Last bisher stark gehalten hat.',
+        rule: ['Für jede Bequemlichkeit, die KI dir verschafft, stärkst du bewusst eine ', 'menschliche Fähigkeit', '.'],
+        gloss: 'Lass dich von der Maschine entlasten – und trainiere gezielt den Muskel, den diese Last bisher stark gehalten hat.',
       },
     ],
   },
   inversion: {
     eyebrow: 'Die große Umkehr',
-    h2: 'Fleißarbeit an die KI. Denkarbeit bleibt bei Ihnen.',
+    h2: 'Fleißarbeit an die KI. Denkarbeit bleibt bei dir.',
     before: 'Der Großteil der Wissensarbeit ist ',
     hardWord: 'Fleißarbeit',
     mid: ': verarbeiten, entwerfen, formatieren. Für echte ',
     deepWord: 'Denkarbeit',
     after:
-      ' – das strategische, kreative Denken, das nur Sie leisten können – bleibt kaum Zeit. Slow Intelligence gibt die Fleißarbeit an die KI ab und stellt den Arbeitstag auf den Kopf.',
+      ' – das strategische, kreative Denken, das nur du leisten kannst – bleibt kaum Zeit. Slow Intelligence gibt die Fleißarbeit an die KI ab und stellt den Arbeitstag auf den Kopf.',
     todayTitle: 'Wissensarbeit heute',
     todaySub: 'zermürbend, wenig Wert',
     siTitle: 'Mit Slow Intelligence',
     siSub: 'belebend, wertvoll',
-    badge: 'Drift: 0 %',
     hardSeg: 'Fleißarbeit',
     deepSeg: 'Denkarbeit',
     invert: 'Umkehren',
+    note: 'Eine Veranschaulichung der Idee, keine Messung.',
     legend: [
-      { label: 'Denkarbeit', desc: 'Kreativ, strategisch, nur menschlich. Hier entsteht der zehnfache Wert.' },
+      { label: 'Denkarbeit', desc: 'Kreativ, strategisch, nur menschlich. Hier entsteht der Wert.' },
       { label: 'Fleißarbeit', desc: 'Routine im Kopf. Nötig, aber gut mit KI zu erledigen.' },
-      { label: 'Drift', desc: 'Ablenkung und Autopilot. Konsequent gestrichen.' },
+      { label: 'Drift', desc: 'Ablenkung und Autopilot. Bemerkt und bewusst zurückgenommen.' },
     ],
     stats: [
       { num: '10–15', unit: 'Std.', label: 'pro Woche zurück für Denkarbeit' },
@@ -153,7 +158,7 @@ export const de: Copy = {
       {
         n: '01',
         t: 'Besserer Kontext',
-        b: 'Sie halten fest, worauf es bei Ihrer Arbeit ankommt – in einem lebendigen Gedächtnis, das KI nutzen kann.',
+        b: 'Du hältst fest, worauf es bei deiner Arbeit ankommt – in einem lebendigen Gedächtnis, das KI nutzen kann.',
       },
       {
         n: '02',
@@ -163,7 +168,7 @@ export const de: Copy = {
       {
         n: '03',
         t: 'Mehr Denkarbeit',
-        b: 'Die gewonnenen Stunden fließen in das strategische, kreative Denken, das nur Sie leisten können.',
+        b: 'Die gewonnenen Stunden fließen in das strategische, kreative Denken, das nur du leisten kannst.',
       },
       {
         n: '04',
@@ -175,67 +180,76 @@ export const de: Copy = {
   human: {
     eyebrow: 'Für den Menschen, nicht gegen KI',
     h2Before: 'Die Zukunft gehört dem, was nur ',
-    h2Em: 'Sie',
-    h2After: ' können.',
+    h2Em: 'du',
+    h2After: ' kannst.',
     lead: 'Wählen, verstehen, erschaffen, verbinden, wachsen. Das lässt sich nicht wegautomatisieren – es wird umso wertvoller, je mehr alles andere automatisiert wird.',
     aiPrefix: 'KI',
     rows: [
       {
         ai: 'sagt voraus',
-        you: 'Nur Sie können',
+        you: 'Nur du kannst',
         v: 'wählen',
-        s: 'Sie berechnet, was wahrscheinlich ist. Welche Zukunft Sie verfolgen – und zu welchem Preis –, entscheiden Sie.',
+        s: 'Sie berechnet, was wahrscheinlich ist. Welche Zukunft du verfolgst – und zu welchem Preis –, entscheidest du.',
       },
       {
         ai: 'verarbeitet',
-        you: 'Nur Sie können',
+        you: 'Nur du kannst',
         v: 'verstehen',
-        s: 'Sie findet Zusammenhänge in riesigen Datenmengen. Bedeutung geben Sie ihnen.',
+        s: 'Sie findet Zusammenhänge in riesigen Datenmengen. Bedeutung gibst du ihnen.',
       },
       {
         ai: 'generiert',
-        you: 'Nur Sie können',
+        you: 'Nur du kannst',
         v: 'erschaffen',
         s: 'Sie setzt neu zusammen, was es schon gibt. Der ursprüngliche Funke bleibt menschlich.',
       },
       {
         ai: 'verknüpft Daten',
-        you: 'Nur Sie',
-        v: 'knüpfen Beziehungen',
+        you: 'Nur du',
+        v: 'knüpfst Beziehungen',
         s: 'Vertrauen, Empathie und Nähe lassen sich nicht modellieren – nur leben.',
       },
       {
         ai: 'optimiert',
-        you: 'Nur Sie können',
+        you: 'Nur du kannst',
         v: 'wachsen',
-        s: 'Sie verbessert auf ein festes Ziel hin. Nur Sie können über sich hinauswachsen.',
+        s: 'Sie verbessert auf ein festes Ziel hin. Nur du kannst über dich hinauswachsen.',
       },
     ],
   },
   work: {
-    eyebrow: 'Was wir tun',
-    h2: 'Von der Haltung zur Praxis.',
-    lead: 'Slow Intelligence ist eine Haltung – und das Unternehmen, das sie in die Praxis bringt. Wir halten Vorträge dazu und entwickeln digitale Produkte wie Arvemo.',
-    items: [
+    eyebrow: 'Das Studio',
+    h2Before: 'Souverän, in ',
+    h2Em: 'doppeltem',
+    h2After: ' Sinn.',
+    lead: 'Slow Intelligence ist ein AI Studio mit einem Auftrag: dass Menschen das Steuer behalten, während KI mehr von ihrer Arbeit übernimmt. Was wir bauen, muss deshalb zweimal souverän sein.',
+    senses: [
       {
-        t: 'Vorträge',
-        b: 'Keynotes zu Slow Intelligence für Konferenzen, Führungsklausuren und interne Veranstaltungen.',
+        t: 'Du bleibst souverän.',
+        b: 'Unsere Produkte lassen das Urteil bei dir. KI erledigt die Arbeit und zeigt, was sie getan hat; was gilt, entscheidet ein Mensch, der dahinterstehen kann.',
       },
       {
-        t: 'Produkte',
-        b: 'Digitale Produkte, die die Haltung in den Arbeitsalltag bringen. Arvemo ist das erste.',
+        t: 'Die Technik bleibt souverän.',
+        b: 'Unsere Produkte sind auf technische Unabhängigkeit gebaut. Deine Arbeit soll nicht an einem einzelnen Anbieter, einem einzelnen Modell oder einer einzelnen Rechtsordnung hängen.',
       },
     ],
-    cta: 'Sprechen Sie uns an',
+    principlesEyebrow: 'Wie wir bauen',
+    principles: [
+      { t: 'On-Device', b: 'Was auf deinem eigenen Gerät laufen kann, läuft dort. Was bei dir bleibt, musst du niemandem anvertrauen.' },
+      { t: 'Apple-Ökosystem', b: 'Native Apps für die Geräte, auf denen Menschen ohnehin arbeiten, statt noch ein Tab im Browser.' },
+      { t: 'EU first', b: 'Gebaut in Berlin, unter europäischem Recht. Wo es eine europäische Möglichkeit gibt, etwa Mistral bei den Modellen, nehmen wir sie zuerst.' },
+      { t: 'Digitale Souveränität', b: 'Du wählst die Modelle und kannst sie wechseln. Deine Daten und deine Entscheidungen bleiben deine.' },
+    ],
+    devices: 'Arvemo, das erste Produkt, läuft als sechs native Apps auf den Geräten von Apple.',
   },
   arvemo: {
     eyebrow: 'Das Produkt',
-    h2Before: 'Ihre Agenten arbeiten. Arvemo ',
+    h2Before: 'Deine Agenten arbeiten. Arvemo ',
     h2Em: 'prüft',
-    h2After: '. Sie entscheiden.',
+    h2After: '. Du entscheidest.',
     lead:
-      'Mit Arvemo wird die Haltung zu Software. Ihre Agenten erledigen die Arbeit, im eigenen Konto. Ein zweites Modell prüft das Ergebnis gegen die Quellen – und gegen die Ziele, Entscheidungen und Risiken, die Sie bereits festgehalten haben. Was trägt, geben Sie frei. Was nicht trägt, geht zurück.',
-    agentsTag: 'Ihre Agenten',
+      'Agenten liefern mehr, als ein Mensch lesen kann. Lange Antworten und lange Pläne zermürben, bis man nur noch auf „Akzeptieren“ klickt. Dagegen ist Arvemo gebaut. Deine Agenten erledigen die Arbeit, im eigenen Konto. Arvemo verdichtet das Ergebnis auf das, was du für die Entscheidung brauchst: die Kernaussagen, die Belege und die Widersprüche zu deinen eigenen Zielen. Ein zweites Modell prüft mit, damit nichts von dem Modell durchgewinkt wird, das es geschrieben hat. Jedem Teil stimmst du selbst zu.',
+    agentsTag: 'Deine Agenten',
     agentsH: 'Sie erledigen die Arbeit.',
     agents:
       'Claude, ChatGPT, Gemini, Mistral oder ein eigener Agent. Das Dossier, die Recherche, der Entwurf. Arvemo ersetzt sie nicht.',
@@ -244,8 +258,10 @@ export const de: Copy = {
     checkEm: 'prüft',
     checkHAfter: ' die Arbeit.',
     check:
-      'Eine Aussage mit Quelle bleibt stehen. Widerspricht ihr die Quelle oder verstößt sie gegen eine Entscheidung, die Sie schon getroffen haben, wird sie für Sie markiert.',
+      'Eine Aussage mit Quelle bleibt stehen. Widerspricht ihr die Quelle oder verstößt sie gegen eine Entscheidung, die du schon getroffen hast, wird sie für dich markiert.',
     cta: 'Arvemo ansehen',
+    shotAlt: 'Arvemo auf einem iPad: der Vergleich dreier Verpackungsangebote durch einen Agenten, verdichtet auf eine Aussage, drei Kennzahlen und die Quellen, mit Knöpfen zum Prüfen, Verwerfen oder Freigeben.',
+    shotCaption: 'Eine Freigabe in Arvemo: die Aussage, was sie stützt und wo sie einem Ziel widerspricht.',
   },
   faq: {
     eyebrow: 'Fragen',
@@ -253,11 +269,15 @@ export const de: Copy = {
     items: [
       {
         q: 'Was ist Slow Intelligence?',
-        a: 'Ein Studio in Berlin, und eine Haltung zum Umgang mit KI. Mit KI mehr man selbst sein, nicht weniger. Wir halten Vorträge und entwickeln digitale Produkte wie Arvemo.',
+        a: 'Ein AI Studio aus Berlin, und eine Haltung zum Umgang mit KI. Der Auftrag: Menschen arbeiten mit KI und behalten dabei das Steuer. Wir treten für diese Art zu arbeiten ein und bauen Produkte dafür. Arvemo ist das erste.',
       },
       {
-        q: 'Was bietet Slow Intelligence Unternehmen?',
-        a: 'Vorträge und digitale Produkte. Vorträge zu Slow Intelligence für Konferenzen, Führungsklausuren und interne Veranstaltungen. Produkte, die die Haltung in den Arbeitsalltag bringen. Arvemo ist das erste.',
+        q: 'Was macht das Studio?',
+        a: 'Zwei Dinge. Wir machen Slow Intelligence als Arbeitsweise bekannt: die Drift, die drei Gesetze, eine Praxis für den Anfang. Und wir bauen Produkte, mit denen Menschen Arbeit an KI abgeben und trotzdem selbst entscheiden. Arvemo ist das erste.',
+      },
+      {
+        q: 'Heißt „slow“ nicht einfach langsamer?',
+        a: 'Nein. „Slow“ meint hier dasselbe wie bei Slow Food: Qualität und Herkunft, nicht Trödeln. Wer mit Agenten hetzt, navigiert am Ende nur noch von Problem zu Problem. Wer sich vorher über Ziele und Prioritäten klar wird, bekommt bessere Ergebnisse und muss weniger nacharbeiten. Der Gründer sagt es so: Je langsamer ich als Mensch wurde, desto schneller wurde ich mit Agenten.',
       },
       {
         q: 'Was ist die Drift?',
@@ -265,34 +285,46 @@ export const de: Copy = {
       },
       {
         q: 'Soll KI für mich arbeiten oder mit mir?',
-        a: 'Mit Ihnen. Arbeitet KI für Sie, sind Sie heute schneller und auf Dauer schwächer. Arbeitet sie mit Ihnen, trägt sie die Last, und das Denken, das nur Sie leisten können, bleibt bei Ihnen. Wer rast, findet Rauschen. Wer urteilt, findet das Signal.',
+        a: 'Mit dir. Arbeitet KI für dich, bist du heute schneller und auf Dauer schwächer. Arbeitet sie mit dir, trägt sie die Last, und das Denken, das nur du leisten kannst, bleibt bei dir. Wer rast, findet Rauschen. Wer urteilt, findet das Signal.',
       },
       {
         q: 'Welche Fähigkeiten sollte ich nicht an KI abgeben?',
-        a: 'Die, die Sie behalten wollen. Was zu dem gehört, was Sie ausmacht, daran bleiben Sie selbst – auch wenn KI schneller wäre. Erst das Warum, dann das Wie. Und für jede Bequemlichkeit, die KI Ihnen verschafft, stärken Sie bewusst eine menschliche Fähigkeit.',
+        a: 'Die, die du behalten willst. Was zu dem gehört, was dich ausmacht, daran bleibst du selbst – auch wenn KI schneller wäre. Erst das Warum, dann das Wie. Und für jede Bequemlichkeit, die KI dir verschafft, stärkst du bewusst eine menschliche Fähigkeit.',
       },
       {
         q: 'Wie nutze ich KI, ohne Können zu verlieren?',
-        a: 'Geben Sie die Fleißarbeit an die KI: verarbeiten, entwerfen, formatieren. Ihre besten Stunden gehören der Denkarbeit, dem strategischen, kreativen Denken, das nur Sie leisten können. Was Sie dabei festhalten, wird zum Kontext der nächsten Runde. So wächst das Können, statt abzunehmen.',
+        a: 'Gib die Fleißarbeit an die KI: verarbeiten, entwerfen, formatieren. Deine besten Stunden gehören der Denkarbeit, dem strategischen, kreativen Denken, das nur du leisten kannst. Was du dabei festhältst, wird zum Kontext der nächsten Runde. So wächst das Können, statt abzunehmen.',
       },
       {
         q: 'Wer trägt die Verantwortung für Arbeit, an der KI mitgewirkt hat?',
-        a: 'Sie. KI darf entwerfen, zusammenfassen und empfehlen. Was Sie unterschreiben und verschicken, ist Ihres. Wenn Sie nicht sagen können, was Sie geprüft haben, war es nicht Ihr Urteil.',
+        a: 'Du. KI darf entwerfen, zusammenfassen und empfehlen. Was du unterschreibst und verschickst, ist deins. Wenn du nicht sagen kannst, was du geprüft hast, war es nicht dein Urteil.',
+      },
+      {
+        q: 'Ist das nicht alter Wein in neuen Schläuchen?',
+        a: 'Die Wurzeln sind alt, und das sagen wir offen: langsames Denken, Deep Work, der Mensch in der Schleife. Slow Food hat das Kochen auch nicht erfunden. Neu ist die Lage. Man gibt heute Arbeit an Systeme ab, die kompetent klingen und Entscheidungen vorschlagen, hundertmal am Tag. Darauf antwortet Slow Intelligence mit einer Praxis, drei Gesetzen und einem Werkzeug, nicht nur mit Kritik.',
+      },
+      {
+        q: 'Schrift, Radio, Fernsehen und Internet sollten uns auch schon dumm machen. Was ist diesmal anders?',
+        a: 'Wir sagen nicht, dass KI dumm macht. Wir sagen, es ist eine Entscheidung. Frühere Medien haben Information geliefert. KI übernimmt zum ersten Mal das Schlussfolgern und das Formulieren. Und die Warner lagen nicht immer falsch: Man sehe sich an, was soziale Medien mit der Aufmerksamkeit gemacht haben.',
+      },
+      {
+        q: 'Löst ihr nicht ein KI-Problem mit noch mehr KI?',
+        a: 'Arvemo entscheidet nicht. Es macht das Prüfen für einen Menschen machbar, indem es das Ergebnis auf das kürzt, was man wirklich lesen kann: Aussagen, Belege, Widersprüche. Das zweite Modell ist eine zusätzliche Absicherung. Die Entscheidung bleibt bei dir.',
       },
       {
         q: 'Kann ich einen Vortrag buchen?',
-        a: 'Ja. Vorträge zu Slow Intelligence für Konferenzen, Führungsklausuren und interne Veranstaltungen. Schreiben Sie an hello@arvemo.ai.',
+        a: 'Ja. Vorträge zu Slow Intelligence für Konferenzen, Führungsklausuren und interne Veranstaltungen. Schreib an hello@slow-intelligence.com.',
       },
       {
         q: 'Was ist Arvemo?',
-        a: 'Das erste Produkt, auf arvemo.ai. Arvemo ersetzt Ihre Agenten nicht. Sie erledigen die Arbeit, im eigenen Konto. Ein zweites Modell prüft das Ergebnis gegen die Quellen und gegen die Ziele, Entscheidungen und Risiken, die Sie schon festgehalten haben. Sie entscheiden, was bleiben darf.',
+        a: 'Das erste Produkt, auf arvemo.ai. Arvemo ersetzt deine Agenten nicht. Sie erledigen die Arbeit, im eigenen Konto. Ein zweites Modell prüft das Ergebnis gegen die Quellen und gegen die Ziele, Entscheidungen und Risiken, die du schon festgehalten hast. Du entscheidest, was bleiben darf.',
       },
     ],
   },
   firm: {
     eyebrow: 'Die Firma',
-    h2: 'Slow Intelligence, ein Unternehmen aus Berlin.',
-    lead: 'Slow Intelligence ist Haltung und Firmenname zugleich. Wir halten Vorträge und entwickeln digitale Produkte – Arvemo ist das erste. Texte zur Haltung folgen hier.',
+    h2: 'Slow Intelligence, ein AI Studio aus Berlin.',
+    lead: 'Slow Intelligence ist Haltung und Firmenname zugleich. Das Studio entwickelt digitale Produkte für die Arbeit mit KI. Arvemo ist das erste.',
   },
   imprint: {
     eyebrow: 'Rechtliches',
@@ -317,10 +349,94 @@ export const de: Copy = {
       'Diese Seiten enthalten Links zu Websites Dritter, deren Inhalt wir nicht kontrollieren. Für diese Inhalte sind deren Betreiber verantwortlich. Sobald uns eine Rechtsverletzung bekannt wird, entfernen wir den Link unverzüglich.',
     back: 'Zum Anfang',
   },
+  follow: {
+    eyebrow: 'Podcast · Artikel · Brief',
+    h2: 'Bleib dabei.',
+    lead: 'Slow Intelligence entsteht öffentlich. Ein Podcast ist in Arbeit, Artikel erscheinen auf dieser Seite, und der Brief meldet sich, wenn es etwas gibt, das deine Zeit wert ist.',
+    items: [
+      { tag: 'In Arbeit', t: 'Der Podcast', b: 'Gespräche über die Arbeit mit KI, ohne das eigene Urteil abzugeben.' },
+      { tag: 'Auf dieser Seite', t: 'Artikel', b: 'Die Gedanken hinter der Praxis, aufgeschrieben, während sie Gestalt annehmen.' },
+      { tag: 'Per E-Mail', t: 'Der Brief', b: 'Neue Folgen, neue Artikel und Neues aus dem Studio. Er kommt, wenn es etwas zu sagen gibt.' },
+    ],
+    formLabel: 'Deine E-Mail-Adresse',
+    placeholder: 'du@beispiel.de',
+    submit: 'Anmelden',
+    consentBefore: 'Wir nutzen deine Adresse nur für den Versand des Briefs. Abmelden kannst du dich jederzeit. Mehr dazu in der ',
+    consentLink: 'Datenschutzerklärung',
+    consentAfter: '.',
+    done: 'Vielen Dank. Bitte sieh in dein Postfach und bestätige deine Adresse.',
+    errInvalid: 'Diese E-Mail-Adresse sieht nicht richtig aus. Bitte prüfe sie.',
+    errGeneric: 'Das hat nicht geklappt. Bitte versuch es gleich noch einmal.',
+  },
+  blog: {
+    eyebrow: 'Artikel',
+    h1: 'Artikel zu Slow Intelligence.',
+    lead: 'Die Gedanken hinter der Praxis, aufgeschrieben, während sie Gestalt annehmen.',
+    back: 'Alle Artikel',
+    published: 'Veröffentlicht',
+  },
+  privacy: {
+    eyebrow: 'Rechtliches',
+    h1: 'Datenschutzerklärung',
+    intro: 'Hier erfahren Sie, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website besuchen oder uns schreiben, und welche Rechte Sie haben.',
+    other: 'English version',
+    updated: 'Stand: Dezember 2026',
+    back: 'Zurück zum Anfang',
+    sections: [
+      {
+        h: 'Verantwortlicher',
+        p: [
+          'Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die Slow Intelligence UG (haftungsbeschränkt) i.G., Kollwitzstraße 76, 10435 Berlin. Sie erreichen uns unter hello@slow-intelligence.com.',
+        ],
+      },
+      {
+        h: 'Besuch der Website',
+        p: [
+          'Diese Website wird von Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA, ausgeliefert. Beim Aufruf einer Seite übermittelt Ihr Browser technische Daten, die Cloudflare in unserem Auftrag verarbeitet, um die Seite auszuliefern und vor Angriffen zu schützen: Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite sowie Art und Version von Browser und Betriebssystem.',
+          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der sichere und stabile Betrieb der Website. Cloudflare kann diese Daten auch in den USA verarbeiten. Cloudflare ist unter dem EU-U.S. Data Privacy Framework zertifiziert; außerdem haben wir einen Vertrag zur Auftragsverarbeitung geschlossen, der die EU-Standardvertragsklauseln enthält.',
+          'Wir setzen keine Analyse-, Tracking- oder Werbedienste ein und bilden keine Nutzerprofile. Die Schriften liegen auf unserem eigenen Server; dafür geht keine Anfrage an Dritte.',
+        ],
+      },
+      {
+        h: 'Cookies',
+        p: [
+          'Wir setzen ein einziges Cookie, und nur, wenn Sie selbst die Sprache wechseln: „si-lang“ speichert Ihre Wahl (Deutsch oder Englisch) für ein Jahr, damit die Seite beim nächsten Besuch in dieser Sprache öffnet. Es enthält keine Kennung zu Ihrer Person. Es ist technisch erforderlich, um die von Ihnen gewünschte Funktion bereitzustellen, und braucht deshalb keine Einwilligung (§ 25 Abs. 2 Nr. 2 TDDDG).',
+        ],
+      },
+      {
+        h: 'Der Brief (Newsletter)',
+        followOnly: true,
+        p: [
+          'Wenn Sie unseren Brief abonnieren, verarbeiten wir die E-Mail-Adresse, die Sie eintragen. Wir nutzen sie nur, um Ihnen Neues von Slow Intelligence zu schicken: neue Podcast-Folgen, neue Artikel und Neues aus dem Studio. Nach der Anmeldung erhalten Sie eine E-Mail mit einem Link, über den Sie Ihre Adresse bestätigen (Double-Opt-in). Ohne diese Bestätigung erhalten Sie den Brief nicht.',
+          'Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Sie können sie jederzeit widerrufen, etwa über den Abmeldelink am Ende jedes Briefs oder per Nachricht an hello@slow-intelligence.com. Wir speichern Ihre Adresse, bis Sie sich abmelden.',
+          'Für den Versand nutzen wir MailerLite (MailerLite Limited, Dublin, Irland). MailerLite verarbeitet Ihre Adresse in unserem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung. MailerLite kann erfassen, ob ein Brief geöffnet und welche Links angeklickt wurden.',
+        ],
+      },
+      {
+        h: 'Kontakt per E-Mail',
+        p: [
+          'Wenn Sie uns schreiben, verarbeiten wir Ihre Nachricht und Ihre Kontaktdaten, um Ihnen zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen Vertrag geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Wir löschen den Schriftwechsel, wenn das Anliegen erledigt ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.',
+        ],
+      },
+      {
+        h: 'Links zu anderen Websites',
+        p: [
+          'Diese Website verlinkt auf andere Seiten, insbesondere auf arvemo.ai. Dort gelten die jeweiligen eigenen Datenschutzerklärungen.',
+        ],
+      },
+      {
+        h: 'Ihre Rechte',
+        p: [
+          'Sie haben das Recht auf Auskunft über die zu Ihnen gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Sie können einer Verarbeitung widersprechen, die auf unserem berechtigten Interesse beruht (Art. 21), und eine erteilte Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3).',
+          'Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren. Für uns zuständig ist die Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.',
+        ],
+      },
+    ],
+  },
   notFound: {
     eyebrow: 'Fehler 404',
     h1: 'Diese Seite gibt es nicht.',
-    body: 'Was Sie suchen, ist hier nicht. Zurück zum Anfang, da finden Sie das Signal.',
+    body: 'Was du suchst, ist hier nicht. Zurück zum Anfang, da findest du das Signal.',
     cta: 'Zum Anfang',
   },
 };

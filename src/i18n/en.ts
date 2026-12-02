@@ -5,30 +5,35 @@ export const en: Copy = {
   ogLocale: 'en_GB',
   documentTitle: 'Slow Intelligence — Use AI without becoming less capable',
   description:
-    'Use AI to become more of who you are, not less. Talks, and digital products like Arvemo, from a studio in Berlin.',
+    'An AI studio in Berlin. We build products that let people work with AI and stay in charge. Arvemo is the first.',
   ogImageAlt: 'Slow Intelligence. Use AI to become more of who you are, not less.',
   jobTitle: 'Managing director',
   countryName: 'Germany',
   nav: {
     philosophy: 'The philosophy',
-    work: 'What we do',
+    work: 'The studio',
     arvemo: 'Arvemo',
     firm: 'The firm',
     faq: 'Questions',
     imprint: 'Imprint',
+    privacy: 'Privacy',
+    blog: 'Articles',
+    follow: 'Newsletter',
     language: 'Language',
+    product: 'The product',
+    menu: 'Menu',
+    main: 'Main navigation',
   },
   hero: {
-    eyebrow: 'Talks & products · Berlin',
+    eyebrow: 'AI studio · Berlin',
     h1Before: 'Use AI to become ',
     h1Em: 'more',
     h1After: ' of who you are. Not less.',
-    leadBefore:
-      'AI can do the thinking for you — and quietly leave you less capable. Slow Intelligence is built on the other practice: using AI to think ',
+    leadBefore: 'Slow Intelligence is an AI studio in Berlin with one mission: that people work ',
     leadEm: 'with',
     leadAfter:
-      ' you. We give talks on it, and we build digital products like Arvemo that put the practice to work.',
-    ctaWork: 'What we do',
+      ' AI and stay in charge of it. We make the case for that way of working, and we build the products that make it possible. Arvemo is the first.',
+    ctaWork: 'The studio',
     ctaPhilosophy: 'The philosophy',
     ctaProduct: 'Arvemo',
     bylineRole: 'Founder & managing director',
@@ -39,7 +44,7 @@ export const en: Copy = {
     h2Before: 'The tools meant to liberate us are quietly making us ',
     h2Em: 'less capable.',
     lead:
-      'It happens one convenient hand-off at a time. Each feels harmless. Together, they slowly erode who you are at work. Slow Intelligence exists so that erosion doesn’t become the default.',
+      'It happens one convenient hand-off at a time. Each feels harmless. Together, they slowly erode who you are at work. It is rarely laziness. It is overload: the answers get longer, the plans more complex, and at some point you only click accept. Slow Intelligence means deciding what you hand to AI, instead of losing it by degrees.',
     rows: [
       { give: 'The email AI writes for you', lose: 'you lose your voice.' },
       { give: 'The analysis AI performs for you', lose: 'you lose your judgment.' },
@@ -84,9 +89,9 @@ export const en: Copy = {
     ],
   },
   quote: {
-    before: 'The most valuable technology you have is your ',
-    em: 'own mind',
-    after: '. Everything else should serve it — not replace it.',
+    before: 'The slower I became as a human, the ',
+    em: 'faster',
+    after: ' I got with agents.',
     role: 'Founder, Slow Intelligence',
   },
   laws: {
@@ -127,14 +132,14 @@ export const en: Copy = {
     todaySub: 'exhausting, low-value',
     siTitle: 'With Slow Intelligence',
     siSub: 'energizing, high-value',
-    badge: 'Drift: 0%',
     hardSeg: 'Hard work',
     deepSeg: 'Deep work',
     invert: 'Invert',
+    note: 'An illustration of the idea, not a measurement.',
     legend: [
-      { label: 'Deep work', desc: 'Creative, strategic, human-only. Where 10× value is made.' },
+      { label: 'Deep work', desc: 'Creative, strategic, human-only. Where the value is made.' },
       { label: 'Hard work', desc: 'Routine cognition. Necessary, but AI-assistable.' },
-      { label: 'Drift', desc: 'Distraction and autopilot. Eliminated, ruthlessly.' },
+      { label: 'Drift', desc: 'Distraction and autopilot. Noticed, and cut back on purpose.' },
     ],
     stats: [
       { num: '10–15', unit: 'hrs', label: 'handed back to deep work every week' },
@@ -171,20 +176,29 @@ export const en: Copy = {
     ],
   },
   work: {
-    eyebrow: 'What we do',
-    h2: 'From philosophy to practice.',
-    lead: 'Slow Intelligence is a way of working with AI — and the company that puts it into practice. We give talks on it, and we build digital products like Arvemo.',
-    items: [
+    eyebrow: 'The studio',
+    h2Before: 'Sovereign, in ',
+    h2Em: 'two',
+    h2After: ' senses.',
+    lead: 'Slow Intelligence is an AI studio with one mission: that people stay in charge of their work as AI takes on more of it. What we build has to be sovereign twice over.',
+    senses: [
       {
-        t: 'Talks',
-        b: 'Keynotes on Slow Intelligence for conferences, leadership offsites and internal events.',
+        t: 'You stay sovereign.',
+        b: 'Our products leave the judgment with you. AI does the work and shows what it did; what counts is decided by a person who can stand behind it.',
       },
       {
-        t: 'Products',
-        b: 'Digital products that build the practice into everyday work. Arvemo is the first.',
+        t: 'The technology stays sovereign.',
+        b: 'Our products are built to be technically independent. Your work should not hang on a single provider, a single model or a single jurisdiction.',
       },
     ],
-    cta: 'Talk to us',
+    principlesEyebrow: 'How we build',
+    principles: [
+      { t: 'On-device', b: 'What can run on your own device runs there. What stays with you does not have to be trusted to anyone else.' },
+      { t: 'Apple ecosystem', b: 'Native apps for the devices people already work on, instead of one more browser tab.' },
+      { t: 'EU first', b: 'Built in Berlin, under European law. Where there is a European option, such as Mistral for models, we take it first.' },
+      { t: 'Digital sovereignty', b: 'You choose the models and you can change them. Your data and your decisions remain yours.' },
+    ],
+    devices: 'Arvemo, the first product, runs as six native apps across Apple’s devices.',
   },
   arvemo: {
     eyebrow: 'The product',
@@ -192,7 +206,7 @@ export const en: Copy = {
     h2Em: 'checks',
     h2After: '. You decide.',
     lead:
-      'Arvemo builds the practice into software. Your agents do the work, in their own account. A second model reads the result against the sources, and against the goals, decisions and risks you already hold. You approve what stands, and send back what does not.',
+      'Agents produce more than anyone can read. Long answers and long plans wear you down until you only click accept. Arvemo is built against that. Your agents do the work, in their own account. Arvemo condenses the result to what you need to decide: the key claims, the evidence, and where it contradicts your own goals. A second model checks it, so nothing is waved through by the model that wrote it. You approve each part yourself.',
     agentsTag: 'Your agents',
     agentsH: 'They do the work.',
     agents:
@@ -204,6 +218,8 @@ export const en: Copy = {
     check:
       'A claim with a source stays. A claim the source contradicts, or that breaks a decision you already made, is marked for you.',
     cta: 'See Arvemo',
+    shotAlt: 'Arvemo on an iPad: an agent’s comparison of three packaging offers, condensed to one statement, three figures and its sources, with buttons to check, discard or approve.',
+    shotCaption: 'One approval in Arvemo: the claim, what supports it, and where it contradicts a goal.',
   },
   faq: {
     eyebrow: 'Questions',
@@ -211,11 +227,15 @@ export const en: Copy = {
     items: [
       {
         q: 'What is Slow Intelligence?',
-        a: 'A studio in Berlin, and a way of working with AI. Use it to become more of who you are, not less. We give talks, and we build digital products like Arvemo.',
+        a: 'An AI studio in Berlin, and a way of working with AI. The mission: people work with AI and stay in charge of it. We make the case for that way of working and build products for it. Arvemo is the first.',
       },
       {
-        q: 'What does Slow Intelligence offer companies?',
-        a: 'Talks, and digital products. Talks on Slow Intelligence for conferences, leadership offsites and internal events. Products that put the practice into everyday work. Arvemo is the first.',
+        q: 'What does the studio do?',
+        a: 'Two things. We push Slow Intelligence as a way of working: the Drift, the three laws, a practice to start with. And we build products that let people hand work to AI and still decide for themselves. Arvemo is the first.',
+      },
+      {
+        q: 'Doesn’t slow mean slower?',
+        a: 'No. Slow here means what it means in Slow Food: quality and knowing where things come from, not dawdling. In a rush with agents you end up steering from problem to problem. When you are clear about goals and priorities first, the results get better and there is less to redo. The founder puts it this way: the slower I became as a human, the faster I got with agents.',
       },
       {
         q: 'What is the Drift?',
@@ -238,8 +258,20 @@ export const en: Copy = {
         a: 'You are. AI can draft, summarise and recommend. The decision you sign, and the words you send, are yours. If you cannot say what you checked, the judgment was never yours.',
       },
       {
+        q: 'Isn’t this old wine in new bottles?',
+        a: 'The roots are old, and we say so: thinking slow, deep work, a human in the loop. Slow Food did not invent cooking either. What is new is the setting. You now hand work to systems that sound competent and propose decisions, a hundred times a day. Slow Intelligence answers that with a practice, three laws and a tool, not only a critique.',
+      },
+      {
+        q: 'People said writing, radio, television and the internet would make us stupid. Why is this different?',
+        a: 'We do not say AI makes you stupid. We say it is a decision. Earlier media delivered information. AI is the first to take over the reasoning and the wording. And the warnings were not always wrong: look at what social media did to attention.',
+      },
+      {
+        q: 'Aren’t you solving an AI problem with more AI?',
+        a: 'Arvemo does not decide. It makes checking possible for a person, by cutting the result down to what you can actually read: claims, evidence, contradictions. The second model is an extra safeguard. The decision stays with you.',
+      },
+      {
         q: 'Can I book a talk?',
-        a: 'Yes. Talks on Slow Intelligence for conferences, leadership offsites and internal events. Write to hello@arvemo.ai.',
+        a: 'Yes. Talks on Slow Intelligence for conferences, leadership offsites and internal events. Write to hello@slow-intelligence.com.',
       },
       {
         q: 'What is Arvemo?',
@@ -249,8 +281,8 @@ export const en: Copy = {
   },
   firm: {
     eyebrow: 'The firm',
-    h2: 'Slow Intelligence, a company in Berlin.',
-    lead: 'Slow Intelligence is both the philosophy and the company. We give talks and build digital products — Arvemo is the first. Essays on the philosophy will follow here.',
+    h2: 'Slow Intelligence, an AI studio in Berlin.',
+    lead: 'Slow Intelligence is both the philosophy and the company behind it. The studio builds digital products for working with AI. Arvemo is the first.',
   },
   imprint: {
     eyebrow: 'Legal notice',
@@ -275,6 +307,90 @@ export const en: Copy = {
     links:
       'These pages contain links to third-party websites whose content we do not control; their providers are responsible for it. Should we become aware of an infringement, we will remove the link without delay.',
     back: 'Back to the start',
+  },
+  follow: {
+    eyebrow: 'Podcast · Articles · Letter',
+    h2: 'Follow the work.',
+    lead: 'Slow Intelligence is being worked out in public. A podcast is in the making, articles will appear on this site, and the letter tells you when there is something worth your time.',
+    items: [
+      { tag: 'In the making', t: 'The podcast', b: 'Conversations about working with AI without handing over your judgment.' },
+      { tag: 'On this site', t: 'Articles', b: 'The thinking behind the practice, written down as it takes shape.' },
+      { tag: 'By email', t: 'The letter', b: 'New episodes, new articles and news from the studio. Sent when there is something to say.' },
+    ],
+    formLabel: 'Your email address',
+    placeholder: 'you@example.com',
+    submit: 'Subscribe',
+    consentBefore: 'We use your address only to send the letter. You can unsubscribe at any time. Details in the ',
+    consentLink: 'privacy policy',
+    consentAfter: '.',
+    done: 'Thank you. Please check your inbox and confirm your address.',
+    errInvalid: 'That email address doesn’t look right. Please check it.',
+    errGeneric: 'That did not work. Please try again in a moment.',
+  },
+  blog: {
+    eyebrow: 'Articles',
+    h1: 'Articles on Slow Intelligence.',
+    lead: 'The thinking behind the practice, written down as it takes shape.',
+    back: 'All articles',
+    published: 'Published',
+  },
+  privacy: {
+    eyebrow: 'Legal notice',
+    h1: 'Privacy policy',
+    intro: 'This page explains which personal data we process when you visit this website or write to us, and what rights you have. The German version is authoritative.',
+    other: 'German version',
+    updated: 'Last updated: December 2026',
+    back: 'Back to the start',
+    sections: [
+      {
+        h: 'Who is responsible',
+        p: [
+          'The controller within the meaning of the General Data Protection Regulation (GDPR) is Slow Intelligence UG (haftungsbeschränkt) i.G., Kollwitzstraße 76, 10435 Berlin, Germany. You can reach us at hello@slow-intelligence.com.',
+        ],
+      },
+      {
+        h: 'Visiting the website',
+        p: [
+          'This website is delivered by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. When you open a page, your browser sends technical data that Cloudflare processes on our behalf in order to deliver the page and to protect it against attacks: your IP address, the date and time of the request, the page requested, and the type and version of your browser and operating system.',
+          'The legal basis is Art. 6 (1) (f) GDPR. Our legitimate interest is the secure and stable operation of the website. Cloudflare may also process this data in the United States. Cloudflare is certified under the EU–U.S. Data Privacy Framework, and we have concluded a data processing agreement that includes the EU standard contractual clauses.',
+          'We do not use analytics, tracking or advertising services, and we do not create user profiles. The fonts are served from our own server, so no font request goes to a third party.',
+        ],
+      },
+      {
+        h: 'Cookies',
+        p: [
+          'We set one cookie, and only when you switch the language yourself: “si-lang” stores your choice (German or English) for one year so that the site opens in that language next time. It contains no personal identifier. It is technically necessary to provide the function you asked for, so it needs no consent (§ 25 (2) no. 2 TDDDG).',
+        ],
+      },
+      {
+        h: 'The letter (newsletter)',
+        followOnly: true,
+        p: [
+          'If you subscribe to our letter, we process the email address you enter. We use it only to send you news from Slow Intelligence: new podcast episodes, new articles and news from the studio. After you subscribe, you receive an email with a link to confirm your address (double opt-in). Without that confirmation you will not receive the letter.',
+          'The legal basis is your consent under Art. 6 (1) (a) GDPR. You can withdraw it at any time, for example through the unsubscribe link at the end of every letter or by writing to hello@slow-intelligence.com. We store your address until you unsubscribe.',
+          'We send the letter with MailerLite (MailerLite Limited, Dublin, Ireland), which processes your address on our behalf under a data processing agreement. MailerLite may record whether a letter was opened and which links were clicked.',
+        ],
+      },
+      {
+        h: 'Contact by email',
+        p: [
+          'If you write to us, we process your message and your contact details in order to answer you. The legal basis is Art. 6 (1) (b) GDPR where your message relates to a contract, and otherwise Art. 6 (1) (f) GDPR. We delete the correspondence once it is settled, unless the law requires us to keep it longer.',
+        ],
+      },
+      {
+        h: 'Links to other websites',
+        p: [
+          'This website links to other sites, in particular arvemo.ai. Their own privacy policies apply there.',
+        ],
+      },
+      {
+        h: 'Your rights',
+        p: [
+          'You have the right to obtain information about the data we hold on you (Art. 15 GDPR), to have it corrected (Art. 16), erased (Art. 17) or its processing restricted (Art. 18), and to receive it in a portable format (Art. 20). You may object to processing that is based on our legitimate interests (Art. 21), and withdraw any consent you have given with effect for the future (Art. 7 (3)).',
+          'You also have the right to lodge a complaint with a supervisory authority. The authority responsible for us is the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.',
+        ],
+      },
+    ],
   },
   notFound: {
     eyebrow: 'Error 404',

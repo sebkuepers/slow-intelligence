@@ -10,8 +10,8 @@ export const SITE = {
   tagline: 'How to use AI to become more of who you are, not less.',
   url: 'https://slow-intelligence.com',
   description:
-    'Use AI to become more of who you are, not less. Talks, and digital products like Arvemo, from a studio in Berlin.',
-  email: 'hello@arvemo.ai',
+    'An AI studio in Berlin. We build products that let people work with AI and stay in charge. Arvemo is the first.',
+  email: 'hello@slow-intelligence.com',
   telephone: '+49 30 76955211',
   telephoneE164: '+493076955211',
   product: 'Arvemo',
@@ -22,6 +22,16 @@ export const SITE = {
     locality: 'Berlin',
     country: 'DE',
     countryName: 'Germany',
+  },
+  /**
+   * Things that exist in the code but are not shown yet.
+   * unsourcedFigures: the three headline numbers under the inversion (10–15 h, 10×, 1 day)
+   * have no source yet; they stay hidden until they do.
+   */
+  show: {
+    unsourcedFigures: false,
+    /** Podcast, articles and newsletter sign-up: section, links and the privacy paragraph. Switch on at launch. */
+    follow: false,
   },
   year: 2026,
   locale: 'en',

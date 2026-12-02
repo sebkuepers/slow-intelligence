@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Footer from '@/components/Footer.astro';
+import { getCopy, homePath, type Locale } from '@/i18n';
+import { SITE } from '@/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const privacy = copy.privacy;
+const otherHref = locale === 'de' ? '/privacy/' : '/de/datenschutz/';
+const otherLang = locale === 'de' ? 'en' : 'de';
+---
+<BaseLayout
+  locale={locale}
+  documentTitle={`${privacy.h1} — ${SITE.name}`}
+  description={privacy.intro}
+  alternatePaths={{ en: '/privacy/', de: '/de/datenschutz/' }}
+>
+  <main class="legal" id="top">
+    <div class="wrap maxw-read">
+      <span class="eyebrow">{privacy.eyebrow}</span>
+      <h1>{privacy.h1}</h1>
+      <p class="body">{privacy.intro}</p>
+      <p class="other"><a href={otherHref} hreflang={otherLang} lang={otherLang}>{privacy.other}</a></p>
+
+      {privacy.sections.filter((section) => SITE.show.follow || !section.followOnly).map((section) => (
+        <>
+          <h2>{section.h}</h2>
+          {section.p.map((text) => <p class="body">{text}</p>)}
+        </>
+      ))}
+
+      <p class="meta" style="margin-top:48px">{privacy.updated}</p>
+      <p class="other"><a href={homePath(locale)}>{privacy.back}</a></p>
+    </div>
+  </main>
+  <Footer copy={copy} />
+</BaseLayout>

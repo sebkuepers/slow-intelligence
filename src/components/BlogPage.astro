@@ -1,0 +1,55 @@
+---
+/**
+ * The blog of one language: the list (no `article`) or one article.
+ * Both come from the same route so that a language without published
+ * articles builds no blog pages at all.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Footer from '@/components/Footer.astro';
+import { getCopy, type Locale } from '@/i18n';
+import { articles, blogPath, formatDate, type Article } from '@/lib/blog';
+import { SITE } from '@/site';
+
+interface Props {
+  locale: Locale;
+  article?: Article;
+}
+const { locale, article } = Astro.props;
+const copy = getCopy(locale);
+const list = article ? [] : await articles(locale);
+const body = article ? await render(article) : null;
+const Content = body?.Content;
+---
+{article && Content ? (
+  <BaseLayout locale={locale} documentTitle={`${article.data.title} — ${SITE.name}`} description={article.data.description} ogType="article" alternates={false}>
+    <main class="legal article" id="top">
+      <article class="wrap maxw-read">
+        <a class="eyebrow" href={blogPath(locale)}>{copy.blog.back}</a>
+        <h1>{article.data.title}</h1>
+        <p class="meta article-date">{copy.blog.published}{" "}<time datetime={article.data.date.toISOString()}>{formatDate(article.data.date, locale)}</time></p>
+        <div class="prose"><Content /></div>
+      </article>
+    </main>
+    <Footer copy={copy} />
+  </BaseLayout>
+) : (
+  <BaseLayout locale={locale} documentTitle={`${copy.blog.h1} — ${SITE.name}`} description={copy.blog.lead} alternates={false}>
+    <main class="legal" id="top">
+      <div class="wrap maxw-read">
+        <span class="eyebrow">{copy.blog.eyebrow}</span>
+        <h1>{copy.blog.h1}</h1>
+        <p class="body">{copy.blog.lead}</p>
+      </div>
+      <div class="wrap article-list">
+        {list.map((entry) => (
+          <a class="article-row" href={blogPath(locale, entry.slug)}>
+            <time class="meta" datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, locale)}</time>
+            <span class="article-row-body"><span class="article-row-title">{entry.data.title}</span><span class="body-sm">{entry.data.description}</span></span>
+          </a>
+        ))}
+      </div>
+    </main>
+    <Footer copy={copy} />
+  </BaseLayout>
+)}

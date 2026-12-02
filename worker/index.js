@@ -17,7 +17,6 @@
  */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const GUIDE_URL = '/guide/slow-intelligence-field-guide.pdf';
 const CANONICAL_HOST = 'slow-intelligence.com';
 
 function chosenLang(cookie) {
@@ -119,7 +118,7 @@ async function handleSubscribe(request, env) {
   const honeypot = String(body?.company ?? '').trim();
 
   // A bot filled the hidden honeypot field → silently accept, do nothing.
-  if (honeypot) return json({ ok: true, guide: GUIDE_URL });
+  if (honeypot) return json({ ok: true });
 
   if (!EMAIL_RE.test(email)) {
     return json({ ok: false, error: 'invalid-email' }, 422);
@@ -153,7 +152,7 @@ async function handleSubscribe(request, env) {
   }
 
   // 200 = existing subscriber updated, 201 = created. Both are success.
-  if (res.ok) return json({ ok: true, guide: GUIDE_URL });
+  if (res.ok) return json({ ok: true });
 
   if (res.status === 422) return json({ ok: false, error: 'invalid-email' }, 422);
 

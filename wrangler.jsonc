@@ -12,7 +12,7 @@
   "compatibility_date": "2024-11-01",
   // Non-secret runtime vars live here so they survive every CI deploy.
   // (Dashboard plain-text vars get wiped by `wrangler deploy`; secrets persist.)
-  // The MailerLite group new guide subscribers join — drives the welcome/guide automation.
+  // The MailerLite group newsletter subscribers join.
   // Replace with the real group ID: MailerLite → Subscribers → Groups → open group → ID in URL.
   "vars": {
     "MAILERLITE_GROUP_ID": ""

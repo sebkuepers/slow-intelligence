@@ -1,12 +1,15 @@
 ---
 /**
- * Fixed chrome: 2px scroll-progress bar + a minimal top bar. The bar is
- * transparent over the hero and gains `.solid` (translucent + blur) past ~70%
- * of the first viewport, which also fades in the Arvemo pill.
+ * Fixed chrome: 2px scroll-progress bar + the top bar with the navigation
+ * (a fold-out menu on small screens). The bar is transparent over the hero and
+ * gains `.solid` past ~70% of the first viewport, which also fades in the
+ * Arvemo button.
  */
 import BrandMark from './BrandMark.astro';
 import Icon from './Icon.astro';
 import { getCopy, homePath, type Locale } from '@/i18n';
+import { articles, blogPath } from '@/lib/blog';
+import { SITE } from '@/site';
 
 interface Props {
   locale?: Locale;
@@ -15,25 +18,49 @@ const locale = Astro.props.locale ?? 'en';
 const copy = getCopy(locale);
 const path = Astro.url.pathname;
 const onHome = path === '/' || path === '/de' || path === '/de/';
-const onImprint = path === '/imprint' || path === '/imprint/' || path === '/de/impressum' || path === '/de/impressum/';
+const clean = path.endsWith('/') ? path : `${path}/`;
 const home = homePath(locale);
-const enHref = onImprint ? '/imprint/' : homePath('en');
-const deHref = onImprint ? '/de/impressum/' : homePath('de');
+// Pages that exist in both languages keep their place when the language is switched.
+const twins: [string, string][] = [
+  ['/imprint/', '/de/impressum/'],
+  ['/privacy/', '/de/datenschutz/'],
+];
+const twin = twins.find(([en, de]) => clean === en || clean === de);
+const enHref = twin ? twin[0] : homePath('en');
+const deHref = twin ? twin[1] : homePath('de');
+const to = (hash: string) => (onHome ? hash : `${home}${hash}`);
+const hasArticles = (await articles(locale)).length > 0;
+const links = [
+  { href: to('#drift'), label: copy.nav.philosophy },
+  { href: to('#arvemo'), label: copy.nav.product },
+  { href: to('#work'), label: copy.nav.work },
+  ...(hasArticles ? [{ href: blogPath(locale), label: copy.nav.blog }] : []),
+  ...(SITE.show.follow ? [{ href: to('#follow'), label: copy.nav.follow }] : []),
+];
 ---
 <div class="progress" data-progress></div>
 <div class="topbar" data-topbar>
   <a href={onHome ? '#top' : home} class="topbrand">
-    <BrandMark color="var(--accent)" size={26} />
+    <BrandMark size={26} />
     <span class="name">Slow Intelligence</span>
   </a>
   <div class="top-actions">
+    <nav class="topnav" aria-label={copy.nav.main}>
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
     <nav class="lang" aria-label={copy.nav.language}>
       <a href={enHref} hreflang="en" lang="en" data-set-lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
       <a href={deHref} hreflang="de" lang="de" data-set-lang="de" aria-current={locale === 'de' ? 'true' : undefined}>DE</a>
     </nav>
-    <a href={onHome ? '#arvemo' : `${home}#arvemo`} class="topcta">
+    <a href={to('#arvemo')} class="topcta">
       Arvemo<Icon name="arrow-right" size={15} />
     </a>
+    <details class="topmenu" data-topmenu>
+      <summary>{copy.nav.menu}</summary>
+      <nav class="topmenu-panel" aria-label={copy.nav.main}>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </details>
   </div>
 </div>
 
@@ -51,6 +78,13 @@ const deHref = onImprint ? '/de/impressum/' : homePath('de');
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+
+  // The small-screen menu closes when a link in it is followed or Escape is pressed.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-topmenu]');
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => (menu.open = false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu) menu.open = false;
+  });
 
   // Remember an explicit language choice so the edge redirect does not override it.
   document.querySelectorAll<HTMLAnchorElement>('[data-set-lang]').forEach((link) => {

@@ -1,4 +1,5 @@
 ---
+import '@/styles/fonts.css';
 import '@/styles/global.css';
 import '@/styles/landing.css';
 import TopChrome from '@/components/TopChrome.astro';
@@ -131,7 +132,7 @@ const jsonLd = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0c0b11" />
+    <meta name="theme-color" content="#0d1014" />
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
@@ -166,18 +167,9 @@ const jsonLd = {
     <meta name="twitter:image:alt" content={copy.ogImageAlt} />
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
 
-    <!-- Fonts: Satoshi (Fontshare) + Space Mono (Google). TODO: self-host for Lighthouse. -->
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap"
-    />
+    <!-- Fonts are self-hosted (src/styles/fonts.css → public/fonts). Preload the two that paint first. -->
+    <link rel="preload" href="/fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     {chrome && <TopChrome locale={locale} />}

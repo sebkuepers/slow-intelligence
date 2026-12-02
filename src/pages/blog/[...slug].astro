@@ -1,0 +1,15 @@
+---
+import BlogPage from '@/components/BlogPage.astro';
+import { articles, type Article } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  const list = await articles('en');
+  if (list.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: {} },
+    ...list.map((article) => ({ params: { slug: article.slug }, props: { article } })),
+  ];
+}
+const { article } = Astro.props as { article?: Article };
+---
+<BlogPage locale="en" article={article} />

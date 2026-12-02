@@ -3,6 +3,7 @@ import BrandMark from './BrandMark.astro';
 import { SITE } from '@/site';
 import { homePath } from '@/i18n';
 import type { Copy } from '@/i18n/types';
+import { articles, blogPath } from '@/lib/blog';
 
 interface Props {
   copy: Copy;
@@ -13,21 +14,26 @@ const onHome = path === '/' || path === '/de' || path === '/de/';
 const home = homePath(copy.locale);
 const to = (hash: string) => (onHome ? hash : `${home}${hash}`);
 const imprintHref = copy.locale === 'de' ? '/de/impressum/' : '/imprint/';
+const privacyHref = copy.locale === 'de' ? '/de/datenschutz/' : '/privacy/';
+const hasArticles = (await articles(copy.locale)).length > 0;
 ---
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="footer-brand">
-      <BrandMark color="var(--accent)" size={24} />
+      <BrandMark size={24} />
       <span class="name">Slow Intelligence</span>
       <span class="meta" style="margin-left:8px">UG (haftungsbeschränkt) i.G.</span>
     </div>
     <div class="footer-links">
       <a href={to('#drift')}>{copy.nav.philosophy}</a>
       <a href={to('#work')}>{copy.nav.work}</a>
-      <a href={to('#faq')}>{copy.nav.faq}</a>
       <a href={to('#arvemo')}>{copy.nav.arvemo}</a>
+      {SITE.show.follow && <a href={to('#follow')}>{copy.nav.follow}</a>}
+      {hasArticles && <a href={blogPath(copy.locale)}>{copy.nav.blog}</a>}
+      <a href={to('#faq')}>{copy.nav.faq}</a>
       <a href={to('#firm')}>{copy.nav.firm}</a>
       <a href={imprintHref}>{copy.nav.imprint}</a>
+      <a href={privacyHref}>{copy.nav.privacy}</a>
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
   </div>

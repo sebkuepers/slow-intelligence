@@ -1,25 +1,26 @@
 ---
 /**
- * Brand mark — concentric "ripple" (a slow, deliberate motif). Inline SVG,
- * 32×32 viewBox, accent stroke. Lifted from the design hand-off (shared.jsx).
+ * Brand mark — "Faltung": a band of three facets, folded twice into an S.
+ * Taken from the faceted walls of the room, lit from above: light, half-light,
+ * shadow. Point-symmetric about the centre. Colours come from --mark-1..3;
+ * pass `mono` to draw all three facets in one colour (e.g. currentColor).
  */
 interface Props {
   size?: number;
-  color?: string;
+  mono?: string;
 }
-const { size = 30, color = 'var(--accent)' } = Astro.props;
+const { size = 30, mono } = Astro.props;
+const [c1, c2, c3] = mono ? [mono, mono, mono] : ['var(--mark-1)', 'var(--mark-2)', 'var(--mark-3)'];
 ---
 <svg
   class="brand-mark"
   width={size}
   height={size}
-  viewBox="0 0 32 32"
-  fill="none"
+  viewBox="0 0 100 100"
   aria-hidden="true"
-  style={`width:${size}px;height:${size}px`}
+  style={`width:${size}px;height:${size}px;flex:none`}
 >
-  <circle cx="16" cy="16" r="14.5" stroke={color} stroke-opacity="0.28" stroke-width="1" />
-  <circle cx="16" cy="16" r="9.5" stroke={color} stroke-opacity="0.5" stroke-width="1" />
-  <path d="M16 16 m -5 0 a 5 5 0 1 1 10 0" stroke={color} stroke-width="2" stroke-linecap="round" />
-  <circle cx="16" cy="16" r="2.4" fill={color} />
+  <path d="M88 12 L14 22 L58 44 Z" fill={c1} />
+  <path d="M14 22 L58 44 L86 78 L42 56 Z" fill={c2} opacity={mono ? 0.6 : undefined} />
+  <path d="M42 56 L86 78 L12 88 Z" fill={c3} opacity={mono ? 0.32 : undefined} />
 </svg>
