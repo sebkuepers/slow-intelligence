@@ -6,7 +6,7 @@ export const de: Copy = {
   documentTitle: 'Slow Intelligence — Nutze KI, um mehr aus dir zu machen',
   description:
     'Ein AI Studio aus Berlin. Wir bauen Produkte, mit denen Menschen mit KI arbeiten und das Steuer behalten. Arvemo ist das erste.',
-  ogImageAlt: 'Slow Intelligence. Nutze KI, um mehr aus dir zu machen. Nicht weniger.',
+  ogImageAlt: 'Slow Intelligence, AI Studio, Berlin. Das gefaltete Zeichen vor einem dunklen, facettierten Raum.',
   jobTitle: 'Geschäftsführer',
   countryName: '',
   nav: {

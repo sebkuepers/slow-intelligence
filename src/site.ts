@@ -38,6 +38,6 @@ export const SITE = {
   ogImage: '/og.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: 'Slow Intelligence. Use AI to become more of who you are, not less.',
+  ogImageAlt: 'Slow Intelligence, AI Studio, Berlin. The folded mark in front of a dark faceted room.',
   logo: '/logo.png',
 } as const;

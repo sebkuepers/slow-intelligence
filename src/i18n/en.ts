@@ -6,7 +6,7 @@ export const en: Copy = {
   documentTitle: 'Slow Intelligence — Use AI without becoming less capable',
   description:
     'An AI studio in Berlin. We build products that let people work with AI and stay in charge. Arvemo is the first.',
-  ogImageAlt: 'Slow Intelligence. Use AI to become more of who you are, not less.',
+  ogImageAlt: 'Slow Intelligence, AI Studio, Berlin. The folded mark in front of a dark faceted room.',
   jobTitle: 'Managing director',
   countryName: 'Germany',
   nav: {
