@@ -1,0 +1,24 @@
+---
+/**
+ * The box that leads into the Drift Check: under the drift rows, and once more
+ * at the end of the home page (with its own headline).
+ */
+import Icon from './Icon.astro';
+import type { Locale } from '@/i18n/types';
+import { checkPath, getCheckCopy } from '@/i18n/check';
+
+interface Props {
+  locale: Locale;
+  /** end: the closing box before the firm block. */
+  variant?: 'inline' | 'end';
+}
+const { locale, variant = 'inline' } = Astro.props;
+const teaser = getCheckCopy(locale).teaser;
+---
+<a class="reveal check-teaser" href={checkPath(locale)}>
+  <div>
+    <h3>{variant === 'end' ? teaser.endH : teaser.h}</h3>
+    <p>{teaser.p}</p>
+  </div>
+  <span class="btn btn-primary btn-lg">{teaser.cta}<Icon name="arrow-right" size={16} /></span>
+</a>

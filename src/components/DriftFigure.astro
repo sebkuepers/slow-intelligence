@@ -1,0 +1,78 @@
+---
+/**
+ * A section name set large on a line, whose letters lose or regain their substance
+ * while you scroll. The word never moves.
+ * - drain (the drift section): the fill drains letter by letter, a thin outline stays.
+ *   The form remains, what was in it is gone.
+ * - fill (the laws section): the same in reverse. The word arrives hollow and fills up.
+ * Decoration only (aria-hidden); with reduced motion the end state is shown, still.
+ */
+interface Props {
+  word: string;
+  direction?: 'drain' | 'fill';
+}
+const { word, direction = 'drain' } = Astro.props;
+const chars = [...word];
+---
+<div class="driftfig" data-driftfig={direction} style={`--chars:${chars.length}`} aria-hidden="true">
+  <p class="driftfig-word">{chars.map((ch) => (ch === ' ' ? <span class="sp">&nbsp;</span> : <span>{ch}</span>))}</p>
+  <i class="driftfig-line"></i>
+</div>
+
+<script>
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const figs = Array.from(document.querySelectorAll<HTMLElement>('[data-driftfig]')).map((fig) => ({
+    fig,
+    fill: fig.dataset.driftfig === 'fill',
+    letters: Array.from(fig.querySelectorAll<HTMLElement>('.driftfig-word span:not(.sp)')),
+  }));
+  let ticking = false;
+
+  const render = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    for (const { fig, fill, letters } of figs) {
+      const forced = fig.dataset.force;
+      const rect = fig.getBoundingClientRect();
+      // 0 while the figure is in the lower part of the screen, 1 when it has reached the top.
+      const raw = (vh * 0.8 - rect.top) / (vh * 0.7);
+      const p = still ? 1 : forced !== undefined ? Number(forced) : Math.min(1, Math.max(0, raw));
+      const n = letters.length;
+      letters.forEach((el, i) => {
+        // One letter after the other, left to right.
+        const t = Math.min(1, Math.max(0, (p - (i / n) * 0.7) / 0.3));
+        // Draining, the first letter keeps its substance; filling, every letter gets it back.
+        const gone = fill ? 1 - t : i === 0 ? 0 : t;
+        el.style.setProperty('--gone', gone.toFixed(3));
+      });
+    }
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(render);
+    }
+  };
+  // Set the word across the full width of its column (up to a maximum size).
+  const fit = () => {
+    for (const { fig } of figs) {
+      const word = fig.querySelector<HTMLElement>('.driftfig-word')!;
+      const size = parseFloat(getComputedStyle(fig).fontSize);
+      const w = word.scrollWidth;
+      if (w > 0) fig.style.fontSize = `${Math.min(340, (size * fig.clientWidth) / w)}px`;
+    }
+  };
+  if (figs.length) {
+    fit();
+    document.fonts?.ready.then(fit);
+    window.addEventListener('resize', () => {
+      for (const { fig } of figs) fig.style.fontSize = '';
+      fit();
+    });
+    render();
+    if (!still) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+    }
+  }
+</script>

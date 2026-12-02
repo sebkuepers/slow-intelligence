@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import DriftFigure from './DriftFigure.astro';
 import type { Copy } from '@/i18n/types';
 
 interface Props {
@@ -10,10 +11,10 @@ const icons = ['shield', 'compass', 'scale'] as const;
 ---
 <section class="section-pad laws" id="laws">
   <div class="wrap">
-    <div class="reveal maxw-read">
-      <span class="eyebrow">{copy.eyebrow}</span>
-      <h2 style="margin-top:22px">{copy.h2}</h2>
-      <p class="body" style="margin-top:22px">{copy.lead}</p>
+    <DriftFigure word={copy.eyebrow} direction="fill" />
+    <div class="reveal fig-head">
+      <h2>{copy.h2}</h2>
+      <p class="body">{copy.lead}</p>
     </div>
     <div class="laws-grid">
       {copy.items.map((l, i) => (

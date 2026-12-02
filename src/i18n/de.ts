@@ -179,6 +179,7 @@ export const de: Copy = {
     ],
   },
   human: {
+    figure: 'Nur du',
     eyebrow: 'Für den Menschen, nicht gegen KI',
     h2Before: 'Die Zukunft gehört dem, was nur ',
     h2Em: 'du',
@@ -219,6 +220,7 @@ export const de: Copy = {
     ],
   },
   work: {
+    figure: 'Souverän bleiben',
     eyebrow: 'Das Studio',
     h2Before: 'Souverän, in ',
     h2Em: 'doppeltem',
@@ -244,22 +246,23 @@ export const de: Copy = {
     devices: 'Arvemo, unser erstes Produkt, läuft mit sechs nativen Apps auf den Geräten von Apple.',
   },
   arvemo: {
-    eyebrow: 'Das Produkt',
+    eyebrow: 'Das Produkt gegen die Drift',
     h2Before: 'Deine Agenten arbeiten. Arvemo ',
     h2Em: 'prüft',
     h2After: '. Du entscheidest.',
     lead:
-      'Agenten liefern mehr, als ein Mensch lesen kann. Lange Antworten und lange Pläne zermürben, bis man nur noch auf „Akzeptieren“ klickt. Genau dafür gibt es Arvemo. Deine Agenten erledigen die Arbeit, in ihrem eigenen Konto. Arvemo verdichtet das Ergebnis auf das, was du für die Entscheidung brauchst: die Kernaussagen, die Belege und die Widersprüche zu deinen eigenen Zielen. Ein zweites Modell prüft mit, damit kein Modell seine eigene Arbeit durchwinkt. Jeden Teil gibst du selbst frei.',
+      'Drift beginnt, wenn Agenten mehr liefern, als du lesen kannst, und du nur noch auf „Akzeptieren“ klickst. Arvemo verdichtet ihre Ergebnisse auf das, was du für die Entscheidung brauchst: die Kernaussagen, die Belege und die Widersprüche zu deinen Zielen.',
     agentsTag: 'Deine Agenten',
     agentsH: 'Sie erledigen die Arbeit.',
     agents:
-      'Claude, ChatGPT, Gemini, Mistral oder ein eigener Agent. Das Dossier, die Recherche, der Entwurf. Arvemo ersetzt sie nicht.',
+      'Das Dossier, die Recherche, der Entwurf. Arvemo ersetzt sie nicht.',
+    agentsOwn: 'und deine eigenen',
     checkTag: 'Arvemo',
     checkHBefore: 'Es ',
     checkEm: 'prüft',
     checkHAfter: ' die Arbeit.',
     check:
-      'Eine Aussage mit Beleg bleibt stehen. Widerspricht ihr die Quelle oder passt sie nicht zu einer Entscheidung, die du schon getroffen hast, markiert Arvemo sie für dich.',
+      'Eine Aussage mit Beleg bleibt stehen. Widerspricht ihr die Quelle oder passt sie nicht zu einer Entscheidung, die du schon getroffen hast, markiert Arvemo sie für dich. Ein zweites Modell prüft mit, damit kein Modell seine eigene Arbeit durchwinkt.',
     cta: 'Arvemo ansehen',
     shotAlt: 'Arvemo auf einem iPad: der Vergleich dreier Verpackungsangebote durch einen Agenten, verdichtet auf eine Aussage, drei Kennzahlen und die Quellen, mit Knöpfen zum Prüfen, Verwerfen oder Freigeben.',
     shotCaption: 'Eine Freigabe in Arvemo: die Aussage, was sie stützt und wo sie einem Ziel widerspricht.',

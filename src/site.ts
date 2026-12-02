@@ -16,6 +16,8 @@ export const SITE = {
   telephoneE164: '+493076955211',
   product: 'Arvemo',
   productUrl: 'https://arvemo.ai',
+  /** Empty while Arvemo is in beta: the Drift Check then asks for a beta sign-up on productUrl. Set the App Store link once the app is live and the button points there instead. */
+  appStoreUrl: '',
   address: {
     street: 'Kollwitzstraße 76',
     postalCode: '10435',

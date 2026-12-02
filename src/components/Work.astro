@@ -4,6 +4,7 @@
  * principles the products are built on. The device row uses its own angular
  * line drawings instead of the rounded icon set.
  */
+import DriftFigure from './DriftFigure.astro';
 import type { Copy } from '@/i18n/types';
 
 interface Props {
@@ -23,10 +24,13 @@ const devices = [
 ---
 <section class="section-pad studio" id="work">
   <div class="wrap">
-    <div class="reveal maxw-read">
-      <span class="eyebrow">{copy.eyebrow}</span>
-      <h2 style="margin-top:22px">{copy.h2Before}<em>{copy.h2Em}</em>{copy.h2After}</h2>
-      <p class="body" style="margin-top:22px">{copy.lead}</p>
+    <DriftFigure word={copy.figure} direction="fill" />
+    <div class="reveal fig-head">
+      <div>
+        <span class="eyebrow">{copy.eyebrow}</span>
+        <h2 style="margin-top:22px">{copy.h2Before}<em>{copy.h2Em}</em>{copy.h2After}</h2>
+      </div>
+      <p class="body">{copy.lead}</p>
     </div>
 
     <div class="work-grid">

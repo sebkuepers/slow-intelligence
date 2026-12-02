@@ -1,20 +1,24 @@
 ---
 import Icon from './Icon.astro';
-import type { Copy } from '@/i18n/types';
+import type { Copy, Locale } from '@/i18n/types';
+import CheckTeaser from './CheckTeaser.astro';
+import DriftFigure from './DriftFigure.astro';
 
 interface Props {
   copy: Copy['drift'];
+  locale: Locale;
 }
-const { copy } = Astro.props;
+const { copy, locale } = Astro.props;
+
 ---
 <section class="section-pad drift" id="drift">
   <div class="wrap">
-    <div class="reveal maxw-read">
-      <span class="eyebrow">{copy.eyebrow}</span>
-      <h2 style="margin-top:22px">
+    <DriftFigure word={copy.eyebrow} />
+    <div class="reveal fig-head">
+      <h2>
         {copy.h2Before}<span class="fg-accent">{copy.h2Em}</span>
       </h2>
-      <p class="body" style="margin-top:22px">{copy.lead}</p>
+      <p class="body">{copy.lead}</p>
     </div>
     <div class="drift-list">
       {copy.rows.map((d, i) => (
@@ -25,5 +29,6 @@ const { copy } = Astro.props;
         </div>
       ))}
     </div>
+    <CheckTeaser locale={locale} />
   </div>
 </section>

@@ -10,6 +10,7 @@ import Icon from './Icon.astro';
 import { getCopy, homePath, type Locale } from '@/i18n';
 import { articles, blogPath } from '@/lib/blog';
 import { SITE } from '@/site';
+import { checkPath, getCheckCopy } from '@/i18n/check';
 
 interface Props {
   locale?: Locale;
@@ -24,6 +25,7 @@ const home = homePath(locale);
 const twins: [string, string][] = [
   ['/imprint/', '/de/impressum/'],
   ['/privacy/', '/de/datenschutz/'],
+  ['/check/', '/de/check/'],
 ];
 const twin = twins.find(([en, de]) => clean === en || clean === de);
 const enHref = twin ? twin[0] : homePath('en');
@@ -34,6 +36,7 @@ const links = [
   { href: to('#drift'), label: copy.nav.philosophy },
   { href: to('#arvemo'), label: copy.nav.product },
   { href: to('#work'), label: copy.nav.work },
+  { href: checkPath(locale), label: getCheckCopy(locale).teaser.nav },
   ...(hasArticles ? [{ href: blogPath(locale), label: copy.nav.blog }] : []),
   ...(SITE.show.follow ? [{ href: to('#follow'), label: copy.nav.follow }] : []),
 ];

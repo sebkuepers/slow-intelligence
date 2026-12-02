@@ -4,6 +4,7 @@ import { SITE } from '@/site';
 import { homePath } from '@/i18n';
 import type { Copy } from '@/i18n/types';
 import { articles, blogPath } from '@/lib/blog';
+import { checkPath, getCheckCopy } from '@/i18n/check';
 
 interface Props {
   copy: Copy;
@@ -28,6 +29,7 @@ const hasArticles = (await articles(copy.locale)).length > 0;
       <a href={to('#drift')}>{copy.nav.philosophy}</a>
       <a href={to('#work')}>{copy.nav.work}</a>
       <a href={to('#arvemo')}>{copy.nav.arvemo}</a>
+      <a href={checkPath(copy.locale)}>{getCheckCopy(copy.locale).teaser.nav}</a>
       {SITE.show.follow && <a href={to('#follow')}>{copy.nav.follow}</a>}
       {hasArticles && <a href={blogPath(copy.locale)}>{copy.nav.blog}</a>}
       <a href={to('#faq')}>{copy.nav.faq}</a>

@@ -162,6 +162,7 @@ export const en: Copy = {
     ],
   },
   human: {
+    figure: 'Only you',
     eyebrow: 'Pro-human, not anti-AI',
     h2Before: 'The future belongs to what only ',
     h2Em: 'you',
@@ -177,6 +178,7 @@ export const en: Copy = {
     ],
   },
   work: {
+    figure: 'Stay sovereign',
     eyebrow: 'The studio',
     h2Before: 'Sovereign, in ',
     h2Em: 'two',
@@ -202,22 +204,23 @@ export const en: Copy = {
     devices: 'Arvemo, the first product, runs as six native apps across Apple’s devices.',
   },
   arvemo: {
-    eyebrow: 'The product',
+    eyebrow: 'The product against the drift',
     h2Before: 'Your agents work. Arvemo ',
     h2Em: 'checks',
     h2After: '. You decide.',
     lead:
-      'Agents produce more than anyone can read. Long answers and long plans wear you down until you only click accept. Arvemo is built against that. Your agents do the work, in their own account. Arvemo condenses the result to what you need to decide: the key claims, the evidence, and where it contradicts your own goals. A second model checks it, so nothing is waved through by the model that wrote it. You approve each part yourself.',
+      'Drift starts when agents produce more than you can read and you only click accept. Arvemo condenses their results to what you need to decide: the key claims, the evidence, and where it contradicts your goals.',
     agentsTag: 'Your agents',
     agentsH: 'They do the work.',
     agents:
-      'Claude, ChatGPT, Gemini, Mistral, or an agent of your own. The dossier, the research, the draft. Arvemo does not replace them.',
+      'The dossier, the research, the draft. Arvemo does not replace them.',
+    agentsOwn: 'and your own',
     checkTag: 'Arvemo',
     checkHBefore: 'It ',
     checkEm: 'checks',
     checkHAfter: ' the work.',
     check:
-      'A claim with a source stays. A claim the source contradicts, or that breaks a decision you already made, is marked for you.',
+      'A claim with a source stays. A claim the source contradicts, or that breaks a decision you already made, is marked for you. A second model checks too, so no model waves its own work through.',
     cta: 'See Arvemo',
     shotAlt: 'Arvemo on an iPad: an agent’s comparison of three packaging offers, condensed to one statement, three figures and its sources, with buttons to check, discard or approve.',
     shotCaption: 'One approval in Arvemo: the claim, what supports it, and where it contradicts a goal.',

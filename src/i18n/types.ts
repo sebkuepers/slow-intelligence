@@ -112,6 +112,8 @@ export interface Copy {
     steps: { n: string; t: string; b: string }[];
   };
   human: {
+    /** The large word that opens the section. */
+    figure: string;
     eyebrow: string;
     h2Before: string;
     h2Em: string;
@@ -121,6 +123,8 @@ export interface Copy {
     rows: { ai: string; you: string; v: string; s: string }[];
   };
   work: {
+    /** The large word that opens the section. */
+    figure: string;
     eyebrow: string;
     h2Before: string;
     h2Em: string;
@@ -140,6 +144,7 @@ export interface Copy {
     agentsTag: string;
     agentsH: string;
     agents: string;
+    agentsOwn: string;
     checkTag: string;
     checkHBefore: string;
     checkEm: string;

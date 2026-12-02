@@ -1,0 +1,293 @@
+---
+/**
+ * Drift Check (prototype): a full-stage intro (like the home hero), sixteen questions
+ * in a card, and the overall reading on a full stage again.
+ * Everything is computed in the browser; no answer leaves the page.
+ * Linked from the home page (teaser under the drift rows), the navigation and the footer.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArvemoDevices from '@/components/ArvemoDevices.astro';
+import BrandMark from '@/components/BrandMark.astro';
+import Icon from '@/components/Icon.astro';
+import { getCopy, homePath, type Locale } from '@/i18n';
+import { checkPath, getCheckCopy } from '@/i18n/check';
+import { SITE } from '@/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = getCheckCopy(locale);
+const site = getCopy(locale);
+const total = copy.questions.length;
+// Beta sign-up until the app is in the App Store (see SITE.appStoreUrl).
+const arvemoLive = SITE.appStoreUrl !== '';
+const arvemoHref = arvemoLive ? SITE.appStoreUrl : SITE.productUrl;
+const shareUrl = new URL(checkPath(locale), SITE.url).href;
+const shareText = encodeURIComponent(copy.share.text);
+const shareLink = encodeURIComponent(shareUrl);
+// Pure rooms only, no product screens. Intro and result share the first one; the five areas use the others in turn.
+// room-1-ahead is the stage behind the intro, so the card does not repeat it.
+const rooms = ['intro-room', 'signin-room', 'room-6-apse', 'room-7-horizon'];
+const payload = JSON.stringify({ mine: copy.share.mine, dims: copy.dims, qdims: copy.questions.map((question) => question.dim), result: copy.result, total }).replace(/</g, '\\u003c');
+
+// The intro headline loses the fill of one phrase ("without noticing"), letter by letter.
+const h1At = copy.intro.h1.indexOf(copy.intro.h1Hollow);
+const h1Before = h1At < 0 ? copy.intro.h1 : copy.intro.h1.slice(0, h1At);
+const h1After = h1At < 0 ? '' : copy.intro.h1.slice(h1At + copy.intro.h1Hollow.length);
+const h1Words = h1At < 0 ? [] : copy.intro.h1Hollow.split(' ');
+const h1Offsets = h1Words.map((_, w) => h1Words.slice(0, w).join('').length);
+---
+<BaseLayout locale={locale} documentTitle={`${copy.title} — ${SITE.name}`} description={copy.description} alternatePaths={{ en: '/check/', de: '/de/check/' }}>
+  <main class="check" id="top" data-check>
+    <section class="hero check-intro" data-step="intro">
+      <div class="hero-bg"></div>
+      <div class="wrap hero-inner check-intro-inner">
+        <BrandMark size={40} />
+        <span class="eyebrow plain">{copy.intro.eyebrow}</span>
+        <h1 aria-label={copy.intro.h1}>
+          <span aria-hidden="true">{h1Before}{h1Words.map((word, w) => (
+            <><span class="check-word check-word-auto">{[...word].map((ch, i) => <span style={`animation-delay:${700 + (h1Offsets[w] + i) * 90}ms`}>{ch}</span>)}</span>{w < h1Words.length - 1 ? ' ' : ''}</>
+          ))}{h1After}</span>
+        </h1>
+        <p class="lead">{copy.intro.lead}</p>
+        <button type="button" class="btn btn-primary btn-lg" data-start>{copy.intro.start}<Icon name="arrow-right" size={16} /></button>
+        <p class="check-by">{copy.intro.time} · {copy.intro.by}</p>
+      </div>
+    </section>
+
+    <section class="hero check-outro" data-step="result" hidden>
+      <div class="hero-bg"></div>
+      <div class="wrap hero-inner check-outro-grid">
+        <div class="check-outro-read">
+          <span class="eyebrow">{copy.result.eyebrow}</span>
+          <h1 data-headline></h1>
+          <p class="lead" data-overall></p>
+          <div class="check-scale">
+            <div class="check-scale-track"><i data-marker></i></div>
+            <div class="check-scale-ends"><span>{copy.result.scaleLeft}</span><span>{copy.result.scaleRight}</span></div>
+          </div>
+          <p class="check-where" data-where hidden><span class="check-label">{copy.result.whereLabel}</span><strong data-where-list></strong></p>
+          <div class="check-step-box" data-stepbox>
+            <span class="check-label" data-steplabel></span>
+            <p data-practice></p>
+          </div>
+          <div class="check-share" data-share data-url={shareUrl} data-text={copy.share.text} data-title={copy.title} data-copied={copy.share.copied}>
+            <span class="check-label">{copy.share.button}</span>
+            <button type="button" data-share-native hidden>{copy.share.button}</button>
+            <span class="check-share-links" data-share-links>
+              <a data-share-linkedin href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareLink}`} target="_blank" rel="noopener">LinkedIn</a>
+              <a data-share-x href={`https://x.com/intent/post?text=${shareText}&url=${shareLink}`} target="_blank" rel="noopener">X</a>
+              <a data-share-mail href={`mailto:?subject=${encodeURIComponent(copy.title)}&body=${shareText}%0A%0A${shareLink}`}>{copy.share.mail}</a>
+            </span>
+            <button type="button" data-share-copy>{copy.share.copy}</button>
+          </div>
+          <div class="check-foot-actions">
+            <button type="button" data-again>{copy.result.again}</button>
+            <a href={`${homePath(locale)}#laws`}>{copy.result.laws}</a>
+          </div>
+        </div>
+        <a class="check-ad" href={arvemoHref}>
+          <ArvemoDevices locale={locale} alt={site.arvemo.shotAlt} />
+          <span class="eyebrow">{copy.result.arvemoEyebrow}</span>
+          <h2>{site.arvemo.h2Before}<em>{site.arvemo.h2Em}</em>{site.arvemo.h2After}</h2>
+          <span class="btn btn-primary btn-lg">{arvemoLive ? copy.result.arvemoStoreCta : copy.result.arvemoCta}<Icon name="arrow-right" size={16} /></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="check-wrap" data-wrap hidden>
+    <div class="check-panel">
+      <div class="check-room" aria-hidden="true">
+        {rooms.map((room, i) => <div class={`check-room-img${i === 0 ? ' on' : ''}`} data-room={i} style={`background-image:url(/rooms/${room}.jpg)`}></div>)}
+      </div>
+
+      <div class="check-body">
+        <div class="check-progress" data-progress hidden><i data-bar></i></div>
+
+        {copy.questions.map((question, i) => (
+          <section class="check-step" data-step={i} data-dim={question.dim} hidden>
+            <span class="eyebrow">{copy.ui.question} {i + 1} {copy.ui.of} {total}</span>
+            <h2>{question.q}</h2>
+            <div class="check-options" role="radiogroup" aria-label={question.q}>
+              {question.a.map((answer, value) => (
+                <button type="button" class="check-option" role="radio" aria-checked="false" data-answer={value}><span class="check-marker"></span><span>{answer}</span></button>
+              ))}
+            </div>
+            <div class="check-foot">
+              <button type="button" class="btn btn-ghost" data-back>{copy.ui.back}</button>
+            </div>
+          </section>
+        ))}
+
+      </div>
+    </div>
+    </div>
+    <script is:inline type="application/json" id="check-data" set:html={payload} />
+  </main>
+</BaseLayout>
+
+<script>
+  type Dim = { key: string; name: string; practice: string };
+  type Data = {
+    mine: string[];
+    dims: Dim[];
+    qdims: number[];
+    total: number;
+    result: { overall: { h: string; hollow: string; p: string }[]; stepLabel: string };
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-check]');
+  const raw = document.getElementById('check-data')?.textContent;
+  if (root && raw) {
+    const data = JSON.parse(raw) as Data;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    const progress = root.querySelector<HTMLElement>('[data-progress]');
+    const rooms = Array.from(root.querySelectorAll<HTMLElement>('[data-room]'));
+    const answers: (number | null)[] = Array(data.total).fill(null);
+
+    // The answers are written in a fixed order (stays with you, drifting, handed over).
+    // Each run shows them in a new random order, so the position gives nothing away.
+    const shuffle = () =>
+      root.querySelectorAll<HTMLElement>('.check-options').forEach((group) => {
+        const options = Array.from(group.children);
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        group.append(...options);
+      });
+    shuffle();
+
+    const show = (name: string) => {
+      steps.forEach((step) => (step.hidden = step.dataset.step !== name));
+      const index = Number(name);
+      const isQuestion = !Number.isNaN(index);
+      root.querySelector<HTMLElement>('[data-wrap]')!.hidden = !isQuestion;
+      window.scrollTo({ top: 0 });
+      if (progress) progress.hidden = !isQuestion;
+      if (isQuestion) root.querySelector<HTMLElement>('[data-bar]')!.style.width = `${((index + 1) / data.total) * 100}%`;
+      const room = isQuestion ? 1 + (Math.floor(index / 3) % (rooms.length - 1)) : 0;
+      rooms.forEach((layer, i) => layer.classList.toggle('on', i === room));
+      root.querySelector<HTMLElement>('.check-body')?.scrollTo({ top: 0 });
+    };
+
+    // Sharing passes on one sentence about the overall result and the link to the check.
+    const share = root.querySelector<HTMLElement>('[data-share]');
+    let shareText = share?.dataset.text ?? '';
+
+    const renderResult = () => {
+      // Two questions per area are too few for a score per area: the result is one overall
+      // reading, plus the areas in which both answers lean towards handing over.
+      const scores = data.dims.map((_, i) => answers.reduce<number>((sum, a, n) => sum + (data.qdims[n] === i ? (a ?? 0) : 0), 0));
+      const sum = scores.reduce((a, b) => a + b, 0);
+      const ratio = sum / (data.total * 2);
+      const level = ratio <= 0.2 ? 0 : ratio <= 0.6 ? 1 : 2;
+      const q = <T extends HTMLElement = HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+      // The headline shows the result itself: the words that name the drift lose their fill,
+      // letter by letter. Which words is set per result in the copy.
+      const headline = q('headline');
+      const text: string = data.result.overall[level].h;
+      const hollowWords: string[] = data.result.overall[level].hollow ? data.result.overall[level].hollow.split(' ') : [];
+      const words = text.split(' ');
+      const firstHollow = words.length - hollowWords.length;
+      headline.setAttribute('aria-label', text);
+      headline.textContent = '';
+      const letters: HTMLElement[] = [];
+      words.forEach((word, n) => {
+        const w = document.createElement('span');
+        w.className = 'check-word';
+        w.setAttribute('aria-hidden', 'true');
+        for (const ch of word) {
+          const s = document.createElement('span');
+          s.textContent = ch;
+          w.appendChild(s);
+          if (n >= firstHollow) letters.push(s);
+        }
+        headline.appendChild(w);
+        headline.appendChild(document.createTextNode(' '));
+      });
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          letters.forEach((el, i) => {
+            el.style.transitionDelay = `${600 + i * 80}ms`;
+            el.style.setProperty('--gone', '1');
+          });
+        }),
+      );
+      q('overall').textContent = data.result.overall[level].p;
+      q('marker').style.left = `${ratio * 100}%`;
+
+      // An area counts as clear when its answers reach three quarters of what is possible there.
+      const weight = data.dims.map((_, i) => scores[i] / (data.qdims.filter((d) => d === i).length * 2));
+      const clear = weight.map((w, i) => (w >= 0.75 ? data.dims[i].name : null)).filter(Boolean);
+      q('where').hidden = clear.length === 0;
+      q('where-list').textContent = clear.join(' · ');
+
+      const max = Math.max(...weight);
+      const dim = max === 0 ? null : data.dims[weight.indexOf(max)];
+      q('stepbox').hidden = !dim;
+      if (dim) {
+        q('steplabel').textContent = `${data.result.stepLabel} · ${dim.name}`;
+        q('practice').textContent = dim.practice;
+      }
+      shareText = `${data.mine[level]} ${share?.dataset.text ?? ''}`;
+      const url = share?.dataset.url ?? '';
+      const enc = encodeURIComponent;
+      q<HTMLAnchorElement>('share-x').href = `https://x.com/intent/post?text=${enc(shareText)}&url=${enc(url)}`;
+      q<HTMLAnchorElement>('share-mail').href = `mailto:?subject=${enc(share?.dataset.title ?? '')}&body=${enc(shareText)}%0A%0A${enc(url)}`;
+    };
+
+    // Phones offer their own share sheet; elsewhere the plain links stay visible.
+    if (share) {
+      const { url = '', title = '', copied = '' } = share.dataset;
+      const native = share.querySelector<HTMLButtonElement>('[data-share-native]')!;
+      if (typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches) {
+        native.hidden = false;
+        share.querySelector<HTMLElement>('[data-share-links]')!.hidden = true;
+        share.querySelector<HTMLElement>('.check-label')!.hidden = true;
+        native.addEventListener('click', () => navigator.share({ title, text: shareText, url }).catch(() => {}));
+      }
+      const copy = share.querySelector<HTMLButtonElement>('[data-share-copy]')!;
+      const label = copy.textContent;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(`${shareText} ${url}`);
+          copy.textContent = copied;
+          window.setTimeout(() => (copy.textContent = label), 2000);
+        } catch {
+          window.prompt(label ?? '', url);
+        }
+      });
+    }
+
+    root.querySelector('[data-start]')?.addEventListener('click', () => {
+      // The product shots on the result are lazy; fetch them once someone starts, so they are there at the end.
+      root.querySelectorAll<HTMLImageElement>('.check-ad img').forEach((shot) => (shot.loading = 'eager'));
+      show('0');
+    });
+    root.querySelector('[data-again]')?.addEventListener('click', () => {
+      answers.fill(null);
+      root.querySelectorAll('.check-option').forEach((option) => option.setAttribute('aria-checked', 'false'));
+      shuffle();
+      show('intro');
+    });
+
+    steps.forEach((step) => {
+      const index = Number(step.dataset.step);
+      if (Number.isNaN(index)) return;
+      step.querySelector('[data-back]')?.addEventListener('click', () => show(index === 0 ? 'intro' : String(index - 1)));
+      step.querySelectorAll<HTMLElement>('.check-option').forEach((option) => {
+        option.addEventListener('click', () => {
+          answers[index] = Number(option.dataset.answer);
+          step.querySelectorAll('.check-option').forEach((other) => other.setAttribute('aria-checked', String(other === option)));
+          window.setTimeout(() => {
+            if (index + 1 < data.total) return show(String(index + 1));
+            renderResult();
+            show('result');
+          }, 220);
+        });
+      });
+    });
+  }
+</script>

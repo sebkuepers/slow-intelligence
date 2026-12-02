@@ -1,0 +1,18 @@
+---
+/**
+ * Arvemo on an iPad with an iPhone in front: the product shot used on the home page
+ * and beside the Drift Check result. Frames follow the proportions of arvemo.ai;
+ * the screens come from the Arvemo repo (public/landing/img/proto-*).
+ */
+import type { Locale } from '@/i18n/types';
+
+interface Props {
+  locale: Locale;
+  alt: string;
+}
+const { locale, alt } = Astro.props;
+---
+<div class="device-pair">
+  <div class="device-ipad"><img src={`/arvemo/decide-${locale}.jpg`} alt={alt} width="2420" height="1668" loading="lazy" decoding="async" /></div>
+  <div class="device-iphone"><span></span><img src={`/arvemo/phone-${locale}.jpg`} alt="" width="732" height="1592" loading="lazy" decoding="async" /></div>
+</div>

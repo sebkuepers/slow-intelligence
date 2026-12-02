@@ -3,6 +3,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/Icon.astro';
 import Hero from '@/components/Hero.astro';
 import Drift from '@/components/Drift.astro';
+import ArvemoDevices from '@/components/ArvemoDevices.astro';
+import AgentLogos from '@/components/AgentLogos.astro';
+import CheckTeaser from '@/components/CheckTeaser.astro';
 import Premise from '@/components/Premise.astro';
 import AuthorQuote from '@/components/AuthorQuote.astro';
 import Laws from '@/components/Laws.astro';
@@ -24,35 +27,41 @@ const copy = getCopy(locale);
 <BaseLayout locale={locale} documentTitle={copy.documentTitle} description={copy.description} faq={copy.faq.items}>
   <main>
     <Hero copy={copy.hero} />
-    <Drift copy={copy.drift} />
+    <Drift copy={copy.drift} locale={locale} />
     <AuthorQuote copy={copy.quote} />
     <Premise copy={copy.premise} diagram={copy.diagram} />
     <Laws copy={copy.laws} />
 
     <section class="section-pad arvemo" id="arvemo">
       <div class="wrap">
-        <div class="reveal maxw-read">
-          <span class="eyebrow">{copy.arvemo.eyebrow}</span>
-          <h2 style="margin-top:22px">{copy.arvemo.h2Before}<span class="italic fg-accent">{copy.arvemo.h2Em}</span>{copy.arvemo.h2After}</h2>
-          <p class="body" style="margin-top:22px">{copy.arvemo.lead}</p>
+        <div class="arvemo-stage">
+          <div class="reveal">
+            <span class="eyebrow">{copy.arvemo.eyebrow}</span>
+            <h2 style="margin-top:22px">{copy.arvemo.h2Before}<span class="italic fg-accent">{copy.arvemo.h2Em}</span>{copy.arvemo.h2After}</h2>
+            <p class="body" style="margin-top:22px">{copy.arvemo.lead}</p>
+            <p style="margin-top:32px"><a href={SITE.productUrl} class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">{copy.arvemo.cta}<Icon name="arrow-right" size={16} /></a></p>
+          </div>
+          <figure class="arvemo-shot reveal">
+            <ArvemoDevices locale={locale} alt={copy.arvemo.shotAlt} />
+            <figcaption class="meta">{copy.arvemo.shotCaption}</figcaption>
+          </figure>
         </div>
         <div class="forwith">
           <div class="fw2 reveal">
             <span class="tag">{copy.arvemo.agentsTag}</span>
             <h3 style="margin-top:14px">{copy.arvemo.agentsH}</h3>
+            <AgentLogos own={copy.arvemo.agentsOwn} />
             <p class="gloss">{copy.arvemo.agents}</p>
           </div>
           <div class="fw2 si reveal">
             <span class="tag">{copy.arvemo.checkTag}</span>
             <h3 style="margin-top:14px">{copy.arvemo.checkHBefore}<em>{copy.arvemo.checkEm}</em>{copy.arvemo.checkHAfter}</h3>
+            <ul class="agent-logos arvemo-logo">
+              <li><svg viewBox="0 0 100 90" aria-hidden="true"><path fill="#d7d4cd" d="M41 4 L56 27 L40 53 L25 44 Z"/><path fill="#ff3b12" d="M23 49 L37 58 L26 86 L4 86 Z"/><path fill="#ffffff" d="M62 32 L96 86 L32 86 Z"/></svg>Arvemo</li>
+            </ul>
             <p class="gloss">{copy.arvemo.check}</p>
           </div>
         </div>
-        <figure class="arvemo-shot reveal">
-          <img src={`/arvemo/decide-${locale}.jpg`} width="2420" height="1668" loading="lazy" decoding="async" alt={copy.arvemo.shotAlt} />
-          <figcaption class="meta">{copy.arvemo.shotCaption}</figcaption>
-        </figure>
-        <p class="reveal" style="margin-top:36px"><a href={SITE.productUrl} class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">{copy.arvemo.cta}<Icon name="arrow-right" size={16} /></a></p>
       </div>
     </section>
 
@@ -61,6 +70,10 @@ const copy = getCopy(locale);
     {SITE.show.follow && <Follow copy={copy.follow} locale={locale} />}
 
     <Faq copy={copy.faq} />
+
+    <section class="check-end">
+      <div class="wrap"><CheckTeaser locale={locale} variant="end" /></div>
+    </section>
 
     <section class="section-pad" id="firm" style="background:var(--bg-1)">
       <div class="wrap firm-wrap">
