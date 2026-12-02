@@ -3,10 +3,10 @@ import type { Copy } from './types';
 export const de: Copy = {
   locale: 'de',
   ogLocale: 'de_DE',
-  documentTitle: 'Slow Intelligence — Mit KI mehr man selbst sein',
+  documentTitle: 'Slow Intelligence — Nutze KI, um mehr aus dir zu machen',
   description:
     'Ein AI Studio aus Berlin. Wir bauen Produkte, mit denen Menschen mit KI arbeiten und das Steuer behalten. Arvemo ist das erste.',
-  ogImageAlt: 'Slow Intelligence. Mit KI mehr man selbst sein. Nicht weniger.',
+  ogImageAlt: 'Slow Intelligence. Nutze KI, um mehr aus dir zu machen. Nicht weniger.',
   jobTitle: 'Geschäftsführer',
   countryName: '',
   nav: {
@@ -26,9 +26,9 @@ export const de: Copy = {
   },
   hero: {
     eyebrow: 'AI Studio · Berlin',
-    h1Before: 'Mit KI ',
+    h1Before: 'Nutze KI, um ',
     h1Em: 'mehr',
-    h1After: ' man selbst sein. Nicht weniger.',
+    h1After: ' aus dir zu machen. Nicht weniger.',
     leadBefore: 'Slow Intelligence ist ein AI Studio aus Berlin mit einem Auftrag: dass Menschen ',
     leadEm: 'mit',
     leadAfter:
